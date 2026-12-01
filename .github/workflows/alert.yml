@@ -1,0 +1,46 @@
+name: alert-missing-update
+
+# 役割: 取りこぼしの見張り(2026-12-01 追加・アナログマンさんの依頼「前日の更新がされていなかったらアラート」)。
+# 取り込み役のPC(scripts/update_pc.txt)が止まっても気づけるよう、見張りはクラウド側に置く。
+# PMDAの更新一覧(1week.html)に出ている「昨日以前」の行が、サイトの記録(data/days)に
+# 載っていなければ Discord に知らせる(src/alert_check.py)。読むだけで、コミットはしない。
+# Discordの届け先は Secrets の DISCORD_WEBHOOK_URL。
+
+on:
+  schedule:
+    # 毎日 05:30 JST(= 前日 20:30 UTC)。2026-12-01 アナログマンさんの指定(最初の案は9:15)。時刻はこの1行で変える
+    # 朝6:30の取り込みより前なので、昨日の分は「記録がまるごと無い」ときだけ鳴らす(src/alert_check.py の find_missing)
+    # GitHubの定時実行は混み具合で数分〜数十分遅れることがある
+    - cron: "30 20 * * *"
+  workflow_dispatch:      # 手動実行ボタン
+    inputs:
+      test:
+        description: "Discordにテストの知らせを1通送るだけ"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Tokyo
+      PYTHONIOENCODING: utf-8
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: テストの知らせ
+        if: ${{ inputs.test }}
+        run: python src/alert_check.py --test
+
+      - name: 取りこぼしの見張り
+        if: ${{ !inputs.test }}
+        run: python src/alert_check.py
