@@ -365,8 +365,8 @@ def render_day(day: dict) -> str:
                + (f'<span class="badge imp">⚠ 重要項目あり {n_imp}</span>' if n_imp else "")
                + "</div>")
     if ups:
-        # 目次(重要を先に)
-        out.append('<details class="toc"><summary>この日の一覧(クリックでジャンプ)</summary><ol>')
+        # 目次(重要を先に)。どの薬が更新されたかを毎回見るので、最初から開いておく(タップで閉じる。2026-12-02 指示)
+        out.append('<details class="toc" open><summary>この日の一覧(クリックでジャンプ)</summary><ol>')
         order = sorted(range(len(ups)), key=lambda i: (not rendered[i][1], i))
         for i in order:
             u = ups[i]
