@@ -108,6 +108,16 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .fkcat{display:inline-block;font-size:.78rem;color:var(--mut);border:1px solid var(--line);border-radius:.6rem;padding:0 .45rem;margin-right:.35rem;vertical-align:.08rem}
 .fkser{display:inline-block;font-size:.78rem;color:#fff;background:var(--imp);border-radius:.6rem;padding:0 .45rem;margin-right:.35rem;vertical-align:.08rem}
 .fklb{font-size:.8rem;color:var(--mut)}
+/* 副作用検索の切り替え(薬から/副作用から)と、逆引きの結果 */
+.fkmode{display:flex;gap:0;margin:.3rem 0 .5rem;border:1px solid var(--acc);border-radius:.5rem;overflow:hidden;width:max-content;max-width:100%}
+.fkmode button{font:inherit;font-size:.95rem;padding:.45rem 1rem;border:0;background:var(--bg);color:var(--acc);cursor:pointer}
+.fkmode button+button{border-left:1px solid var(--acc)}.fkmode button.on{background:var(--acc);color:var(--bg);font-weight:700}
+.aeopts[hidden]{display:none}.aeopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:.2rem 0 .4rem;font-size:.92rem}.aeopts select{font:inherit;padding:.15rem .3rem}
+.fkbadge{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--f0);border-radius:.6rem;padding:0 .5rem;margin-right:.35rem;vertical-align:.08rem}
+.fkbadge.l3{background:var(--f3)}.fkbadge.l2{background:var(--f2)}.fkbadge.l1{background:var(--f1)}
+.fkdesc{margin:.35rem 0 .6rem;padding-left:.7rem;border-left:3px solid var(--line)}.fkdh{font-weight:700;font-size:.92rem;color:var(--mut)}
+ul.fkrows{list-style:none;padding:0;margin:.15rem 0}ul.fkrows li{margin:.2rem 0;font-size:.95rem}
+.fkopen~.small mark,ul.fkrows mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
 /* ---- 薬理作用検索: 見出しの深さ .yr1(18.1 など)〜.yr3、作用機序の枠の色は --acc ---- */
 .yrsec{margin:.5rem 0;padding:.1rem 0 .1rem .7rem;border-left:4px solid var(--line)}.yrsec.moa{border-left-color:var(--acc)}
 .yrsec>.yr1{font-weight:700;font-size:1rem;margin:.1rem 0 .2rem}.yrsec.moa>.yr1{color:var(--acc)}
@@ -146,6 +156,7 @@ table.arch td,table.arch th,table.del td,table.del th{padding:.35rem .4rem}
 .tierbtn{min-height:calc(var(--tap) - 8px);padding:.35rem .9rem}.tiers select{margin-left:0;min-height:calc(var(--tap) - 8px)}
 .sjbr a{display:block;padding:.35rem 0;margin:0}
 .fkopen{display:inline-block;padding:.2rem 0;line-height:1.45}.fkband{padding-left:.55rem}.fkband>summary.fkf{padding:.3rem 0}
+.fkmode{width:100%}.fkmode button{flex:1 1 50%;min-height:var(--tap)}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
 .yrsec{padding-left:.55rem}.yrsec>summary.yr1{padding:.3rem 0}.yrlinks a{display:block;padding:.35rem 0;margin:0}
 table.yk{margin-left:0}table.yk td{padding:.15rem .6rem .15rem 0}details.yk>summary{padding:.3rem 0}
 }

@@ -36,6 +36,19 @@ while (-not (Test-Path (Join-Path $repo ".git"))) {
   Start-Sleep -Seconds 20
 }
 Set-Location $repo
+
+# --- 更新担当のPCだけが取り込む(2026-12-01。書き手を1台に絞る=衝突防止) ---
+# scripts\update_pc.txt に書いたPC名(1行1台・# から後はメモ)のPCだけが取り込む。ほかのPCはお休みして終わる。
+# 担当を替えたいときは、このファイルのPC名を書き換えるだけ(Googleドライブ経由で全PCに効く)。ファイルが無ければ全PCが取り込む
+$pcFile = Join-Path $PSScriptRoot "update_pc.txt"
+if (Test-Path $pcFile) {
+  $pcs = @(Get-Content -Encoding UTF8 $pcFile | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ })
+  if ($pcs.Count -gt 0 -and $pcs -notcontains $env:COMPUTERNAME) {
+    Say ("---- お休み: このPC({0})は更新担当ではありません(担当: {1}。scripts\update_pc.txt) ----" -f $env:COMPUTERNAME, ($pcs -join ", "))
+    exit 0
+  }
+}
+
 $env:PYTHONIOENCODING = "utf-8"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8   # pythonのUTF-8出力を正しくログに残す
 

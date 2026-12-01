@@ -11,7 +11,7 @@ data/days/*.json から静的サイト(docs/)を生成する。
   docs/tenpu/index.html + index.json … 添付文書検索(元データは data/tenpu_index.json。同上・毎日0:15に更新)
                                        規格ごとの薬価は data/yakka_index.json(厚労省の薬価リスト)× data/yj_index.json(規格の対応表)を src/yakka_index.py で突き合わせて付ける
   docs/shikibetsu/index.html + index.json … 識別コード検索(元データは data/shikibetsu_index.json。src/shikibetsu_index.py が自宅PCで差分更新)
-  docs/fukusayo/index.html + index.json + b/*.json … 副作用検索(元データは data/fukusayo_index.json。src/fukusayo_index.py が自宅PCでXMLの写しから差分更新)
+  docs/fukusayo/index.html + index.json + b/*.json + rev.json(副作用から探す=逆引き用) … 副作用検索(元データは data/fukusayo_index.json。src/fukusayo_index.py が自宅PCでXMLの写しから差分更新)
   docs/yakuri/index.html + index.json + b/*.json … 薬理作用検索(元データは data/yakuri_index.json。src/yakuri_index.py が同じく差分更新)。IFは本文を載せずPDFへのリンクだけ
   docs/touseki/index.html + index.json … 透析投薬ガイドライン検索(元データは data/touseki_index.json。src/touseki_index.py が白鷺病院の索引から作る)
   docs/shujutsu/index.html + index.json … 術前休薬・禁忌チェック(元データは data/chuui_index.json。src/chuui_index.py が自宅PCで差分更新)
@@ -499,6 +499,16 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .fkcat{display:inline-block;font-size:.78rem;color:var(--mut);border:1px solid var(--line);border-radius:.6rem;padding:0 .45rem;margin-right:.35rem;vertical-align:.08rem}
 .fkser{display:inline-block;font-size:.78rem;color:#fff;background:var(--imp);border-radius:.6rem;padding:0 .45rem;margin-right:.35rem;vertical-align:.08rem}
 .fklb{font-size:.8rem;color:var(--mut)}
+/* 副作用検索の切り替え(薬から/副作用から)と、逆引きの結果 */
+.fkmode{display:flex;gap:0;margin:.3rem 0 .5rem;border:1px solid var(--acc);border-radius:.5rem;overflow:hidden;width:max-content;max-width:100%}
+.fkmode button{font:inherit;font-size:.95rem;padding:.45rem 1rem;border:0;background:var(--bg);color:var(--acc);cursor:pointer}
+.fkmode button+button{border-left:1px solid var(--acc)}.fkmode button.on{background:var(--acc);color:var(--bg);font-weight:700}
+.aeopts[hidden]{display:none}.aeopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:.2rem 0 .4rem;font-size:.92rem}.aeopts select{font:inherit;padding:.15rem .3rem}
+.fkbadge{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--f0);border-radius:.6rem;padding:0 .5rem;margin-right:.35rem;vertical-align:.08rem}
+.fkbadge.l3{background:var(--f3)}.fkbadge.l2{background:var(--f2)}.fkbadge.l1{background:var(--f1)}
+.fkdesc{margin:.35rem 0 .6rem;padding-left:.7rem;border-left:3px solid var(--line)}.fkdh{font-weight:700;font-size:.92rem;color:var(--mut)}
+ul.fkrows{list-style:none;padding:0;margin:.15rem 0}ul.fkrows li{margin:.2rem 0;font-size:.95rem}
+.fkopen~.small mark,ul.fkrows mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
 /* ---- 薬理作用検索: 見出しの深さ .yr1(18.1 など)〜.yr3、作用機序の枠の色は --acc ---- */
 .yrsec{margin:.5rem 0;padding:.1rem 0 .1rem .7rem;border-left:4px solid var(--line)}.yrsec.moa{border-left-color:var(--acc)}
 .yrsec>.yr1{font-weight:700;font-size:1rem;margin:.1rem 0 .2rem}.yrsec.moa>.yr1{color:var(--acc)}
@@ -537,6 +547,7 @@ table.arch td,table.arch th,table.del td,table.del th{padding:.35rem .4rem}
 .tierbtn{min-height:calc(var(--tap) - 8px);padding:.35rem .9rem}.tiers select{margin-left:0;min-height:calc(var(--tap) - 8px)}
 .sjbr a{display:block;padding:.35rem 0;margin:0}
 .fkopen{display:inline-block;padding:.2rem 0;line-height:1.45}.fkband{padding-left:.55rem}.fkband>summary.fkf{padding:.3rem 0}
+.fkmode{width:100%}.fkmode button{flex:1 1 50%;min-height:var(--tap)}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
 .yrsec{padding-left:.55rem}.yrsec>summary.yr1{padding:.3rem 0}.yrlinks a{display:block;padding:.35rem 0;margin:0}
 table.yk{margin-left:0}table.yk td{padding:.15rem .6rem .15rem 0}details.yk>summary{padding:.3rem 0}
 }
@@ -994,11 +1005,121 @@ FUKU_JS = r"""
     box.innerHTML=h+src;
   }
   res.addEventListener('click',ev=>{
-    const a=ev.target.closest('a');
-    if(a&&a.classList.contains('fkopen')){ ev.preventDefault(); const w=q.value.normalize('NFKC').trim(); if(hist&&w)hist.addQuery(w); open(a.closest('.hit')); return; }
-    if(a&&hist&&a.dataset.hl) hist.addOpen(a.dataset.hl,a.href);
+    const a=ev.target.closest('a'), hs=mode==='ae'?hist2:hist;
+    if(a&&a.classList.contains('fkopen')){ ev.preventDefault(); const w=q.value.normalize('NFKC').trim(); if(hs&&w)hs.addQuery(w); (mode==='ae'?aeOpen:open)(a.closest('.hit')); return; }
+    if(a&&hs&&a.dataset.hl) hs.addOpen(a.dataset.hl,a.href);
   });
+
+  // ---- 副作用から探す(逆引き)。rev.json は切り替えたときに初めて読む(約0.7MB) ----
+  const MK='tenpu-watch:fukusayo:mode';
+  const hist2=window.searchHistory?window.searchHistory({key:'tenpu-watch:fukusayo-ae',box:document.getElementById('hist2'),rerun:w=>{q.value=w;run();}}):null;
+  const aeser=document.getElementById('aeser'), aemin=document.getElementById('aemin');
+  let mode='drug', rev=null, revP=null, aeG=[], aeKw=[];
+  function loadRev(){
+    if(!revP) revP=fetch('rev.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{
+      d._n=d.r.map(r=>norm(r[2]));
+      d.byH={}; items.forEach(e=>{ if(e.h&&d.h[e.h]) (d.byH[e.h]=d.byH[e.h]||[]).push(e); });
+      rev=d; return d;
+    }).catch(e=>{ revP=null; throw e; });
+    return revP;
+  }
+  // 行の並べ順: 帯の高い順 → 同じ帯なら重大な副作用が先
+  const cmpRow=(a,b)=>{ const ra=rev.r[a], rb=rev.r[b], fa=rev.f[ra[0]], fb=rev.f[rb[0]]; return fb[2]-fa[2]||fb[3]-fa[3]||rb[1]-ra[1]; };
+  // 探した言葉に色を付ける(ひらがな/カタカナ・大文字/小文字の違いも拾う)
+  const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  function charPat(c){
+    if(/[ぁ-ゖ]/.test(c)) return `[${c}${String.fromCharCode(c.charCodeAt(0)+0x60)}]`;
+    if(/[ァ-ヶ]/.test(c)) return `[${c}${String.fromCharCode(c.charCodeAt(0)-0x60)}]`;
+    return reEsc(c);
+  }
+  function kwRe(){ try{ return new RegExp('('+aeKw.map(w=>[...w].map(charPat).join('\\s*')).join('|')+')','gi'); }catch(e){ return null; } }
+  // cut>0 のときは、探した言葉のまわりだけ短く見せる(一覧用。全文は開いたときに出す)
+  function hl(text,cut){
+    let t=(text||'').normalize('NFKC');
+    const re=aeKw.length?kwRe():null;
+    if(!re) return esc(t);
+    if(cut&&t.length>cut){
+      const m=t.search(re), a=Math.max(0,m-12), b=Math.min(t.length,a+cut);
+      t=(a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'');
+    }
+    return t.split(re).map((s,i)=>i%2?`<mark>${esc(s)}</mark>`:esc(s)).join('');
+  }
+  const badge=fi=>{ const f=rev.f[fi]; return `<span class="fkbadge l${f[1]}">${esc(f[0])}</span>`; };
+  function rowHtml(i){ const r=rev.r[i]; return `<li>${badge(r[0])}${r[1]?'<span class="fkser">⚠ 重大</span>':''}${hl(r[2])}</li>`; }
+  async function aeRun(){
+    const raw=q.value.normalize('NFKC').trim();
+    const kw=raw.split(/\s+/).filter(Boolean);
+    if(!kw.length){ cnt.textContent='副作用の名前を入力してください'; res.innerHTML=''; aeG=[]; if(hist2)hist2.show(); return; }
+    if(hist2)hist2.hide();
+    if(!rev){
+      cnt.textContent='副作用の一覧を読み込み中…';
+      try{ await loadRev(); }catch(e){ cnt.textContent='副作用の一覧を読み込めませんでした。時間をおいて開き直してください'; return; }
+      if(mode!=='ae'||q.value.normalize('NFKC').trim()!==raw) return;   // 読み込み中に入力が変わったら、そちらの検索に任せる
+    }
+    aeKw=kw; const nk=kw.map(norm);
+    const serOnly=aeser.checked, minp=+aemin.value;
+    const ok=new Uint8Array(rev.r.length);
+    rev.r.forEach((r,i)=>{ if(serOnly&&!r[1])return; if(minp>0&&rev.f[r[0]][4]<minp)return; const t=rev._n[i]; if(nk.every(k=>t.includes(k))) ok[i]=1; });
+    // 成分(一般名)ごとにまとめる。成分の中は「記載の違い」ごと
+    const G=new Map();
+    for(const h in rev.h){
+      const prods=rev.byH[h]; if(!prods) continue;
+      const ids=rev.h[h].filter(i=>ok[i]); if(!ids.length) continue;
+      ids.sort(cmpRow);
+      prods.forEach(e=>{
+        const g=e.g||e.n;
+        if(!G.has(g)) G.set(g,{g,ds:new Map(),n:0});
+        const x=G.get(g); x.n++;
+        if(!x.ds.has(h)) x.ds.set(h,{h,ids,list:[]});
+        x.ds.get(h).list.push(e);
+      });
+    }
+    aeG=[...G.values()];
+    aeG.forEach(x=>{
+      x.ds=[...x.ds.values()].sort((a,b)=>cmpRow(a.ids[0],b.ids[0])||b.list.length-a.list.length);
+      x.best=x.ds[0].ids[0];
+      x.ser=x.ds.some(d=>d.ids.some(i=>rev.r[i][1]))?1:0;
+    });
+    aeG.sort((a,b)=>cmpRow(a.best,b.best)||(b.ser-a.ser)||b.n-a.n||a.g.localeCompare(b.g,'ja'));
+    const total=aeG.length, np=aeG.reduce((s,x)=>s+x.n,0);
+    aeG=aeG.slice(0,200);
+    cnt.textContent=total?`${total.toLocaleString()}成分(${np.toLocaleString()}製品)に記載あり。頻度の高い順`+(total>200?'(先頭200成分を表示。もう少し絞ってください)':'')+'。成分名をクリックすると、書いてある行と製品が出ます'
+                         :'見つかりませんでした。言葉を短くするか、別の言い方(例: 肺炎/肺障害、肝障害/肝機能障害)も試してください';
+    res.innerHTML=aeG.map((x,i)=>{
+      const r=rev.r[x.best];
+      return `<div class="hit" data-i="${i}"><a class="fkopen" href="#">💊 ${esc(x.g)}</a> ${badge(r[0])}${x.ser?'<span class="fkser">⚠ 重大</span>':''}`
+        +`<br><span class="small">${hl(r[2],40)} ｜ 製品${x.n}件${x.ds.length>1?`・記載の違い${x.ds.length}通り`:''}</span><div class="fkbody" hidden></div></div>`;
+    }).join('');
+    if(aeG.length===1) aeOpen(res.querySelector('.hit'));
+  }
+  function aeOpen(div){
+    const x=aeG[+div.dataset.i], box=div.querySelector('.fkbody');
+    if(box.dataset.done){ box.hidden=!box.hidden; return; }
+    box.dataset.done='1'; box.hidden=false;
+    box.innerHTML=x.ds.map((d,j)=>{
+      const e=d.list[0], n=d.list.length;
+      const head=x.ds.length>1?`<div class="fkdh">記載${j+1}(製品${n}件)</div>`:'';
+      const same=n>1?`<details class="more"><summary>ほかに同じ記載の製品 ${n-1}件</summary><div class="sjbr">${d.list.slice(1).map(y=>`<a href="${esc(PDFB+y.u)}" data-hl="${esc(y.n)}" target="_blank" rel="noopener">${esc(y.n)} <span class="small">${esc(y.c)}</span> ↗</a>`).join('')}</div></details>`:'';
+      return `<div class="fkdesc">${head}<ul class="fkrows">${d.ids.map(rowHtml).join('')}</ul>`
+        +`<p class="small">出典: <a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a> ${esc(e.c)}</p>${same}</div>`;
+    }).join('');
+  }
+  function setMode(m,keep){
+    mode=m==='ae'?'ae':'drug';
+    try{ localStorage.setItem(MK,mode); }catch(e){}
+    document.querySelectorAll('#fkmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+    document.querySelectorAll('[data-for]').forEach(el=>{ el.hidden=el.dataset.for!==mode; });
+    document.getElementById('hist').style.display=mode==='drug'?'':'none';
+    document.getElementById('hist2').style.display=mode==='ae'?'':'none';
+    q.placeholder=mode==='ae'?'例: 間質性肺炎 / 横紋筋融解症 / 低血糖':'例: アムロジピン / ノルバスク / メトホルミン';
+    if(!keep){ q.value=''; q.focus(); }
+    run();
+  }
+  document.getElementById('fkmode').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b&&b.dataset.m!==mode) setMode(b.dataset.m); });
+  aeser.addEventListener('change',run); aemin.addEventListener('change',run);
+
   function run(){
+    if(mode==='ae') return aeRun();
     const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}製品。薬剤名を入力してください`; res.innerHTML=''; groups=[]; if(hist)hist.show(); return; }
     if(hist)hist.hide();
@@ -1022,8 +1143,14 @@ FUKU_JS = r"""
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く
   }
   q.addEventListener('input',run);
-  if(location.hash){ q.value=decodeURIComponent(location.hash.slice(1)); }
-  run();
+  // 最初のモード: URLの #ae=間質性肺炎 なら副作用から、#アムロジピン なら薬から。どちらも無ければ前回のモード
+  let m0='drug';
+  try{ m0=localStorage.getItem(MK)||'drug'; }catch(e){}
+  if(location.hash){
+    const hv=decodeURIComponent(location.hash.slice(1));
+    if(hv.startsWith('ae=')){ m0='ae'; q.value=hv.slice(3); } else { m0='drug'; q.value=hv; }
+  }
+  setMode(m0,true);
 })();
 """
 
@@ -1037,15 +1164,25 @@ def render_fukusayo_page(store: dict | None, n_items: int) -> str:
           .replace("__SER__", json.dumps(fukusayo_index.SERIOUS, ensure_ascii=False)))
     return f"""
 <h1>📊 {FUKU_TITLE}</h1>
+<div class="fkmode" id="fkmode" role="tablist"><button type="button" data-m="drug" class="on">💊 薬から探す</button><button type="button" data-m="ae">🔍 副作用から探す</button></div>
 <div class="ifbar">
   <input id="q" type="search" placeholder="例: アムロジピン / ノルバスク / メトホルミン" autofocus autocomplete="off">
   <a class="btn" href="{PMDA_SEARCH_URL}" target="_blank" rel="noopener" title="PMDAの医療用医薬品 情報検索を別タブで開きます">PMDAで添付文書を検索 ↗</a>
 </div>
-<details class="help" open><summary>使い方</summary><p class="small">薬剤名(一般名・販売名)を入れて候補をクリックすると、添付文書の「副作用」に書いてある項目を<b>頻度(%)の高い順</b>に並べて出します。
+<div class="aeopts" data-for="ae" hidden>
+  <label><input type="checkbox" id="aeser"> ⚠ 重大な副作用だけ</label>
+  <label>頻度: <select id="aemin"><option value="0">すべて</option><option value="1">1%以上</option><option value="5">5%以上</option></select></label>
+</div>
+<details class="help" open><summary>使い方</summary><p class="small" data-for="drug">薬剤名(一般名・販売名)を入れて候補をクリックすると、添付文書の「副作用」に書いてある項目を<b>頻度(%)の高い順</b>に並べて出します。
 <span class="fkser">⚠ 重大</span>=重大な副作用、灰色の枠=臓器などの区分(肝臓・消化器など)。「頻度不明」は数が多いので畳んであります(クリックで表示)。
-副作用の書き方がまったく同じ製品(後発品どうしなど)は1つにまとめて「ほかに同じ記載の製品 ◯件」と出します。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
+副作用の書き方がまったく同じ製品(後発品どうしなど)は1つにまとめて「ほかに同じ記載の製品 ◯件」と出します。ひらがな/全角半角の違いは気にしなくてOK。</p>
+<p class="small" data-for="ae" hidden>副作用の名前(例: 間質性肺炎)を入れると、添付文書の「副作用」にその言葉が書いてある薬を<b>成分(一般名)ごと</b>に、<b>頻度の高い順</b>に並べます。
+成分名をクリックすると、書いてある行(探した言葉に色)と製品が出ます。同じ成分でも会社によって書き方・頻度の帯が違うことがあり、そのときは「記載1・記載2…」と分けて出します。
+<b>言葉の一致で探す</b>ので、「間質性肺炎」と「間質性肺疾患」は別の言葉として扱います。見つからないときは、言葉を短くしたり別の言い方も試してください。スペースで区切るとAND検索です。
+<b>1行に複数の副作用がまとめて書いてあるとき、頻度はその行全体のもの</b>です(探した副作用だけの頻度とは限りません。並び順は目安にして、必ず添付文書で確認してください)。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
+<div id="hist2" style="display:none"></div>
 <div id="res"></div>
 <p class="small" id="ifmeta">{esc(note)}。元データは<a href="{TENPULIST_URL}" target="_blank" rel="noopener">PMDAの添付文書 ↗</a>の「11. 副作用」の章(自宅PCの自動更新が、改版された添付文書を毎日確認して差し替えます)。
 <b>添付文書の副作用は、ほとんどが「5%以上」「1～5%未満」のような幅(帯)で書かれています。</b>項目ごとのピッタリの%は、書いてある添付文書のぶんだけ出ます。
@@ -1639,6 +1776,9 @@ def build(root: Path) -> None:
     for f in (fdir / "b").glob("*.json"):
         if f.stem not in fuku_files:   # BUCKETS を減らしたときの古いファイル
             f.unlink()
+    # 副作用から探す(逆引き)用。ページで「副作用から探す」に切り替えたときだけ読む
+    (fdir / "rev.json").write_text(json.dumps(fukusayo_index.rev_data(fuku_items, fuku), ensure_ascii=False, separators=(",", ":")),
+                                   encoding="utf-8", newline="\n")
     (fdir / "index.html").write_text(
         layout(FUKU_TITLE, render_fukusayo_page(fuku, len(fuku_items)), "../", dates, None, built_at, tools, side=False),
         encoding="utf-8", newline="\n")

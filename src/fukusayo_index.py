@@ -276,10 +276,14 @@ def bands(body: dict) -> list[dict]:
     out = []
     for b in sorted(groups, key=band_key, reverse=True):
         rs = sorted(groups[b], key=lambda r: 0 if r[0] == SERIOUS else 1)
-        lo, hi = bounds(b)
-        lv = 0 if lo < 0 else 3 if lo >= 5 else 2 if (lo >= 1 or hi >= 5) else 1
-        out.append({"f": b, "l": lv, "r": rs})
+        out.append({"f": b, "l": level(b), "r": rs})
     return out
+
+
+def level(b: str) -> int:
+    """帯の色分け: 3=5%以上 2=1%以上(か上限が5%以上) 1=1%未満 0=頻度不明・記載なし"""
+    lo, hi = bounds(b)
+    return 0 if lo < 0 else 3 if lo >= 5 else 2 if (lo >= 1 or hi >= 5) else 1
 
 
 BUCKETS = 64   # サイトの中身ファイルの数(docs/fukusayo/b/00.json〜63.json)。中身の番号の頭2桁で振り分ける(ページのJSにも build_site が同じ数を渡す)
@@ -315,6 +319,38 @@ def site_data(tenpu: dict | None, store: dict | None) -> tuple[list[dict], dict[
             rec["x"] = b["x"]
         files[bucket(h)][h] = rec
     return items, files
+
+
+def rev_data(items: list[dict], store: dict | None) -> dict:
+    """副作用から薬を探す(逆引き)用: docs/fukusayo/rev.json の中身。サイトに載る製品(items)の中身だけを入れる。
+    同じ行(帯・重大かどうか・文言)は後発品どうしで何度も出るので1回だけ持ち、中身ごとに行の番号で指す(ファイルを軽くするため)。
+      "f": 帯の一覧 [[帯, 色分け, 並べ順1, 並べ順2, 下限%], …](並べ順は band_key。下限は「1%以上だけ」などの絞り込みに使う。頻度不明=-1)
+      "r": 行の一覧 [[帯の番号, 重大なら1, 副作用の文言], …]
+      "h": {中身の番号: [行の番号, …]}"""
+    bodies = (store or {}).get("bodies") or {}
+    used = sorted({it["h"] for it in items if it.get("h")})
+    band_ix: dict[str, int] = {}
+    row_ix: dict[tuple, int] = {}
+    fl: list[list] = []
+    rl: list[list] = []
+    hmap: dict[str, list[int]] = {}
+    for h in used:
+        ids: list[int] = []
+        for band, cat, text, _label in (bodies.get(h) or {}).get("r") or []:
+            if band not in band_ix:
+                band_ix[band] = len(fl)
+                k1, k2 = band_key(band)
+                fl.append([band, level(band), k1, k2, bounds(band)[0]])
+            key = (band_ix[band], 1 if cat == SERIOUS else 0, text)
+            if key not in row_ix:
+                row_ix[key] = len(rl)
+                rl.append(list(key))
+            i = row_ix[key]
+            if i not in ids:
+                ids.append(i)
+        if ids:
+            hmap[h] = ids
+    return {"f": fl, "r": rl, "h": hmap}
 
 
 if __name__ == "__main__":
