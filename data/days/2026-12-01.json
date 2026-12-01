@@ -1,0 +1,1901 @@
+{
+ "date": "2026-12-01",
+ "updates": [
+  {
+   "brand": "ライトゲン配合シロップ",
+   "company": "製造販売／LTLファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "2229102Q1170_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2229102Q1170_2_01/",
+   "fetched_at": "2026-12-01 23:02:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/171911_2229102Q1170_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/171911_2229102Q1170_2_01",
+   "meta": {
+    "packins_no": "2229102Q1170_2_01",
+    "company_id": "171911",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ライトゲン配合シロップ"
+    ],
+    "generic_name": "ジヒドロコデインリン酸塩・dl-メチルエフェドリン塩酸塩・クロルフェニラミンマレイン酸塩",
+    "therapeutic_class": "鎮咳剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "LTLファーマ株式会社　コールセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒160-0023　東京都新宿区西新宿6丁目10番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル　0120-303-711"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "LTLファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都新宿区西新宿6丁目10番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "スピロペント錠10μg",
+   "company": "製造販売／LTLファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "2259006F1080_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2259006F1080_2_01/",
+   "fetched_at": "2026-12-01 23:03:40",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/171911_2259006F1080_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/171911_2259006F1080_2_01",
+   "meta": {
+    "packins_no": "2259006F1080_2_01",
+    "company_id": "171911",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-03",
+      "ver": null
+     }
+    },
+    "brands": [
+     "スピロペント錠10μg"
+    ],
+    "generic_name": "クレンブテロール塩酸塩",
+    "therapeutic_class": "持続性気管支拡張剤 / 腹圧性尿失禁治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "LTLファーマ株式会社　コールセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒160-0023　東京都新宿区西新宿6丁目10番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル　0120-303-711"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "LTLファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都新宿区西新宿6丁目10番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ボナロン錠5mg",
+   "company": "製造販売／LTLファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "3999018F1030_3_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999018F1030_3_01/",
+   "fetched_at": "2026-12-01 23:04:07",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/171911_3999018F1030_3_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/171911_3999018F1030_3_01",
+   "meta": {
+    "packins_no": "3999018F1030_3_01",
+    "company_id": "171911",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2023-01",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ボナロン錠5mg"
+    ],
+    "generic_name": "アレンドロン酸ナトリウム水和物",
+    "therapeutic_class": "骨粗鬆症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "LTLファーマ株式会社　コールセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒160-0023　東京都新宿区西新宿6丁目10番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル　0120-303-711"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "LTLファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都新宿区西新宿6丁目10番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ボナロン錠35mg",
+   "company": "製造販売／LTLファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "3999018F2036_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999018F2036_2_01/",
+   "fetched_at": "2026-12-01 23:04:34",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/171911_3999018F2036_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/171911_3999018F2036_2_01",
+   "meta": {
+    "packins_no": "3999018F2036_2_01",
+    "company_id": "171911",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2023-01",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ボナロン錠35mg"
+    ],
+    "generic_name": "アレンドロン酸ナトリウム水和物",
+    "therapeutic_class": "骨粗鬆症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "LTLファーマ株式会社　コールセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒160-0023　東京都新宿区西新宿6丁目10番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル　0120-303-711"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "LTLファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都新宿区西新宿6丁目10番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ボナロン経口ゼリー35mg",
+   "company": "製造販売／LTLファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "3999018Q1022_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999018Q1022_2_01/",
+   "fetched_at": "2026-12-01 23:04:36",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/171911_3999018Q1022_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/171911_3999018Q1022_2_01",
+   "meta": {
+    "packins_no": "3999018Q1022_2_01",
+    "company_id": "171911",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2023-01",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ボナロン経口ゼリー35mg"
+    ],
+    "generic_name": "アレンドロン酸ナトリウム水和物",
+    "therapeutic_class": "骨粗鬆症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "LTLファーマ株式会社　コールセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒160-0023　東京都新宿区西新宿6丁目10番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル　0120-303-711"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "LTLファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都新宿区西新宿6丁目10番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ボナロン点滴静注バッグ900μg",
+   "company": "製造販売／LTLファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "3999419G1024_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999419G1024_2_01/",
+   "fetched_at": "2026-12-01 23:05:02",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/171911_3999419G1024_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/171911_3999419G1024_2_01",
+   "meta": {
+    "packins_no": "3999419G1024_2_01",
+    "company_id": "171911",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2023-01",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ボナロン点滴静注バッグ900μg"
+    ],
+    "generic_name": "アレンドロン酸ナトリウム水和物",
+    "therapeutic_class": "骨粗鬆症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "LTLファーマ株式会社　コールセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒160-0023　東京都新宿区西新宿6丁目10番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル　0120-303-711"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "LTLファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都新宿区西新宿6丁目10番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ネクセトール錠180mg",
+   "company": "製造販売元／大塚製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2189022F1023_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2189022F1023_1_02/",
+   "fetched_at": "2026-12-01 23:05:04",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/180078_2189022F1023_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/180078_2189022F1023_1_02",
+   "meta": {
+    "packins_no": "2189022F1023_1_02",
+    "company_id": "180078",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-11",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ネクセトール錠180mg"
+    ],
+    "generic_name": "ベムペド酸錠",
+    "therapeutic_class": "ATPクエン酸リアーゼ阻害剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "オノンドライシロップ10%",
+   "company": "製造販売／小野薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "4490017R1033_1_16",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490017R1033_1_16/",
+   "fetched_at": "2026-12-01 23:05:06",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/180188_4490017R1033_1_16",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/180188_4490017R1033_1_16",
+   "meta": {
+    "packins_no": "4490017R1033_1_16",
+    "company_id": "180188",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-02",
+      "ver": null
+     }
+    },
+    "brands": [
+     "オノンドライシロップ10%"
+    ],
+    "generic_name": "プランルカスト水和物",
+    "therapeutic_class": "ロイコトリエン受容体拮抗剤 / －気管支喘息・アレルギー性鼻炎治療剤－"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "シロップ用プランルカスト"
+    },
+    {
+     "path": [],
+     "text": "N-[4-Oxo-2-(1H-tetrazol-5-yl)-4H-chromen-8-yl]-4-(4-phenylbutoxy)benzamide hemihydrate"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "クロザリル錠25mg／クロザリル錠100mg",
+   "company": "製造販売／ノバルティスファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "1179049F1021_1_23",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179049F1021_1_23/",
+   "fetched_at": "2026-12-01 23:05:08",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300242_1179049F1021_1_23",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300242_1179049F1021_1_23",
+   "meta": {
+    "packins_no": "1179049F1021_1_23",
+    "company_id": "300242",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "クロザリル錠25mg",
+     "クロザリル錠100mg"
+    ],
+    "generic_name": "クロザピン",
+    "therapeutic_class": "治療抵抗性統合失調症治療薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "腎臓・泌尿器系障害"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ジャカビ錠5mg／ジャカビ錠10mg／ジャカビ...",
+   "company": "製造販売（輸入）／ノバルティスファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "4291034F1029_1_14",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291034F1029_1_14/",
+   "fetched_at": "2026-12-01 23:05:11",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300242_4291034F1029_1_14",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300242_4291034F1029_1_14",
+   "meta": {
+    "packins_no": "4291034F1029_1_14",
+    "company_id": "300242",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第6版"
+     },
+     "previous": {
+      "ym": "2025-02",
+      "ver": "第5版"
+     }
+    },
+    "brands": [
+     "ジャカビ錠5mg",
+     "ジャカビ錠10mg",
+     "ジャカビ内用液小児用0.5%"
+    ],
+    "generic_name": "ルキソリチニブリン酸塩",
+    "therapeutic_class": "ヤヌスキナーゼ（JAK）阻害剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ラプシド錠25mg",
+   "company": "製造販売（輸入）／ノバルティスファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "4490039F1025_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490039F1025_1_02/",
+   "fetched_at": "2026-12-01 23:05:13",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300242_4490039F1025_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300242_4490039F1025_1_02",
+   "meta": {
+    "packins_no": "4490039F1025_1_02",
+    "company_id": "300242",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ラプシド錠25mg"
+    ],
+    "generic_name": "レミブルチニブ錠",
+    "therapeutic_class": "慢性蕁麻疹治療剤\n（ブルトン型チロシンキナーゼ阻害剤）"
+   },
+   "revised": [
+    {
+     "path": [
+      "(2)"
+     ],
+     "text": "本剤投与後に出血が起こることがあるため、投与中は患者の状態を観察すること。本剤投与中に手術を受ける患者に対しては、手術の種類及び出血リスクに応じて、手術前後3～7日間の本剤投与中断を考慮すること。"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "4490039F1025_1_01",
+    "prev_fetched_at": "2026-10-14 21:01:20",
+    "prev_seen_date": "2026-10-14",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "第3版"
+     },
+     {
+      "kind": "removed",
+      "path": "",
+      "before": "第1版",
+      "after": null
+     },
+     {
+      "kind": "changed",
+      "path": "(2)",
+      "before": "本剤による出血のリスクが増加するため、本剤投与中に手術を受ける患者に対しては、手術の種類及び出血リスクに応じて、手術前後3～7日間の本剤投与中断を考慮すること。",
+      "after": "本剤投与後に出血が起こることがあるため、投与中は患者の状態を観察すること。本剤投与中に手術を受ける患者に対しては、手術の種類及び出血リスクに応じて、手術前後3～7日間の本剤投与中断を考慮すること。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "コレクチム軟膏0.5%／コレクチム軟膏0.25%",
+   "company": "製造販売元／塩野義製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2699714M1029_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2699714M1029_2_02/",
+   "fetched_at": "2026-12-01 23:05:15",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340018_2699714M1029_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340018_2699714M1029_2_02",
+   "meta": {
+    "packins_no": "2699714M1029_2_02",
+    "company_id": "340018",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第8版"
+     },
+     "previous": {
+      "ym": "2025-12",
+      "ver": "第7版"
+     }
+    },
+    "brands": [
+     "コレクチム軟膏0.5%",
+     "コレクチム軟膏0.25%"
+    ],
+    "generic_name": "デルゴシチニブ軟膏",
+    "therapeutic_class": "外用ヤヌスキナーゼ（JAK）阻害剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "エナロイ錠2mg／エナロイ錠4mg",
+   "company": "製造販売元／塩野義製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3999052F1029_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999052F1029_2_02/",
+   "fetched_at": "2026-12-01 23:05:18",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340018_3999052F1029_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340018_3999052F1029_2_02",
+   "meta": {
+    "packins_no": "3999052F1029_2_02",
+    "company_id": "340018",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2025-12",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "エナロイ錠2mg",
+     "エナロイ錠4mg"
+    ],
+    "generic_name": "エナロデュスタット錠",
+    "therapeutic_class": "HIF-PH阻害薬　腎性貧血治療薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アレルゲンスクラッチエキス陽性対照液...",
+   "company": "製造販売元／塩野義製薬株式会社",
+   "reason": "更新",
+   "packins_no": "7290417A1027_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/7290417A1027_2_02/",
+   "fetched_at": "2026-12-01 23:05:45",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340018_7290417A1027_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340018_7290417A1027_2_02",
+   "meta": {
+    "packins_no": "7290417A1027_2_02",
+    "company_id": "340018",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-12",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "アレルゲンスクラッチエキス陽性対照液「トリイ」ヒスタミン二塩酸塩"
+    ],
+    "generic_name": "ヒスタミン二塩酸塩液",
+    "therapeutic_class": "アレルゲン検査陽性対照薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ヒブサーゴ皮下注150mgシリンジ",
+   "company": "製造販売元／グラクソ・スミスクライン株式会社",
+   "reason": "更新",
+   "packins_no": "6250412G1027_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6250412G1027_1_02/",
+   "fetched_at": "2026-12-01 23:07:03",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340278_6250412G1027_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340278_6250412G1027_1_02",
+   "meta": {
+    "packins_no": "6250412G1027_1_02",
+    "company_id": "340278",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ヒブサーゴ皮下注150mgシリンジ"
+    ],
+    "generic_name": "ベピロビルセンナトリウム",
+    "therapeutic_class": "B型肝炎治療用アンチセンス核酸医薬"
+   },
+   "revised": [],
+   "diff": {
+    "prev_packins_no": "6250412G1027_1_01",
+    "prev_fetched_at": "2026-10-14 21:01:22",
+    "prev_seen_date": "2026-10-14",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第1版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第3版"
+     },
+     {
+      "kind": "added",
+      "path": "２５.保険給付上の注意",
+      "before": null,
+      "after": "本剤は新医薬品であるため、厚生労働省告示第107号（平成18年3月6日付）に基づき、2027年10月末日まで、投薬は1回14日分を限度とされている。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ピマリシン点眼液5％「センジュ」",
+   "company": "製造販売元／千寿製薬株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "1317712Q1033_1_09",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1317712Q1033_1_09/",
+   "fetched_at": "2026-12-01 23:07:09",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/380086_1317712Q1033_1_09",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/380086_1317712Q1033_1_09",
+   "meta": {
+    "packins_no": "1317712Q1033_1_09",
+    "company_id": "380086",
+    "revision": {
+     "current": {
+      "ym": "2023-07",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "ピマリシン点眼液5％「センジュ」"
+    ],
+    "generic_name": "ピマリシン",
+    "therapeutic_class": "抗真菌剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ビラスチンOD錠20mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／日本ケミファ株式会社",
+   "reason": "更新",
+   "packins_no": "4490033F2083_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490033F2083_1_02/",
+   "fetched_at": "2026-12-01 23:07:11",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_4490033F2083_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_4490033F2083_1_02",
+   "meta": {
+    "packins_no": "4490033F2083_1_02",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ビラスチンOD錠20mg「ダイト」"
+    ],
+    "generic_name": "ビラスチン",
+    "therapeutic_class": "アレルギー性疾患治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ビラスチンOD錠20mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／株式会社フェルゼンファーマ",
+   "reason": "更新",
+   "packins_no": "4490033F2083_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490033F2083_2_02/",
+   "fetched_at": "2026-12-01 23:07:14",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_4490033F2083_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_4490033F2083_2_02",
+   "meta": {
+    "packins_no": "4490033F2083_2_02",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ビラスチンOD錠20mg「ダイト」"
+    ],
+    "generic_name": "ビラスチン",
+    "therapeutic_class": "アレルギー性疾患治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ビラスチンOD錠20mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "4490033F2083_3_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490033F2083_3_02/",
+   "fetched_at": "2026-12-01 23:07:44",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_4490033F2083_3_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_4490033F2083_3_02",
+   "meta": {
+    "packins_no": "4490033F2083_3_02",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ビラスチンOD錠20mg「ダイト」"
+    ],
+    "generic_name": "ビラスチン",
+    "therapeutic_class": "アレルギー性疾患治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒104-0028　東京都中央区八重洲2-2-1\n東京ミッドタウン八重洲　八重洲セントラルタワー 8F"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "リズミック錠10mg",
+   "company": "製造販売元／住友ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "2190022F1024_1_20",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2190022F1024_1_20/",
+   "fetched_at": "2026-12-01 23:07:47",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400093_2190022F1024_1_20",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400093_2190022F1024_1_20",
+   "meta": {
+    "packins_no": "2190022F1024_1_20",
+    "company_id": "400093",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2024-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "リズミック錠10mg"
+    ],
+    "generic_name": "アメジニウムメチル硫酸塩",
+    "therapeutic_class": "本態性・起立性・透析時低血圧治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "タガメット錠200mg",
+   "company": "製造販売元／住友ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "2325001F1211_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2325001F1211_1_02/",
+   "fetched_at": "2026-12-01 23:08:43",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400093_2325001F1211_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400093_2325001F1211_1_02",
+   "meta": {
+    "packins_no": "2325001F1211_1_02",
+    "company_id": "400093",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2025-04",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "タガメット錠200mg"
+    ],
+    "generic_name": "シメチジン",
+    "therapeutic_class": "H2受容体拮抗剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "グリミクロンHA錠20mg／グリミクロン錠40mg",
+   "company": "製造販売元／住友ファーマ株式会社 / 提携／レ ラボラトワール セルヴィエ（フランス）",
+   "reason": "更新",
+   "packins_no": "3961007F1115_1_15",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3961007F1115_1_15/",
+   "fetched_at": "2026-12-01 23:08:46",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400093_3961007F1115_1_15",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400093_3961007F1115_1_15",
+   "meta": {
+    "packins_no": "3961007F1115_1_15",
+    "company_id": "400093",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-04",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "グリミクロンHA錠20mg",
+     "グリミクロン錠40mg"
+    ],
+    "generic_name": "グリクラジド",
+    "therapeutic_class": "スルホニルウレア系経口血糖降下剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アフリベルセプトBS硝子体内注射液40mg/mL...",
+   "company": "選任外国製造医薬品等製造販売業者／第一三共エスファ株式会社 / 外国製造医薬品等特例承認取得者／SamChunDang Pharm. Co., Ltd.（韓国） / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "1319411A1022_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1319411A1022_1_01/",
+   "fetched_at": "2026-12-01 23:08:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430773_1319411A1022_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430773_1319411A1022_1_01",
+   "meta": {
+    "packins_no": "1319411A1022_1_01",
+    "company_id": "430773",
+    "revision": {
+     "current": {
+      "ym": "2026-11",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "アフリベルセプトBS硝子体内注射液40mg/mL「SCD」"
+    ],
+    "generic_name": "アフリベルセプト（遺伝子組換え）［アフリベルセプト後続3］硝子体内注射液",
+    "therapeutic_class": "眼科用VEGF※）阻害剤 / ※）VEGF：vascular endothelial growth factor（血管内皮増殖因子）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "第一三共エスファ株式会社　お客様相談室"
+    },
+    {
+     "path": [],
+     "text": "選任外国製造医薬品等製造販売業者"
+    },
+    {
+     "path": [],
+     "text": "販売提携"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アフリベルセプトBS硝子体内注射用キット...",
+   "company": "選任外国製造医薬品等製造販売業者／第一三共エスファ株式会社 / 外国製造医薬品等特例承認取得者／SamChunDang Pharm. Co., Ltd.（韓国） / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "1319411G1025_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1319411G1025_1_01/",
+   "fetched_at": "2026-12-01 23:08:51",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430773_1319411G1025_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430773_1319411G1025_1_01",
+   "meta": {
+    "packins_no": "1319411G1025_1_01",
+    "company_id": "430773",
+    "revision": {
+     "current": {
+      "ym": "2026-11",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "アフリベルセプトBS硝子体内注射用キット40mg/mL「SCD」"
+    ],
+    "generic_name": "アフリベルセプト（遺伝子組換え）［アフリベルセプト後続3］硝子体内注射液",
+    "therapeutic_class": "眼科用VEGF※）阻害剤 / ※）VEGF：vascular endothelial growth factor（血管内皮増殖因子）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "第一三共エスファ株式会社　お客様相談室"
+    },
+    {
+     "path": [],
+     "text": "選任外国製造医薬品等製造販売業者"
+    },
+    {
+     "path": [],
+     "text": "販売提携"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ロコイド軟膏0.1%／ロコイドクリーム0.1%",
+   "company": "製造販売元／チェプラファーム株式会社",
+   "reason": "新規",
+   "packins_no": "2646717M1096_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2646717M1096_2_01/",
+   "fetched_at": "2026-12-01 23:09:18",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/450900_2646717M1096_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/450900_2646717M1096_2_01",
+   "meta": {
+    "packins_no": "2646717M1096_2_01",
+    "company_id": "450900",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2021-12",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ロコイド軟膏0.1%",
+     "ロコイドクリーム0.1%"
+    ],
+    "generic_name": "ヒドロコルチゾン酪酸エステル",
+    "therapeutic_class": "外用副腎皮質ホルモン剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "チェプラファーム株式会社　メディカルインフォメーションセンター"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "チェプラファーム株式会社"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "5−FU注250mg／5−FU注1000mg",
+   "company": "製造販売元／チェプラファーム株式会社",
+   "reason": "新規",
+   "packins_no": "4223401A3022_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4223401A3022_2_01/",
+   "fetched_at": "2026-12-01 23:10:12",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/450900_4223401A3022_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/450900_4223401A3022_2_01",
+   "meta": {
+    "packins_no": "4223401A3022_2_01",
+    "company_id": "450900",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第6版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第5版"
+     }
+    },
+    "brands": [
+     "5−FU注250mg",
+     "5−FU注1000mg"
+    ],
+    "generic_name": "フルオロウラシル",
+    "therapeutic_class": "抗悪性腫瘍剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "チェプラファーム株式会社　メディカルインフォメーションセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒101-0021　東京都千代田区外神田4丁目14-1"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "TEL：0120-772-073\nhttps://www.cheplapharm.jp/"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "チェプラファーム株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都千代田区外神田4丁目14-1"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "5−FU軟膏5%協和",
+   "company": "製造販売元／チェプラファーム株式会社",
+   "reason": "新規",
+   "packins_no": "4223701M1047_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4223701M1047_2_01/",
+   "fetched_at": "2026-12-01 23:10:38",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/450900_4223701M1047_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/450900_4223701M1047_2_01",
+   "meta": {
+    "packins_no": "4223701M1047_2_01",
+    "company_id": "450900",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2022-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "5−FU軟膏5%協和"
+    ],
+    "generic_name": "フルオロウラシル",
+    "therapeutic_class": "抗腫瘍外用剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "チェプラファーム株式会社　メディカルインフォメーションセンター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒101-0021　東京都千代田区外神田4丁目14-1"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "TEL：0120-772-073\nhttps://www.cheplapharm.jp/"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "チェプラファーム株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都千代田区外神田4丁目14-1"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ゾルピデム酒石酸塩錠5mg「トーワ」／ゾ...",
+   "company": "製造販売元／東和薬品株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "1129009F1289_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1129009F1289_2_01/",
+   "fetched_at": "2026-12-01 23:10:41",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_1129009F1289_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_1129009F1289_2_01",
+   "meta": {
+    "packins_no": "1129009F1289_2_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "ゾルピデム酒石酸塩錠5mg「トーワ」",
+     "ゾルピデム酒石酸塩錠10mg「トーワ」"
+    ],
+    "generic_name": "ゾルピデム酒石酸塩錠",
+    "therapeutic_class": "入眠剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ワイキャンス外用液0.71%",
+   "company": "製造販売元／鳥居薬品株式会社",
+   "reason": "更新",
+   "packins_no": "2649736Q1025_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2649736Q1025_1_04/",
+   "fetched_at": "2026-12-01 23:10:43",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480306_2649736Q1025_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480306_2649736Q1025_1_04",
+   "meta": {
+    "packins_no": "2649736Q1025_1_04",
+    "company_id": "480306",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "ワイキャンス外用液0.71%"
+    ],
+    "generic_name": "カンタリジン",
+    "therapeutic_class": "ウイルス性疣贅治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "イブトロジーカプセル200mg",
+   "company": "製造販売元／日本化薬株式会社",
+   "reason": "更新",
+   "packins_no": "4291095M1024_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291095M1024_1_03/",
+   "fetched_at": "2026-12-01 23:10:46",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530191_4291095M1024_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530191_4291095M1024_1_03",
+   "meta": {
+    "packins_no": "4291095M1024_1_03",
+    "company_id": "530191",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "イブトロジーカプセル200mg"
+    ],
+    "generic_name": "タレトレクチニブアジピン酸塩",
+    "therapeutic_class": "抗悪性腫瘍剤/チロシンキナーゼ阻害剤"
+   },
+   "revised": [],
+   "diff": {
+    "prev_packins_no": "4291095M1024_1_02",
+    "prev_fetched_at": "2026-11-03 15:31:44",
+    "prev_seen_date": "2026-11-02",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第2版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第4版"
+     },
+     {
+      "kind": "removed",
+      "path": "２５.保険給付上の注意",
+      "before": "本剤は新医薬品であるため、厚生労働省告示第107号（平成18年3月6日付）に基づき、2026年11月末日までは、1回14日分を限度とした投薬しか認められない。",
+      "after": null
+     }
+    ]
+   }
+  },
+  {
+   "brand": "デスロラタジン錠5mg「ケミファ」",
+   "company": "製造販売元／日本ケミファ株式会社",
+   "reason": "更新",
+   "packins_no": "4490032F1031_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490032F1031_1_02/",
+   "fetched_at": "2026-12-01 23:11:13",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530213_4490032F1031_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530213_4490032F1031_1_02",
+   "meta": {
+    "packins_no": "4490032F1031_1_02",
+    "company_id": "530213",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "デスロラタジン錠5mg「ケミファ」"
+    ],
+    "generic_name": "デスロラタジン錠",
+    "therapeutic_class": "持続性選択H1受容体拮抗・アレルギー性疾患治療剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "100錠［10錠（PTP）×10］\n100錠［ポリエチレンビン、バラ］\n500錠［10錠（PTP）×50］"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "デスロラタジン錠5mg「ケミファ」",
+   "company": "製造販売元／日本ケミファ株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "4490032F1031_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490032F1031_2_02/",
+   "fetched_at": "2026-12-01 23:11:39",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530213_4490032F1031_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530213_4490032F1031_2_02",
+   "meta": {
+    "packins_no": "4490032F1031_2_02",
+    "company_id": "530213",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "デスロラタジン錠5mg「ケミファ」"
+    ],
+    "generic_name": "デスロラタジン錠",
+    "therapeutic_class": "持続性選択H1受容体拮抗・アレルギー性疾患治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ミグリトール錠25mg「JG」／ミグリトール...",
+   "company": "製造販売元／日本ジェネリック株式会社",
+   "reason": "更新",
+   "packins_no": "3969009F1040_1_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969009F1040_1_06/",
+   "fetched_at": "2026-12-01 23:12:30",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/580591_3969009F1040_1_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/580591_3969009F1040_1_06",
+   "meta": {
+    "packins_no": "3969009F1040_1_06",
+    "company_id": "580591",
+    "revision": {
+     "current": {
+      "ym": "2026-11",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ミグリトール錠25mg「JG」",
+     "ミグリトール錠50mg「JG」",
+     "ミグリトール錠75mg「JG」"
+    ],
+    "generic_name": "ミグリトール錠",
+    "therapeutic_class": "糖尿病食後過血糖改善剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２２.包装",
+      "〈ミグリトール錠50mg「JG」〉"
+     ],
+     "text": "〈ミグリトール錠50mg「JG」〉"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "トリキュラー錠28",
+   "company": "製造販売元／バイエル薬品株式会社",
+   "reason": "更新",
+   "packins_no": "254910BF2043_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/254910BF2043_1_02/",
+   "fetched_at": "2026-12-01 23:12:32",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/630004_254910BF2043_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/630004_254910BF2043_1_02",
+   "meta": {
+    "packins_no": "254910BF2043_1_02",
+    "company_id": "630004",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2020-06",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "トリキュラー錠28"
+    ],
+    "generic_name": "レボノルゲストレル・エチニルエストラジオール",
+    "therapeutic_class": "経口避妊剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "経口避妊剤使用開始1年間の飲み忘れを含めた一般的使用における失敗率は7%との報告がある。"
+    },
+    {
+     "path": [
+      "(3)"
+     ],
+     "text": "本剤の投与にあたっては飲み忘れ等がないよう服用方法を十分指導すること。万一飲み忘れがあった場合（白色糖衣錠（大）を除く）、翌日までに気付いたならば直ちに飲み忘れた錠剤を服用し、その日の錠剤も通常どおりに服用させる。\n2日以上連続して飲み忘れがあった場合は服用を中止させ、次の月経を待ち投与を再開させること。なお、飲み忘れにより妊娠する可能性が高くなるので、その周期は他の避妊法を使用させること。"
+    },
+    {
+     "path": [],
+     "text": "HIVプロテアーゼ阻害剤"
+    },
+    {
+     "path": [],
+     "text": "7"
+    },
+    {
+     "path": [],
+     "text": "0.3"
+    },
+    {
+     "path": [],
+     "text": "0.4"
+    },
+    {
+     "path": [],
+     "text": "13"
+    },
+    {
+     "path": [],
+     "text": "2～23"
+    },
+    {
+     "path": [],
+     "text": "Cason P, et al.: Contraceptive Technology: Twenty-second Edition. Burlington. Jones-Bartlett Learning. 2023"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "注射用水／注射用水／注射用水／注射用...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "更新",
+   "packins_no": "7131400A2153_1_07",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/7131400A2153_1_07/",
+   "fetched_at": "2026-12-01 23:12:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_7131400A2153_1_07",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_7131400A2153_1_07",
+   "meta": {
+    "packins_no": "7131400A2153_1_07",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-12",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "注射用水",
+     "注射用水",
+     "注射用水",
+     "注射用水",
+     "注射用水",
+     "注射用水",
+     "注射用水",
+     "注射用水"
+    ],
+    "generic_name": "注射用水",
+    "therapeutic_class": "注射用水"
+   },
+   "revised": [
+    {
+     "path": [
+      "２０.取扱い上の注意",
+      "(2)",
+      "(1)"
+     ],
+     "text": "容器表面に水滴や結晶が認められる場合"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ヘルネクシオス錠60mg",
+   "company": "製造販売元／日本ベーリンガーインゲルハイム株式会社",
+   "reason": "更新",
+   "packins_no": "4291096F1020_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291096F1020_1_03/",
+   "fetched_at": "2026-12-01 23:13:01",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650168_4291096F1020_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650168_4291096F1020_1_03",
+   "meta": {
+    "packins_no": "4291096F1020_1_03",
+    "company_id": "650168",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-11",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ヘルネクシオス錠60mg"
+    ],
+    "generic_name": "ゾンゲルチニブ",
+    "therapeutic_class": "抗悪性腫瘍剤／HER2阻害剤\nHER2：Human Epidermal Growth Factor Receptor Type 2（ヒト上皮増殖因子受容体2型、別称：c-erbB-2） / HER2：Human Epidermal Growth Factor Receptor Type 2（ヒト上皮増殖因子受容体2型、別称：c-erbB-2） / ゾンゲルチニブ"
+   },
+   "revised": [],
+   "diff": {
+    "prev_packins_no": "4291096F1020_1_02",
+    "prev_fetched_at": "2026-11-21 18:33:47",
+    "prev_seen_date": "2026-11-16",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第2版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第4版"
+     },
+     {
+      "kind": "removed",
+      "path": "２５.保険給付上の注意",
+      "before": "本剤は新医薬品であるため、厚生労働省告示第107号（平成18年3月6日付）に基づき、2026年11月末日までは、投薬は1回14日分を限度とされている。",
+      "after": null
+     }
+    ]
+   }
+  },
+  {
+   "brand": "フジケノン粒状錠125",
+   "company": "製造販売元／藤本製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3999066F1020_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999066F1020_1_02/",
+   "fetched_at": "2026-12-01 23:13:29",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670142_3999066F1020_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670142_3999066F1020_1_02",
+   "meta": {
+    "packins_no": "3999066F1020_1_02",
+    "company_id": "670142",
+    "revision": {
+     "current": {
+      "ym": "2025-09",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "フジケノン粒状錠125"
+    ],
+    "generic_name": "ケノデオキシコール酸粒状錠",
+    "therapeutic_class": "脳腱黄色腫症治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ナルティークOD錠75mg",
+   "company": "製造販売元／ファイザー株式会社 / 提携／エーザイ株式会社",
+   "reason": "更新",
+   "packins_no": "1190035F1027_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1190035F1027_1_03/",
+   "fetched_at": "2026-12-01 23:14:23",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/672212_1190035F1027_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/672212_1190035F1027_1_03",
+   "meta": {
+    "packins_no": "1190035F1027_1_03",
+    "company_id": "672212",
+    "revision": {
+     "current": {
+      "ym": "2025-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ナルティークOD錠75mg"
+    ],
+    "generic_name": "リメゲパント硫酸塩水和物",
+    "therapeutic_class": "経口CGRP受容体拮抗薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.１ 重大な副作用",
+      "過敏症（頻度不明）"
+     ],
+     "text": "過敏症（頻度不明）"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "1190035F1027_1_02",
+    "prev_fetched_at": "2026-09-01 17:03:42",
+    "prev_seen_date": "2026-09-01",
+    "changes": [
+     {
+      "kind": "changed",
+      "path": "２４.文献請求先及び問い合わせ先",
+      "before": "フリーダイアル　0120-419-497",
+      "after": "フリーダイヤル　0120-419-497"
+     },
+     {
+      "kind": "removed",
+      "path": "２５.保険給付上の注意",
+      "before": "本剤は新医薬品であるため、厚生労働省告示第107号（平成18年3月6日付）に基づき、2026年11月末日までは、投薬は1回14日分を限度とされています。",
+      "after": null
+     }
+    ]
+   }
+  }
+ ],
+ "deletes": [
+  {
+   "brand": "モビコール配合内用剤LD／モビコール配合内用剤HD",
+   "company": "製造販売元／EAファーマ株式会社 / 販売／持田製薬株式会社",
+   "reason": "業務委託契約満了のため",
+   "yj_hint": "2359110B2025_2_02"
+  },
+  {
+   "brand": "ミルマグ錠350mg",
+   "company": "製造販売元／エムジーファーマ株式会社 / 発売元／共和薬品工業株式会社",
+   "reason": "発売元共和薬品工業株式会社の最終製品の使用期限が満了したため",
+   "yj_hint": "2344003F1038_1_04"
+  },
+  {
+   "brand": "レグパラ錠12.5mg／レグパラ錠25mg／レグパラ錠75mg",
+   "company": "製造販売元／協和キリン株式会社",
+   "reason": "2026年11月30日に販売中止、最終出荷製品の使用期限満了のため",
+   "yj_hint": "3999023F1022_2_11"
+  },
+  {
+   "brand": "5−FU注250mg／5−FU注1000mg",
+   "company": "製造販売元／協和キリン株式会社",
+   "reason": "2026年12月1日よりチェプラファーム株式会社へ製造販売承認の承継のため",
+   "yj_hint": "4223401A3022_1_17"
+  },
+  {
+   "brand": "5−FU軟膏5%協和",
+   "company": "製造販売元／協和キリン株式会社",
+   "reason": "2026年12月1日よりチェプラファーム株式会社へ製造販売承認の承継のため",
+   "yj_hint": "4223701M1047_1_10"
+  },
+  {
+   "brand": "ベナゼプリル塩酸塩錠2.5mg「サワイ」／ベナゼプリル塩酸塩錠5mg「サワイ」／ベナゼプリル塩酸塩錠10mg「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "最終出荷製品の使用期限満了のため。",
+   "yj_hint": "2144007F1051_1_06"
+  },
+  {
+   "brand": "ミゾリビン錠25mg「サワイ」／ミゾリビン錠50mg「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "最終出荷製品の使用期限満了のため。",
+   "yj_hint": "3999002F1039_2_02"
+  },
+  {
+   "brand": "イリノテカン塩酸塩点滴静注液40mg「サワイ」／イリノテカン塩酸塩点滴静注液100mg「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "最終出荷製品の使用期限満了のため。",
+   "yj_hint": "4240404A1067_1_15"
+  },
+  {
+   "brand": "スルピリド錠50mg「CH」",
+   "company": "製造販売元／長生堂製薬株式会社 / 販売元／日本ジェネリック株式会社",
+   "reason": "最終ロット使用期限終了の為。",
+   "yj_hint": "2329009F1187_2_11"
+  },
+  {
+   "brand": "セフジトレンピボキシル錠100mg「CH」",
+   "company": "製造販売元／長生堂製薬株式会社 / 販売元／日本ジェネリック株式会社",
+   "reason": "最終ロット使用期限終了の為。",
+   "yj_hint": "6132015F1045_2_10"
+  },
+  {
+   "brand": "サラゾスルファピリジン腸溶錠250mg「CH」（旧製品：処方変更前、使用期限2026年11月まで）／サラゾスルファピリジン腸溶錠500mg「CH」",
+   "company": "製造販売元（輸入元）／長生堂製薬株式会社 / 販売元／日本ジェネリック株式会社",
+   "reason": "最終ロット使用期限終了の為。",
+   "yj_hint": "6219001H1102_2_01"
+  },
+  {
+   "brand": "ロキソプロフェンNa錠60mg「あすか」",
+   "company": "製造販売元／あすか製薬株式会社 / 販売元／武田薬品工業株式会社",
+   "reason": "承継のため",
+   "yj_hint": "1149019F1722_1_05"
+  },
+  {
+   "brand": "レバミピド錠100mg「あすか」",
+   "company": "製造販売元／あすか製薬株式会社 / 販売元／武田薬品工業株式会社",
+   "reason": "承継のため",
+   "yj_hint": "2329021F1080_1_04"
+  },
+  {
+   "brand": "ロコイド軟膏0.1%／ロコイドクリーム0.1%",
+   "company": "製造販売元／鳥居薬品株式会社 / 提携先／CHEPLAPHARM Arzneimittel GmbH",
+   "reason": "2026年12月1日よりチェプラファーム株式会社へ製造販売承認の承継のため",
+   "yj_hint": "2646717M1096_1_05"
+  },
+  {
+   "brand": "ドネペジル塩酸塩錠3mg「ケミファ」／ドネペジル塩酸塩錠5mg「ケミファ」／ドネペジル塩酸塩錠10mg「ケミファ」",
+   "company": "製造販売元／日本ケミファ株式会社",
+   "reason": "最終出荷製品の使用期限満了のため。",
+   "yj_hint": "1190012F1166_1_13"
+  },
+  {
+   "brand": "ドネペジル塩酸塩錠3mg「ケミファ」／ドネペジル塩酸塩錠5mg「ケミファ」",
+   "company": "製造販売元／日本ケミファ株式会社 / 販売元／日本薬品工業株式会社",
+   "reason": "最終出荷製品の使用期限満了のため。",
+   "yj_hint": "1190012F1166_2_11"
+  },
+  {
+   "brand": "アセトアミノフェン細粒20%「マルイシ」",
+   "company": "製造販売元／丸石製薬株式会社",
+   "reason": "最終出荷製品の使用期限満了のため",
+   "yj_hint": "1141007C1164_2_06"
+  },
+  {
+   "brand": "ツロブテロールテープ0.5mg「MED」／ツロブテロールテープ1mg「MED」／ツロブテロールテープ2mg「MED」",
+   "company": "製造販売元／メディサ新薬株式会社 / 販売元／杏林製薬株式会社 / 発売元／キョーリンリメディオ株式会社",
+   "reason": "最終出荷製品の使用期限満了のため。",
+   "yj_hint": "2259707S1110_1_13"
+  },
+  {
+   "brand": "クロルヘキシジングルコン酸塩消毒液20%「ヤクハン」",
+   "company": "製造販売元／ヤクハン製薬株式会社 / 発売元／中北薬品株式会社",
+   "reason": "中北薬品株式会社による販売が中止となり、その最終出荷ロットの使用期限が経過したため。",
+   "yj_hint": "2619713Q1203_3_01"
+  },
+  {
+   "brand": "テプレノンカプセル50mg「YD」／テプレノン細粒10%「YD」",
+   "company": "製造販売元／陽進堂ホールディングス株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "共創未来ファーマ株式会社において販売中止となり、最終出荷ロットの使用期限が満了したため。",
+   "yj_hint": "2329012C1344_4_03"
+  },
+  {
+   "brand": "エピナスチン塩酸塩錠10mg「YD」／エピナスチン塩酸塩錠20mg「YD」",
+   "company": "製造販売元／陽進堂ホールディングス株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "共創未来ファーマ株式会社において販売中止となり、最終出荷ロットの使用期限が満了したため。",
+   "yj_hint": "4490014F1238_4_03"
+  }
+ ],
+ "created_at": "2026-12-01 23:02:49",
+ "updated_at": "2026-12-01 23:14:25",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
