@@ -10,6 +10,8 @@
              (透析投薬ガイドライン一覧を白鷺病院サイトから取り直してサイト生成。約1分)
          python src/run.py --build-only --yakka-index
              (厚労省の薬価リストの更新を確認してサイト生成。変わっていなければページを1回見るだけ・数秒)
+         python src/run.py --build-only --kyokyu-index
+             (厚労省の医療用医薬品供給状況のExcelの更新を確認してサイト生成。変わっていなければページを1回見るだけ・数秒)
          python src/run.py --build-only --juutoku-index
              (重篤副作用疾患別対応マニュアルの一覧をPMDA・厚労省から取り直してサイト生成。3ページ・数秒。
               ふだんは --shikibetsu(PC側タスク)のついでに1日1回自動で取り直す)
@@ -32,6 +34,7 @@ import yakka_index  # noqa: E402
 import fukusayo_index  # noqa: E402
 import yakuri_index  # noqa: E402
 import juutoku_index  # noqa: E402
+import kyokyu_index  # noqa: E402
 
 
 def main() -> int:
@@ -50,6 +53,8 @@ def main() -> int:
                     help="重篤副作用疾患別対応マニュアルの一覧(data/juutoku_index.json)をPMDA・厚労省のページから取り直す(3ページ・数秒。今日取得済みでも読み直す)")
     ap.add_argument("--yakka-index", action="store_true",
                     help="厚労省の薬価リスト(data/yakka_index.json)の更新を確認し、変わっていれば取り直す(数秒)")
+    ap.add_argument("--kyokyu-index", action="store_true",
+                    help="厚労省の医療用医薬品供給状況(data/kyokyu_index.json)の更新を確認し、変わっていれば取り直す(数秒)")
     a = ap.parse_args()
     root = Path(a.root)
     if a.touseki_index:
@@ -74,6 +79,13 @@ def main() -> int:
             print(json.dumps({k: meta.get(k) for k in ("fetched_at", "applied", "count")}, ensure_ascii=False))
         except Exception as e:  # noqa: BLE001
             print(f"!! 薬価リストの更新に失敗(古いリストのまま続行): {e}")
+    if a.kyokyu_index:
+        # 供給状況検索。厚労省サイトが落ちていても止めない。古い一覧のまま続行
+        try:
+            meta = kyokyu_index.refresh(root)
+            print(json.dumps({k: meta.get(k) for k in ("fetched_at", "as_of", "count", "new")}, ensure_ascii=False))
+        except Exception as e:  # noqa: BLE001
+            print(f"!! 供給状況の更新に失敗(古い一覧のまま続行): {e}")
     if a.shikibetsu:
         # 失敗しても添付文書ウォッチ本体(取得・コミット)は止めない
         # 術前休薬・禁忌チェック/造影剤チェック(data/chuui_index.json)は、識別コードの取得で落としたXMLをそのまま受け取る(PMDAへのアクセスを増やさない)

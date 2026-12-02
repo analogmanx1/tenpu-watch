@@ -267,6 +267,25 @@ ICONS: dict[str, list[str]] = {
         ".kkkkkkkkkkkkkk.",
         "................",
     ],
+    # 供給状況検索(2026-12-02 追加): 黄色いテープを貼った段ボール箱(📦)。ふたはオレンジ、右下に白い荷札
+    "kyokyu": [
+        "................",
+        "................",
+        ".kkkkkkkkkkkkkk.",
+        ".koooooyyoooook.",
+        ".kkkkkkkkkkkkkk.",
+        ".knnnnnyynnnnnk.",
+        ".knnnnnyynnnnnk.",
+        ".knnnnnyynnnnnk.",
+        ".knnnnnyynnnnnk.",
+        ".knnnnnyynnnnnk.",
+        ".knnnnnyynwwwnk.",
+        ".knnnnnyynwbwnk.",
+        ".knnnnnyynwwwnk.",
+        ".knnnnnyynnnnnk.",
+        ".kkkkkkkkkkkkkk.",
+        "................",
+    ],
     # 蓄積率計算: 方眼の板に、上がって平らになる赤い線(オレンジの点線=定常状態)
     "accumulation": [
         "................",

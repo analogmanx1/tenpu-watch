@@ -1,12 +1,14 @@
-name: if-index (インタビューフォーム/添付文書/透析GL/薬価一覧の毎日更新)
+name: if-index (インタビューフォーム/添付文書/透析GL/薬価/供給状況一覧の毎日更新)
 
 # 毎日 00:15 JST に、PMDAの検索を薬効分類ごとに回して data/if_index.json(インタビューフォーム)と
 # data/tenpu_index.json(添付文書)を作り直し、あわせて白鷺病院の索引から data/touseki_index.json(透析投薬ガイドライン。約1分)も
 # 取り直して、サイトを再生成して公開する(合計20〜30分)。
 # 厚労省の薬価リスト(data/yakka_index.json。添付文書検索の「規格ごとの薬価」)も同じときに確認する
 # (ページを1回見て、Excelが変わったときだけ4ファイルを取り直す。数秒)。
+# 厚労省の医療用医薬品供給状況(data/kyokyu_index.json。供給状況検索)も同じときに確認する
+# (ページを1回見て、新しい日付のExcelが出ていたら1ファイル約1.5MBを取り直す。数秒。2026-12-02 追加)。
 # すぐ取り直したいときは Actions タブ → 「if-index」 → Run workflow
-# (「target」で touseki を選ぶと透析GLだけ・約2分、yakka を選ぶと薬価リストだけ・約1分)。
+# (「target」で touseki を選ぶと透析GLだけ・約2分、yakka を選ぶと薬価リストだけ・約1分、kyokyu を選ぶと供給状況だけ・約1分)。
 # 時刻を変えるときは下の cron を直す(UTC表記。JST−9時間。ちょうど0分はGitHubが混むので少しずらすのがコツ)。
 on:
   schedule:
@@ -14,13 +16,14 @@ on:
   workflow_dispatch:        # 手動実行ボタン
     inputs:
       target:
-        description: "取り直す一覧(all=IF+添付文書+透析GL+薬価 ／ touseki=透析GLだけ・約2分 ／ yakka=薬価リストだけ・約1分)"
+        description: "取り直す一覧(all=IF+添付文書+透析GL+薬価+供給状況 ／ touseki=透析GLだけ・約2分 ／ yakka=薬価リストだけ・約1分 ／ kyokyu=供給状況だけ・約1分)"
         type: choice
         default: all
         options:
           - all
           - touseki
           - yakka
+          - kyokyu
 
 permissions:
   contents: write
@@ -54,8 +57,10 @@ jobs:
             python src/run.py --build-only --touseki-index
           elif [ "$TARGET" = "yakka" ]; then
             python src/run.py --build-only --yakka-index
+          elif [ "$TARGET" = "kyokyu" ]; then
+            python src/run.py --build-only --kyokyu-index
           else
-            python src/run.py --build-only --if-index --tenpu-index --touseki-index --yakka-index
+            python src/run.py --build-only --if-index --tenpu-index --touseki-index --yakka-index --kyokyu-index
           fi
 
       - name: 変更をコミット
@@ -66,7 +71,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "auto: $(date +'%Y-%m-%d %H:%M') JST インタビューフォーム/添付文書/透析GL/薬価一覧を更新"
+            git commit -m "auto: $(date +'%Y-%m-%d %H:%M') JST インタビューフォーム/添付文書/透析GL/薬価/供給状況一覧を更新"
             git push
           fi
 

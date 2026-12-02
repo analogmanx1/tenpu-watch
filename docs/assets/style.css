@@ -88,6 +88,10 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .tierbtn.on{color:#fff;border-color:transparent}.tierbtn.on.k0{background:#b8321a}.tierbtn.on.k1{background:#a06a00}.tierbtn.on.k2{background:#777}.tierbtn.on.k3{background:#2a62b8}
 .tiers select{font-size:.9rem;padding:.3rem .4rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);margin-left:auto}
 .badge.k0{background:#b8321a}.badge.k1{background:#a06a00}.badge.k2{background:#777}.badge.k3{background:#2a62b8}
+/* ---- 供給状況検索(kyokyu)。出荷対応の色: s1=通常出荷(緑) s2=限定出荷(橙) s5=供給停止(赤) ---- */
+.badge.s1{background:#1f8f4e}.badge.s2{background:#c46a00}.badge.s5{background:#b8321a}
+.tierbtn.on.kk{background:var(--acc)}.tierbtn.on.s2{background:#c46a00}
+.kyo .why{margin-top:.15rem}
 .sjname{font-size:1.05rem}
 .sjh{margin:.35rem 0 .35rem .1rem;padding:.1rem 0 .1rem .6rem;border-left:4px solid var(--k2);font-size:.95rem}
 .sjh.k0{border-left-color:var(--k0)}.sjh.k1{border-left-color:var(--k1)}.sjh.k3{border-left-color:var(--acc)}

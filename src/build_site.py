@@ -17,6 +17,7 @@ data/days/*.json から静的サイト(docs/)を生成する。
   docs/shujutsu/index.html + index.json … 術前休薬・禁忌チェック(元データは data/chuui_index.json。src/chuui_index.py が自宅PCで差分更新)
   docs/zouei/index.html + index.json … 造影剤チェック(同上。chuui_index.py の THEMES にテーマを足すと同じ型のページを増やせる)
   docs/juutoku/index.html … 重篤副作用マニュアル(元データは data/juutoku_index.json。src/juutoku_index.py がPMDA・厚労省のページから作る)
+  docs/kyokyu/index.html + index.json … 供給状況検索(元データは data/kyokyu_index.json。src/kyokyu_index.py が厚労省の供給状況Excelから作る)。DSJPはリンクだけ
   docs/assets/style.css            … 共通デザイン
   docs/tools/*.html                … 手作りのツール(計算機など)。ここは生成対象外、読むだけ
   ※ watch/ if/ toolbox/ assets/ index.html 以外は書き換えない
@@ -40,6 +41,7 @@ import yakka_index  # noqa: E402  (添付文書検索の「規格ごとの薬価
 import fukusayo_index  # noqa: E402  (副作用検索の「頻度の帯ごと」のまとめ)
 import yakuri_index  # noqa: E402  (薬理作用検索の「18. 薬効薬理」+IFのPDFの突き合わせ)
 import juutoku_index  # noqa: E402  (重篤副作用疾患別対応マニュアルのURL(PMDA・厚労省))
+import kyokyu_index  # noqa: E402  (医療用医薬品供給状況(厚労省)のURL・DSJPの検索URL)
 
 JST = timezone(timedelta(hours=9))
 WEEK_URL = "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
@@ -58,6 +60,8 @@ SHUJUTSU_TITLE = "術前休薬・禁忌チェック"   # 添付文書の禁忌�
 ZOUEI_TITLE = "造影剤チェック(休薬・併用注意)"   # 同じく「造影剤を使うときの休薬・併用注意」の記載を集めた一覧
 JUUTOKU_TITLE = "重篤副作用マニュアル"   # 2026-12-02 追加。メニュー・タイルの名前(ページの見出しは正式名 JUUTOKU_FULL)
 JUUTOKU_FULL = "重篤副作用疾患別対応マニュアル"   # PMDA・厚労省の正式名
+KYOKYU_TITLE = "供給状況検索"   # 2026-12-02 追加。厚労省「医療用医薬品供給状況」を薬の名前で探す+DSJPへのリンク
+KYOKYU_MAX = 300   # 供給状況検索: 一度に表示する件数の上限(多いときは「もう少し絞って」と出す)
 MOBILE_MAX = 800   # この幅(px)以下を「スマホ表示」にする(CSSの @media と nav.js の両方に入る。1か所で変えられる)
 YAKKA_OPEN_MAX = 3   # 添付文書検索の薬価: 規格がこの数までなら最初から表示、多いと「薬価(◯規格)を表示 ▾」で畳む
 IF_PDF_BASE ="https://www.info.pmda.go.jp/go/interview/"                 # if_index.py の IF_BASE と同じ
@@ -188,6 +192,7 @@ def top_nav(rel: str, tools: list[dict]) -> str:
       <span class="head">🧮 ツール</span>
       {tool_links}
       <a class="head" href="{rel}juutoku/index.html">🚨 {JUUTOKU_TITLE}</a>
+      <a class="head" href="{rel}kyokyu/index.html">📦 {KYOKYU_TITLE}</a>
     </div></details>"""
     return f"""<header class="top">
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
@@ -485,6 +490,10 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .tierbtn.on{color:#fff;border-color:transparent}.tierbtn.on.k0{background:#b8321a}.tierbtn.on.k1{background:#a06a00}.tierbtn.on.k2{background:#777}.tierbtn.on.k3{background:#2a62b8}
 .tiers select{font-size:.9rem;padding:.3rem .4rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);margin-left:auto}
 .badge.k0{background:#b8321a}.badge.k1{background:#a06a00}.badge.k2{background:#777}.badge.k3{background:#2a62b8}
+/* ---- 供給状況検索(kyokyu)。出荷対応の色: s1=通常出荷(緑) s2=限定出荷(橙) s5=供給停止(赤) ---- */
+.badge.s1{background:#1f8f4e}.badge.s2{background:#c46a00}.badge.s5{background:#b8321a}
+.tierbtn.on.kk{background:var(--acc)}.tierbtn.on.s2{background:#c46a00}
+.kyo .why{margin-top:.15rem}
 .sjname{font-size:1.05rem}
 .sjh{margin:.35rem 0 .35rem .1rem;padding:.1rem 0 .1rem .6rem;border-left:4px solid var(--k2);font-size:.95rem}
 .sjh.k0{border-left-color:var(--k0)}.sjh.k1{border-left-color:var(--k1)}.sjh.k3{border-left-color:var(--acc)}
@@ -1552,6 +1561,105 @@ def render_touseki_page(idx: dict | None) -> str:
 """
 
 
+# ---------------------------------------------------------------- 供給状況検索(2026-12-02 追加)
+def render_kyokyu_page(idx: dict | None) -> str:
+    """薬の名前を打つ → 厚労省「医療用医薬品供給状況」の写しから、製品ごとの出荷対応(色つき)・出荷量・理由・見込みが即出る。
+    製品名をクリックすると DSJP の検索結果(包装ごとの状況)を別タブで開く。DSJPは規約でスクレイピング禁止なのでリンクだけ"""
+    m = (idx or {}).get("meta") or {}
+    src_url = m.get("page") or kyokyu_index.PAGE_URL
+    used = str(m.get("fetched_at") or "")[:10]
+    note = (f"一覧データ: {esc(kyokyu_index.summary(idx))}(厚労省のExcel・{esc(used)} 取得)" if m
+            else "一覧データ未作成(python src/run.py --build-only --kyokyu-index で作成)")
+    a = lambda u, t: f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)} ↗</a>'   # noqa: E731
+    return f"""
+<h1>📦 {KYOKYU_TITLE}</h1>
+<div class="ifbar">
+  <input id="q" type="search" placeholder="例: アムロジピン / カロナール / ポララミン 散" autofocus autocomplete="off">
+  <a id="dsjp" class="btn" href="{kyokyu_index.DSJP_URL}" target="_blank" rel="noopener" title="入力した言葉で DSJP(医療用医薬品供給状況データベース)の検索結果を別タブで開きます">DSJPで検索 ↗</a>
+  <a class="btn" href="{kyokyu_index.SYSTEM_URL}" target="_blank" rel="noopener" title="厚労省「医薬品安定供給・流通確認システム」の供給状況一覧を別タブで開きます">厚労省の一覧 ↗</a>
+</div>
+<details class="help" open><summary>使い方</summary><p class="small">厚生労働省が公開している「医療用医薬品供給状況」(製造販売業者からの届出の一覧)を、薬の名前で探せます。
+製品名・一般名(成分名)・会社名・薬効分類で検索。スペース区切りで絞り込み(例: <code>アムロジピン 10mg</code>)。ひらがな/全角半角の違いは気にしなくてOK。
+<b>製品名をクリックすると、DSJPでその製品の包装ごとの状況が新しいタブで開きます</b>。
+色: <span class="badge s1">通常出荷</span> <span class="badge s2">限定出荷</span> <span class="badge s5">供給停止</span>
+(「供給停止」には販売中止で薬価削除に向かっている品目も含まれます)。</p></details>
+<div class="tiers" id="mode">
+  <button class="tierbtn kk on" data-m="all" type="button">すべて</button>
+  <button class="tierbtn s2" data-m="bad" type="button">限定出荷・供給停止だけ</button>
+  <button class="tierbtn kk" data-m="new" type="button">今回の更新(NEW)だけ</button>
+</div>
+<p class="small" id="cnt"></p>
+<div id="hist"></div>
+<div id="res" class="kyo"></div>
+<p class="small" id="ifmeta">{note}。厚労省の掲載はほぼ営業日ごとで、このサイトは毎日0:15に確認して、新しいExcelが出ていれば取り直しています。
+<b>出荷の状況は日々変わります。発注・切り替えの判断の前に、卸・各社・{a(kyokyu_index.DSJP_URL, "DSJP")}・{a(kyokyu_index.SYSTEM_URL, "厚労省のシステム")}で最新を確認してください。</b><br>
+出典: 厚生労働省ホームページ「{a(src_url, "医療用医薬品供給状況")}」({esc(m.get("as_of") or "")}のExcel、{esc(used)}に利用)を加工して作成
+(検索用に並べ替え・表記を半角にそろえ、番号付きの区分名を短くしています。{a(kyokyu_index.MHLW_POLICY_URL, "厚労省の利用規約(公共データ利用規約 第1.0版)")})。
+DSJP(一般社団法人asTas)は別の団体のサイトです。DSJPの利用規約で自動取得が禁止されているため、このページはDSJPのデータを使わず、検索結果へのリンクだけを置いています。</p>
+<script src="../assets/hist.js"></script>
+<script>
+(async function(){{
+  const DSJP={json.dumps(kyokyu_index.DSJP_SEARCH)}, DSJPTOP={json.dumps(kyokyu_index.DSJP_URL)}, MAX={KYOKYU_MAX};
+  const q=document.getElementById('q'), res=document.getElementById('res'), cnt=document.getElementById('cnt'), dsjp=document.getElementById('dsjp');
+  const hist=window.searchHistory?window.searchHistory({{key:'tenpu-watch:kyokyu',box:document.getElementById('hist'),rerun:w=>{{q.value=w;run();}}}}):null;
+  res.addEventListener('click',ev=>{{ const a=ev.target.closest('a'); if(a&&hist&&a.dataset.hl){{ hist.addOpen(a.dataset.hl,a.href); const w=q.value.normalize('NFKC').trim(); if(w)hist.addQuery(w); }} }});
+  let mode='all';
+  document.querySelectorAll('#mode .tierbtn').forEach(b=>b.addEventListener('click',()=>{{
+    mode=b.dataset.m; document.querySelectorAll('#mode .tierbtn').forEach(x=>x.classList.toggle('on',x===b)); run(); }}));
+  let data;
+  cnt.textContent='一覧を読み込み中…(約1.6万品目)';
+  try{{ data=await (await fetch('index.json')).json(); }}catch(e){{ cnt.textContent='一覧データを読み込めませんでした'; return; }}
+  const items=data.items||[], T=(data.meta||{{}}).t||{{}};
+  const tt=(k,i)=>((T[k]||[])[i])||'';
+  // 出荷対応の名前 → 色(通常出荷=s1・限定出荷=s2・供給停止=s5)
+  const stc=s=>/停止/.test(s)?'s5':/限定/.test(s)?'s2':'s1';
+  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\\u3041-\\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\\s+/g,'');
+  items.forEach(e=>{{ e._n=norm(e[5]); e._g=norm(e[2]); e._st=stc(tt('ship',e[10]));
+    e._h=e._n+' '+e._g+' '+norm(e[3])+' '+norm(tt('maker',e[6]))+' '+norm(tt('yakko',e[1])); }});
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+  const md=d=>{{ const m=/^(\\d{{4}})-(\\d{{2}})-(\\d{{2}})$/.exec(d||''); return m?`${{+m[1]}}/${{+m[2]}}/${{+m[3]}}`:(d||''); }};
+  const tally=list=>{{ const c={{s1:0,s2:0,s5:0}}; list.forEach(e=>c[e._st]++); return `通常出荷 ${{c.s1.toLocaleString()}}・限定出荷 ${{c.s2.toLocaleString()}}・供給停止 ${{c.s5.toLocaleString()}}`; }};
+  function card(e){{
+    const ship=tt('ship',e[10]), why=[];
+    const rs=tt('reason',e[12]), ol=tt('outlook',e[13]), im=tt('improve',e[16]);
+    if(rs) why.push(`理由: ${{esc(rs)}}`);
+    if(ol||e[14]) why.push(`解除・解消の見込み: ${{esc([ol,e[14]].filter(Boolean).join('・'))}}`);
+    if(im||e[17]) why.push(`出荷量の改善見込み: ${{esc([im,e[17]].filter(Boolean).join('・'))}}`);
+    const tags=[tt('seihin',e[7])]; if(e[8]) tags.push('基礎的医薬品'); if(e[9]) tags.push(`供給確保医薬品(${{esc(e[9])}})`);
+    const upd=e[11]?`出荷対応の更新: ${{md(e[11])}}`:(e[18]?`更新: ${{md(e[18])}}`:'');
+    return `<div class="hit"><span class="badge ${{e._st}}">${{esc(ship)}}</span>${{e[19]?' <span class="badge new">NEW</span>':''}} `
+      +`<a class="ifa" href="${{esc(DSJP+encodeURIComponent(e[5]))}}" data-hl="${{esc(e[5])}}" target="_blank" rel="noopener" title="DSJPでこの製品の包装ごとの状況を開きます">${{esc(e[5])}}</a>`
+      +` <span class="small">(${{esc(tt('maker',e[6]))}})</span><br>`
+      +`<span class="small">規格: ${{esc(e[3])}} ｜ 一般名: ${{esc(e[2])}} ｜ ${{esc(tags.filter(Boolean).join('・'))}} ｜ 出荷量: ${{esc(tt('qty',e[15])||'-')}}${{upd?' ｜ '+upd:''}}</span>`
+      +(why.length?`<div class="small why">${{why.join(' ｜ ')}}</div>`:'')+`</div>`;
+  }}
+  function run(){{
+    const w=q.value.normalize('NFKC').trim();
+    dsjp.href=w?DSJP+encodeURIComponent(w):DSJPTOP; dsjp.textContent=w?`DSJPで「${{w.length>12?w.slice(0,12)+'…':w}}」を検索 ↗`:'DSJPで検索 ↗';
+    const kw=w.split(/\\s+/).filter(Boolean).map(norm);
+    if(!kw.length&&mode!=='new'){{
+      cnt.textContent=`全${{items.length.toLocaleString()}}品目(${{tally(items)}})。薬の名前を入力してください`;
+      res.innerHTML=''; if(hist)hist.show(); return; }}
+    if(hist)hist.hide();
+    let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
+    if(mode==='bad') hits=hits.filter(e=>e._st!=='s1');
+    if(mode==='new') hits=hits.filter(e=>e[19]);
+    const k0=kw[0]||'';
+    hits.forEach(e=>{{ e._sc=!k0?0:(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._n.includes(k0)||e._g.includes(k0))?1:2; }});
+    hits.sort((a,b)=>a._sc-b._sc||a[2].localeCompare(b[2],'ja')||a[3].localeCompare(b[3],'ja',{{numeric:true}})||a[5].localeCompare(b[5],'ja'));
+    const total=hits.length; hits=hits.slice(0,MAX);
+    cnt.textContent=total?`${{total.toLocaleString()}}品目(${{tally(items.filter(e=>kw.every(k=>e._h.includes(k))&&(mode!=='new'||e[19])))}})`
+      +(total>MAX?`(先頭${{MAX}}件を表示。もう少し絞ってください)`:''):'見つかりませんでした(DSJPや厚労省の一覧でも探せます)';
+    res.innerHTML=hits.map(card).join('');
+  }}
+  q.addEventListener('input',run);
+  if(location.hash){{ q.value=decodeURIComponent(location.hash.slice(1)); }}
+  run();
+}})();
+</script>
+"""
+
+
 # ---------------------------------------------------------------- 「◯◯のとき注意する薬」チェック(術前休薬・禁忌チェック/造影剤チェック)
 # テーマごとのページ設定。拾う言葉・仕分けの条件は src/chuui_index.py の THEMES、ここは見せ方(名前・区分名・説明文)だけ。
 # テーマを足すとき: chuui_index.THEMES に1つ足す → ここに1つ足す → top_nav と README の並びに足す
@@ -1706,6 +1814,7 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
         items.append((pg["emoji"], pg.get("tile") or pg["title"], f'{pg["dir"]}/index.html', ""))
     items += [(t.get("emoji") or "🧮", t["title"], f'tools/{t["file"]}', "") for t in tools]
     items.append(("🚨", JUUTOKU_TITLE, "juutoku/index.html", ""))   # 2026-12-02「使用頻度めちゃくちゃ低いから下の方で」→ 一番最後
+    items.append(("📦", KYOKYU_TITLE, "kyokyu/index.html", ""))      # 2026-12-02「とりあえず一番最後で。必要なら上げていく」
     # タイルの色(2026-11-25 指示: パステルカラー・全部ちがう色)。色相を枚数で均等に割って1枚ずつずらす
     # (並び順に虹のように変わる。枚数が増えても同じ色にならない)。始まりの色は TILE_HUE_START、
     # 淡さ・濃さは CSS の --tile-s / --tile-l(明るい画面)と --tile-sd / --tile-ld(暗い画面)の1か所で変える
@@ -1962,6 +2071,17 @@ def build(root: Path) -> None:
     (docs / "juutoku" / "index.html").write_text(
         layout(JUUTOKU_FULL, render_juutoku_page(juutoku_idx), "../", dates, None, built_at, tools, side=False), encoding="utf-8", newline="\n")
 
+    # 供給状況検索(データは data/kyokyu_index.json の写し=厚労省の供給状況Excel。無ければページだけ作る)
+    kyokyu_idx = kyokyu_index.load(root)
+    (docs / "kyokyu").mkdir(parents=True, exist_ok=True)
+    (docs / "kyokyu" / "index.json").write_text(
+        json.dumps({"meta": {k: v for k, v in ((kyokyu_idx or {}).get("meta") or {}).items()
+                             if k in ("fetched_at", "as_of", "count", "new", "t")},
+                    "items": (kyokyu_idx or {}).get("items") or []}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8", newline="\n")
+    (docs / "kyokyu" / "index.html").write_text(
+        layout(KYOKYU_TITLE, render_kyokyu_page(kyokyu_idx), "../", dates, None, built_at, tools, side=False), encoding="utf-8", newline="\n")
+
     (docs / "toolbox").mkdir(parents=True, exist_ok=True)
     (docs / "toolbox" / "index.html").write_text(
         layout(SITE_TITLE, render_toolbox(days, tools),
@@ -1971,7 +2091,7 @@ def build(root: Path) -> None:
         encoding="utf-8", newline="\n")
     print(f"site built: {len(days)} days, {len(search_rows)} entries, {len(tools)} tools, "
           f"IF {len((if_idx or {}).get('items') or [])}, 添付文書 {len((tenpu_idx or {}).get('items') or [])}, "
-          f"識別コード {len(shiki_rows)}, 副作用 {len(fuku_items)}, 薬理作用 {len(yakuri_items)}, 透析GL {len((touseki_idx or {}).get('items') or [])}, 術前休薬 {len(chuui_items["shujutsu"])}, 造影剤 {len(chuui_items["zouei"])}, 重篤副作用マニュアル {len((juutoku_idx or {}).get("items") or [])} -> {docs}")
+          f"識別コード {len(shiki_rows)}, 副作用 {len(fuku_items)}, 薬理作用 {len(yakuri_items)}, 透析GL {len((touseki_idx or {}).get('items') or [])}, 術前休薬 {len(chuui_items["shujutsu"])}, 造影剤 {len(chuui_items["zouei"])}, 重篤副作用マニュアル {len((juutoku_idx or {}).get("items") or [])}, 供給状況 {len((kyokyu_idx or {}).get("items") or [])} -> {docs}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>供給状況検索</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2a62b8">
+<meta name="apple-mobile-web-app-title" content="ファーマビット">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">🏠 ファーマビット</a>
+  <nav class="topnav">
+    <details class="menu"><summary>💊 薬剤師ツールボックス ▾</summary><div class="dd">
+      <a class="head" href="../toolbox/index.html">💊 薬剤師ツールボックス トップ</a>
+      <a class="head" href="../watch/index.html">📄 添付文書更新情報</a>
+      <a class="sub" href="../watch/archive.html">バックナンバー</a>
+      <a class="sub" href="../watch/search.html">検索</a>
+      <a class="head" href="../tenpu/index.html">📕 添付文書検索</a>
+      <a class="head" href="../if/index.html">📘 インタビューフォーム検索</a>
+      <a class="head" href="../shikibetsu/index.html">🔎 識別コード検索</a>
+      <a class="head" href="../fukusayo/index.html">📊 副作用検索</a>
+      <a class="head" href="../yakuri/index.html">🧬 薬理作用検索</a>
+      <a class="head" href="../touseki/index.html">🩸 透析投薬ガイドライン検索</a>
+      <a class="head" href="../shujutsu/index.html">🏥 術前休薬・禁忌チェック</a>
+      <a class="head" href="../zouei/index.html">💉 造影剤チェック(休薬・併用注意)</a>
+      <span class="head">🧮 ツール</span>
+      <a class="sub" href="../tools/accumulation.html">蓄積率（蓄積係数）計算</a><a class="sub" href="../tools/days.html">日数計算（薬はいつまで？）</a><a class="sub" href="../tools/dialysis.html">血液透析による薬物除去率</a><a class="sub" href="../tools/gamma.html">ガンマ計算（γ計算）</a><a class="sub" href="../tools/bisono.html">ビソノテープ⇔ビソプロロール錠 換算表</a>
+      <a class="head" href="../juutoku/index.html">🚨 重篤副作用マニュアル</a>
+      <a class="head" href="../kyokyu/index.html">📦 供給状況検索</a>
+    </div></details>
+  </nav>
+</header>
+<div class="wrap">
+
+<main class="main">
+
+<h1>📦 供給状況検索</h1>
+<div class="ifbar">
+  <input id="q" type="search" placeholder="例: アムロジピン / カロナール / ポララミン 散" autofocus autocomplete="off">
+  <a id="dsjp" class="btn" href="https://drugshortage.jp/" target="_blank" rel="noopener" title="入力した言葉で DSJP(医療用医薬品供給状況データベース)の検索結果を別タブで開きます">DSJPで検索 ↗</a>
+  <a class="btn" href="https://iyakuhin-kyokyu.mhlw.go.jp/public/supply-status-list" target="_blank" rel="noopener" title="厚労省「医薬品安定供給・流通確認システム」の供給状況一覧を別タブで開きます">厚労省の一覧 ↗</a>
+</div>
+<details class="help" open><summary>使い方</summary><p class="small">厚生労働省が公開している「医療用医薬品供給状況」(製造販売業者からの届出の一覧)を、薬の名前で探せます。
+製品名・一般名(成分名)・会社名・薬効分類で検索。スペース区切りで絞り込み(例: <code>アムロジピン 10mg</code>)。ひらがな/全角半角の違いは気にしなくてOK。
+<b>製品名をクリックすると、DSJPでその製品の包装ごとの状況が新しいタブで開きます</b>。
+色: <span class="badge s1">通常出荷</span> <span class="badge s2">限定出荷</span> <span class="badge s5">供給停止</span>
+(「供給停止」には販売中止で薬価削除に向かっている品目も含まれます)。</p></details>
+<div class="tiers" id="mode">
+  <button class="tierbtn kk on" data-m="all" type="button">すべて</button>
+  <button class="tierbtn s2" data-m="bad" type="button">限定出荷・供給停止だけ</button>
+  <button class="tierbtn kk" data-m="new" type="button">今回の更新(NEW)だけ</button>
+</div>
+<p class="small" id="cnt"></p>
+<div id="hist"></div>
+<div id="res" class="kyo"></div>
+<p class="small" id="ifmeta">一覧データ: 令和8年12月2日現在・16,433品目(厚労省のExcel・2026-12-02 取得)。厚労省の掲載はほぼ営業日ごとで、このサイトは毎日0:15に確認して、新しいExcelが出ていれば取り直しています。
+<b>出荷の状況は日々変わります。発注・切り替えの判断の前に、卸・各社・<a href="https://drugshortage.jp/" target="_blank" rel="noopener">DSJP ↗</a>・<a href="https://iyakuhin-kyokyu.mhlw.go.jp/public/supply-status-list" target="_blank" rel="noopener">厚労省のシステム ↗</a>で最新を確認してください。</b><br>
+出典: 厚生労働省ホームページ「<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/04_00003.html" target="_blank" rel="noopener">医療用医薬品供給状況 ↗</a>」(令和8年12月2日現在のExcel、2026-12-02に利用)を加工して作成
+(検索用に並べ替え・表記を半角にそろえ、番号付きの区分名を短くしています。<a href="https://www.mhlw.go.jp/chosakuken/" target="_blank" rel="noopener">厚労省の利用規約(公共データ利用規約 第1.0版) ↗</a>)。
+DSJP(一般社団法人asTas)は別の団体のサイトです。DSJPの利用規約で自動取得が禁止されているため、このページはDSJPのデータを使わず、検索結果へのリンクだけを置いています。</p>
+<script src="../assets/hist.js"></script>
+<script>
+(async function(){
+  const DSJP="https://drugshortage.jp/list-all.php?keyword=", DSJPTOP="https://drugshortage.jp/", MAX=300;
+  const q=document.getElementById('q'), res=document.getElementById('res'), cnt=document.getElementById('cnt'), dsjp=document.getElementById('dsjp');
+  const hist=window.searchHistory?window.searchHistory({key:'tenpu-watch:kyokyu',box:document.getElementById('hist'),rerun:w=>{q.value=w;run();}}):null;
+  res.addEventListener('click',ev=>{ const a=ev.target.closest('a'); if(a&&hist&&a.dataset.hl){ hist.addOpen(a.dataset.hl,a.href); const w=q.value.normalize('NFKC').trim(); if(w)hist.addQuery(w); } });
+  let mode='all';
+  document.querySelectorAll('#mode .tierbtn').forEach(b=>b.addEventListener('click',()=>{
+    mode=b.dataset.m; document.querySelectorAll('#mode .tierbtn').forEach(x=>x.classList.toggle('on',x===b)); run(); }));
+  let data;
+  cnt.textContent='一覧を読み込み中…(約1.6万品目)';
+  try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
+  const items=data.items||[], T=(data.meta||{}).t||{};
+  const tt=(k,i)=>((T[k]||[])[i])||'';
+  // 出荷対応の名前 → 色(通常出荷=s1・限定出荷=s2・供給停止=s5)
+  const stc=s=>/停止/.test(s)?'s5':/限定/.test(s)?'s2':'s1';
+  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  items.forEach(e=>{ e._n=norm(e[5]); e._g=norm(e[2]); e._st=stc(tt('ship',e[10]));
+    e._h=e._n+' '+e._g+' '+norm(e[3])+' '+norm(tt('maker',e[6]))+' '+norm(tt('yakko',e[1])); });
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const md=d=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||''); return m?`${+m[1]}/${+m[2]}/${+m[3]}`:(d||''); };
+  const tally=list=>{ const c={s1:0,s2:0,s5:0}; list.forEach(e=>c[e._st]++); return `通常出荷 ${c.s1.toLocaleString()}・限定出荷 ${c.s2.toLocaleString()}・供給停止 ${c.s5.toLocaleString()}`; };
+  function card(e){
+    const ship=tt('ship',e[10]), why=[];
+    const rs=tt('reason',e[12]), ol=tt('outlook',e[13]), im=tt('improve',e[16]);
+    if(rs) why.push(`理由: ${esc(rs)}`);
+    if(ol||e[14]) why.push(`解除・解消の見込み: ${esc([ol,e[14]].filter(Boolean).join('・'))}`);
+    if(im||e[17]) why.push(`出荷量の改善見込み: ${esc([im,e[17]].filter(Boolean).join('・'))}`);
+    const tags=[tt('seihin',e[7])]; if(e[8]) tags.push('基礎的医薬品'); if(e[9]) tags.push(`供給確保医薬品(${esc(e[9])})`);
+    const upd=e[11]?`出荷対応の更新: ${md(e[11])}`:(e[18]?`更新: ${md(e[18])}`:'');
+    return `<div class="hit"><span class="badge ${e._st}">${esc(ship)}</span>${e[19]?' <span class="badge new">NEW</span>':''} `
+      +`<a class="ifa" href="${esc(DSJP+encodeURIComponent(e[5]))}" data-hl="${esc(e[5])}" target="_blank" rel="noopener" title="DSJPでこの製品の包装ごとの状況を開きます">${esc(e[5])}</a>`
+      +` <span class="small">(${esc(tt('maker',e[6]))})</span><br>`
+      +`<span class="small">規格: ${esc(e[3])} ｜ 一般名: ${esc(e[2])} ｜ ${esc(tags.filter(Boolean).join('・'))} ｜ 出荷量: ${esc(tt('qty',e[15])||'-')}${upd?' ｜ '+upd:''}</span>`
+      +(why.length?`<div class="small why">${why.join(' ｜ ')}</div>`:'')+`</div>`;
+  }
+  function run(){
+    const w=q.value.normalize('NFKC').trim();
+    dsjp.href=w?DSJP+encodeURIComponent(w):DSJPTOP; dsjp.textContent=w?`DSJPで「${w.length>12?w.slice(0,12)+'…':w}」を検索 ↗`:'DSJPで検索 ↗';
+    const kw=w.split(/\s+/).filter(Boolean).map(norm);
+    if(!kw.length&&mode!=='new'){
+      cnt.textContent=`全${items.length.toLocaleString()}品目(${tally(items)})。薬の名前を入力してください`;
+      res.innerHTML=''; if(hist)hist.show(); return; }
+    if(hist)hist.hide();
+    let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
+    if(mode==='bad') hits=hits.filter(e=>e._st!=='s1');
+    if(mode==='new') hits=hits.filter(e=>e[19]);
+    const k0=kw[0]||'';
+    hits.forEach(e=>{ e._sc=!k0?0:(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._n.includes(k0)||e._g.includes(k0))?1:2; });
+    hits.sort((a,b)=>a._sc-b._sc||a[2].localeCompare(b[2],'ja')||a[3].localeCompare(b[3],'ja',{numeric:true})||a[5].localeCompare(b[5],'ja'));
+    const total=hits.length; hits=hits.slice(0,MAX);
+    cnt.textContent=total?`${total.toLocaleString()}品目(${tally(items.filter(e=>kw.every(k=>e._h.includes(k))&&(mode!=='new'||e[19])))})`
+      +(total>MAX?`(先頭${MAX}件を表示。もう少し絞ってください)`:''):'見つかりませんでした(DSJPや厚労省の一覧でも探せます)';
+    res.innerHTML=hits.map(card).join('');
+  }
+  q.addEventListener('input',run);
+  if(location.hash){ q.value=decodeURIComponent(location.hash.slice(1)); }
+  run();
+})();
+</script>
+
+<footer class="foot">
+  <p>個人運営の非公式サイトです。添付文書更新情報の出典: PMDA「過去1週間以内に更新された添付文書情報」および各添付文書XML。データ最終更新: 2026-12-02 17:30:35 JST</p>
+</footer>
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
