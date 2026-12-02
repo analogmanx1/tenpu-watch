@@ -248,6 +248,25 @@ ICONS: dict[str, list[str]] = {
         "................",
         "................",
     ],
+    # 重篤副作用マニュアル(2026-12-02 追加): オレンジの背の白い冊子に、黄色い注意の三角(!)
+    "juutoku": [
+        "................",
+        ".kkkkkkkkkkkkkk.",
+        ".kowwwwwwwwwwwk.",
+        ".kowwwwwkwwwwwk.",
+        ".kowwwwkykwwwwk.",
+        ".kowwwkykykwwwk.",
+        ".kowwwkykykwwwk.",
+        ".kowwkyykyykwwk.",
+        ".kowwkyyyyykwwk.",
+        ".kowkyyykyyykwk.",
+        ".kowkkkkkkkkkwk.",
+        ".kowwwwwwwwwwwk.",
+        ".kowssssssssswk.",
+        ".kowwwwwwwwwwwk.",
+        ".kkkkkkkkkkkkkk.",
+        "................",
+    ],
     # 蓄積率計算: 方眼の板に、上がって平らになる赤い線(オレンジの点線=定常状態)
     "accumulation": [
         "................",

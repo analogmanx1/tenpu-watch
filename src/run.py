@@ -10,6 +10,9 @@
              (透析投薬ガイドライン一覧を白鷺病院サイトから取り直してサイト生成。約1分)
          python src/run.py --build-only --yakka-index
              (厚労省の薬価リストの更新を確認してサイト生成。変わっていなければページを1回見るだけ・数秒)
+         python src/run.py --build-only --juutoku-index
+             (重篤副作用疾患別対応マニュアルの一覧をPMDA・厚労省から取り直してサイト生成。3ページ・数秒。
+              ふだんは --shikibetsu(PC側タスク)のついでに1日1回自動で取り直す)
 """
 from __future__ import annotations
 
@@ -28,6 +31,7 @@ import touseki_index  # noqa: E402
 import yakka_index  # noqa: E402
 import fukusayo_index  # noqa: E402
 import yakuri_index  # noqa: E402
+import juutoku_index  # noqa: E402
 
 
 def main() -> int:
@@ -42,6 +46,8 @@ def main() -> int:
                          "あわせて薬価用の規格の対応表(data/yj_index.json)・副作用検索(data/fukusayo_index.json)・薬理作用検索(data/yakuri_index.json)もPC内のXMLの写しから更新")
     ap.add_argument("--touseki-index", action="store_true",
                     help="透析投薬ガイドライン一覧(data/touseki_index.json)を白鷺病院サイトから取り直す(約1分)")
+    ap.add_argument("--juutoku-index", action="store_true",
+                    help="重篤副作用疾患別対応マニュアルの一覧(data/juutoku_index.json)をPMDA・厚労省のページから取り直す(3ページ・数秒。今日取得済みでも読み直す)")
     ap.add_argument("--yakka-index", action="store_true",
                     help="厚労省の薬価リスト(data/yakka_index.json)の更新を確認し、変わっていれば取り直す(数秒)")
     a = ap.parse_args()
@@ -53,6 +59,14 @@ def main() -> int:
             print(json.dumps({k: meta.get(k) for k in ("fetched_at", "count", "with_generic", "requests", "warnings")}, ensure_ascii=False))
         except Exception as e:  # noqa: BLE001
             print(f"!! 透析投薬ガイドライン一覧の更新に失敗(古い一覧のまま続行): {e}")
+    if a.juutoku_index or a.shikibetsu:
+        # 重篤副作用マニュアルの一覧。PC側タスク(--shikibetsu)のついでに1日1回(今日取得済みならスキップ)、--juutoku-index なら必ず読み直す。
+        # PMDA・厚労省が落ちていても止めない。古い一覧のまま続行
+        try:
+            meta = juutoku_index.refresh(root, force=a.juutoku_index)
+            print(json.dumps({k: meta.get(k) for k in ("fetched_at", "count", "with_pub", "skipped", "warnings")}, ensure_ascii=False))
+        except Exception as e:  # noqa: BLE001
+            print(f"!! 重篤副作用マニュアル一覧の更新に失敗(古い一覧のまま続行): {e}")
     if a.yakka_index:
         # 厚労省サイトが落ちていても止めない。古い薬価リストのまま続行
         try:

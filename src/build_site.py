@@ -16,6 +16,7 @@ data/days/*.json から静的サイト(docs/)を生成する。
   docs/touseki/index.html + index.json … 透析投薬ガイドライン検索(元データは data/touseki_index.json。src/touseki_index.py が白鷺病院の索引から作る)
   docs/shujutsu/index.html + index.json … 術前休薬・禁忌チェック(元データは data/chuui_index.json。src/chuui_index.py が自宅PCで差分更新)
   docs/zouei/index.html + index.json … 造影剤チェック(同上。chuui_index.py の THEMES にテーマを足すと同じ型のページを増やせる)
+  docs/juutoku/index.html … 重篤副作用マニュアル(元データは data/juutoku_index.json。src/juutoku_index.py がPMDA・厚労省のページから作る)
   docs/assets/style.css            … 共通デザイン
   docs/tools/*.html                … 手作りのツール(計算機など)。ここは生成対象外、読むだけ
   ※ watch/ if/ toolbox/ assets/ index.html 以外は書き換えない
@@ -27,6 +28,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -37,6 +39,7 @@ import chuui_index  # noqa: E402  (「◯◯のとき注意する薬」の文の
 import yakka_index  # noqa: E402  (添付文書検索の「規格ごとの薬価」の突き合わせ)
 import fukusayo_index  # noqa: E402  (副作用検索の「頻度の帯ごと」のまとめ)
 import yakuri_index  # noqa: E402  (薬理作用検索の「18. 薬効薬理」+IFのPDFの突き合わせ)
+import juutoku_index  # noqa: E402  (重篤副作用疾患別対応マニュアルのURL(PMDA・厚労省))
 
 JST = timezone(timedelta(hours=9))
 WEEK_URL = "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
@@ -53,6 +56,8 @@ YAKURI_OPEN_CHARS = 1500   # 薬理作用検索: 本文がこの文字数まで�
 TOUSEKI_TITLE = "透析投薬ガイドライン検索"   # 白鷺病院「透析患者に対する投薬ガイドライン」のPDFを薬剤名で探す(元データは白鷺病院サイト)
 SHUJUTSU_TITLE = "術前休薬・禁忌チェック"   # 添付文書の禁忌・重要な基本的注意などから「手術時の禁忌・休薬」の記載を集めた一覧
 ZOUEI_TITLE = "造影剤チェック(休薬・併用注意)"   # 同じく「造影剤を使うときの休薬・併用注意」の記載を集めた一覧
+JUUTOKU_TITLE = "重篤副作用マニュアル"   # 2026-12-02 追加。メニュー・タイルの名前(ページの見出しは正式名 JUUTOKU_FULL)
+JUUTOKU_FULL = "重篤副作用疾患別対応マニュアル"   # PMDA・厚労省の正式名
 MOBILE_MAX = 800   # この幅(px)以下を「スマホ表示」にする(CSSの @media と nav.js の両方に入る。1か所で変えられる)
 YAKKA_OPEN_MAX = 3   # 添付文書検索の薬価: 規格がこの数までなら最初から表示、多いと「薬価(◯規格)を表示 ▾」で畳む
 IF_PDF_BASE ="https://www.info.pmda.go.jp/go/interview/"                 # if_index.py の IF_BASE と同じ
@@ -182,6 +187,7 @@ def top_nav(rel: str, tools: list[dict]) -> str:
       <a class="head" href="{rel}zouei/index.html">💉 {ZOUEI_TITLE}</a>
       <span class="head">🧮 ツール</span>
       {tool_links}
+      <a class="head" href="{rel}juutoku/index.html">🚨 {JUUTOKU_TITLE}</a>
     </div></details>"""
     return f"""<header class="top">
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
@@ -1336,6 +1342,133 @@ def render_yakuri_page(store: dict | None, n_items: int, n_if: int) -> str:
 """
 
 
+# ---------------------------------------------------------------- 重篤副作用疾患別対応マニュアル(PMDA・厚労省)
+# 略語・よくある書き方 → 検索で引っかかるように足す言葉(画面には出さない)。わたし(ネームレス)が足した補助で、本家の表には無い
+JUUTOKU_ALIASES = {
+    "スティーヴンス・ジョンソン症候群": "SJS スティーブンスジョンソン",
+    "中毒性表皮壊死融解症": "TEN",
+    "薬剤性過敏症症候群": "DIHS DRESS",
+    "急性汎発性発疹性膿疱症": "AGEP",
+    "播種性血管内凝固": "DIC",
+    "急性呼吸窮迫症候群": "ARDS",
+    "薬剤関連顎骨壊死": "MRONJ ARONJ BRONJ ビスホスホネート",
+    "間質性肺炎": "ILD 薬剤性肺障害",
+    "急性腎障害": "AKI",
+    "悪性症候群": "NMS",
+    "偽膜性大腸炎": "CDI クロストリディオイデス ディフィシル",
+    "横紋筋融解症": "CK上昇",
+    "薬物性肝障害": "DILI 肝機能障害",
+    "腫瘍崩壊症候群": "TLS",
+    "偽アルドステロン症": "甘草 低カリウム",
+}
+
+
+def render_juutoku_page(idx: dict | None) -> str:
+    """副作用名・病型・症状のことばで絞り込む → クリックでPMDAのPDF(別タブ)。
+    約80件と少ないので、一覧は最初からHTMLに書いておき(臓器別に畳む)、入力で表示/非表示を切り替えるだけ"""
+    hc_url = juutoku_index.HC_URL
+    if not idx or not idx.get("items"):
+        return (f"<h1>🚨 {JUUTOKU_FULL}</h1><p>一覧データ未作成(python src/run.py --build-only --juutoku-index で作成)。"
+                f'<a href="{hc_url}" target="_blank" rel="noopener">PMDAの一覧を開く ↗</a></p>')
+    m = idx.get("meta") or {}
+    cats = idx.get("cats") or []
+    items = idx.get("items") or []
+
+    def norm(s: str) -> str:   # JS側の norm と同じ(ひらがな→カタカナ・NFKC・小文字・空白除去・ヴ→ブ)
+        s = unicodedata.normalize("NFKC", s or "").lower()
+        s = "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in s)
+        return re.sub(r"\s+", "", s.replace("ヴ", "ブ"))
+
+    def a(u: str, t: str, cls: str = "") -> str:
+        return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{esc(u)}" target="_blank" rel="noopener">{t}</a>'
+
+    out = [f"""<h1>🚨 {JUUTOKU_FULL}</h1>
+<div class="ifbar">
+  <input id="q" type="search" placeholder="例: 間質性肺炎 / SJS / めまい / せん妄" autocomplete="off">
+  {a(hc_url, "PMDAの一覧を開く ↗", "btn")}
+</div>
+<details class="help" open><summary>使い方</summary><p class="small">厚生労働省が作成し、PMDAのサイトで公開している「{JUUTOKU_FULL}」
+(重い副作用ごとに、早く見つけるポイント・見分け方・治療法などをまとめたPDF)を探せます。
+<b>副作用名</b>(例: <code>横紋筋融解症</code>)、<b>病型・略語</b>(例: <code>SJS</code> <code>DIC</code>)、<b>症状のことば</b>(例: <code>めまい</code>)で絞り込めます。
+<b>副作用名をクリックすると医療関係者向けのPDFが新しいタブで開きます</b>。「👤 患者向け」は患者・一般の方向けの版です。
+スペース区切りで絞り込み。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
+<p class="small" id="cnt">全{len(items)}件・{len(cats)}区分(臓器別)。区分名をタップすると開きます</p>"""]
+    if m.get("irae"):
+        ir = m["irae"]
+        out.append(f'<p class="small">🛡 横断的なマニュアル: {a(ir["u"], esc(ir["n"]) + " ↗")}'
+                   f'(関連する各マニュアルとあわせて読む前提のもの)</p>')
+    out.append('<div id="jlist">')
+    for ci, c in enumerate(cats):
+        rows = [it for it in items if it.get("c") == ci]
+        hits = []
+        for it in rows:
+            alias = " ".join(v for k, v in JUUTOKU_ALIASES.items() if k in it["n"])
+            sn = norm(" ".join([it["n"], it.get("pn") or ""] + (it.get("sub") or []) + [alias]))
+            sy = norm(it.get("sym") or "")
+            when = f'{it["made"]}作成' + "".join(f"・{r}" for r in it.get("rev") or [])
+            links = []
+            if it.get("pu"):
+                links.append(a(it["pu"], "👤 患者向け ↗"))
+            for x in it.get("x") or []:
+                links.append(a(x["u"], esc(x["t"]) + " ↗"))
+            h = (f'<div class="hit jhit" data-n="{esc(sn)}" data-y="{esc(sy)}">'
+                 f'{a(it["u"], "📕 " + esc(it["n"]), "ifa")} <span class="small">{esc(it.get("z") or "")}</span>'
+                 f'<br><span class="small">📅 {esc(when)}</span>')
+            if it.get("sub"):
+                h += f'<br><span class="small">病型・別名: {esc("／".join(it["sub"]))}</span>'
+            if links:
+                h += f'<br><span class="small">{" ｜ ".join(links)}</span>'
+            if it.get("sym"):
+                h += (f'<details class="more jsym"><summary>主な症状(患者さんが気づく症状)</summary>'
+                      f'<p class="small">{esc(it["sym"]).replace(chr(10), "<br>")}</p></details>')
+            hits.append(h + "</div>")
+        src = []
+        if c.get("mhlw"):
+            src.append(a(c["mhlw"], f"厚生労働省の「{esc(c['n'])}」のページ ↗") + (f"({esc(c['mhlw_t'])})" if c.get("mhlw_t") else "")
+                       + "…旧版・分冊(患者の皆様へ/医療関係者の皆様へ/引用文献)もここ")
+        src.append(a(c.get("anchor") or hc_url, "PMDAの表 ↗"))
+        out.append(f'<details class="jcat"><summary>{esc(c["n"])} <span class="small">({len(rows)})</span></summary>'
+                   + "".join(hits) + f'<p class="small jsrc">{" ｜ ".join(src)}</p></details>')
+    out.append("</div>")
+    srcs = m.get("sources") or {}
+    out.append(f"""<p class="small" id="ifmeta">一覧データ: {esc(str(m.get("fetched_at") or "")[:10])} 時点・{len(items)}件。
+出典: 独立行政法人医薬品医療機器総合機構(PMDA)ウェブサイト「{a(srcs.get("hc") or hc_url, JUUTOKU_FULL + "(医療関係者向け)")}」
+「{a(srcs.get("pub") or juutoku_index.PUB_URL, "同(患者・一般の方向け)")}」、厚生労働省ウェブサイト「{a(srcs.get("mhlw") or juutoku_index.MHLW_URL, JUUTOKU_FULL)}」をもとに作成
+(表を区分ごとに並べ直し、略語での検索を足す加工をしています。{a(srcs.get("policy") or juutoku_index.PMDA_POLICY_URL, "PMDAサイトポリシー(公共データ利用規約 第1.0版)")})。
+一覧は毎日1回取り直しています。PDF本体はこのサイトには保存していません(PMDAのサイトからそのまま開きます)。
+<b>マニュアルの内容は作成・改定時点の情報です。個々の薬の最新情報は必ず添付文書等で確認してください</b>。</p>
+<script>
+(function(){{
+  const q=document.getElementById('q'), cnt=document.getElementById('cnt'), list=document.getElementById('jlist');
+  const cats=[...list.querySelectorAll('details.jcat')], hits=[...list.querySelectorAll('.jhit')];
+  const base=cnt.textContent;
+  // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去、ヴ→ブ でゆるく一致させる(Python側の norm と同じ)
+  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\\u3041-\\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/ヴ/g,'ブ').replace(/\\s+/g,'');
+  function run(){{
+    const kw=q.value.normalize('NFKC').trim().split(/\\s+/).filter(Boolean).map(norm);
+    if(!kw.length){{
+      hits.forEach(h=>{{h.hidden=false; const d=h.querySelector('.jsym'); if(d)d.open=false;}});
+      cats.forEach(c=>{{c.hidden=false; c.open=false;}});
+      cnt.textContent=base; return;
+    }}
+    let n=0;
+    hits.forEach(h=>{{
+      const nm=h.dataset.n, sy=h.dataset.y;
+      const ok=kw.every(k=>nm.includes(k)||sy.includes(k));
+      h.hidden=!ok; if(ok)n++;
+      const d=h.querySelector('.jsym'); if(d)d.open=ok&&!kw.every(k=>nm.includes(k));   // 症状で引っかかったときは症状を開いて見せる
+    }});
+    cats.forEach(c=>{{ const any=[...c.querySelectorAll('.jhit')].some(h=>!h.hidden); c.hidden=!any; c.open=any; }});
+    cnt.textContent=n?`${{n}}件`:'見つかりませんでした。ことばを短くするか、PMDAの一覧も見てください';
+  }}
+  q.addEventListener('input',run);
+  if(location.hash){{ q.value=decodeURIComponent(location.hash.slice(1)); }}
+  if(q.value) run();
+}})();
+</script>""")
+    return "\n".join(out)
+
+
 # ---------------------------------------------------------------- 透析投薬ガイドライン検索(白鷺病院)
 def touseki_summary(idx: dict | None) -> str:
     if not idx:
@@ -1572,6 +1705,7 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
     for pg in CHUUI_PAGES.values():
         items.append((pg["emoji"], pg.get("tile") or pg["title"], f'{pg["dir"]}/index.html', ""))
     items += [(t.get("emoji") or "🧮", t["title"], f'tools/{t["file"]}', "") for t in tools]
+    items.append(("🚨", JUUTOKU_TITLE, "juutoku/index.html", ""))   # 2026-12-02「使用頻度めちゃくちゃ低いから下の方で」→ 一番最後
     # タイルの色(2026-11-25 指示: パステルカラー・全部ちがう色)。色相を枚数で均等に割って1枚ずつずらす
     # (並び順に虹のように変わる。枚数が増えても同じ色にならない)。始まりの色は TILE_HUE_START、
     # 淡さ・濃さは CSS の --tile-s / --tile-l(明るい画面)と --tile-sd / --tile-ld(暗い画面)の1か所で変える
@@ -1822,6 +1956,12 @@ def build(root: Path) -> None:
             layout(pg["title"], render_chuui_page(th, chuui, chuui_items[th]), "../", dates, None, built_at, tools, side=False),
             encoding="utf-8", newline="\n")
 
+    # 重篤副作用マニュアル(データは data/juutoku_index.json。約80件なので一覧をHTMLに直接書く。無ければ案内だけのページ)
+    juutoku_idx = load_if_index(root, "juutoku_index.json")
+    (docs / "juutoku").mkdir(parents=True, exist_ok=True)
+    (docs / "juutoku" / "index.html").write_text(
+        layout(JUUTOKU_FULL, render_juutoku_page(juutoku_idx), "../", dates, None, built_at, tools, side=False), encoding="utf-8", newline="\n")
+
     (docs / "toolbox").mkdir(parents=True, exist_ok=True)
     (docs / "toolbox" / "index.html").write_text(
         layout(SITE_TITLE, render_toolbox(days, tools),
@@ -1831,7 +1971,7 @@ def build(root: Path) -> None:
         encoding="utf-8", newline="\n")
     print(f"site built: {len(days)} days, {len(search_rows)} entries, {len(tools)} tools, "
           f"IF {len((if_idx or {}).get('items') or [])}, 添付文書 {len((tenpu_idx or {}).get('items') or [])}, "
-          f"識別コード {len(shiki_rows)}, 副作用 {len(fuku_items)}, 薬理作用 {len(yakuri_items)}, 透析GL {len((touseki_idx or {}).get('items') or [])}, 術前休薬 {len(chuui_items["shujutsu"])}, 造影剤 {len(chuui_items["zouei"])} -> {docs}")
+          f"識別コード {len(shiki_rows)}, 副作用 {len(fuku_items)}, 薬理作用 {len(yakuri_items)}, 透析GL {len((touseki_idx or {}).get('items') or [])}, 術前休薬 {len(chuui_items["shujutsu"])}, 造影剤 {len(chuui_items["zouei"])}, 重篤副作用マニュアル {len((juutoku_idx or {}).get("items") or [])} -> {docs}")
 
 
 if __name__ == "__main__":
