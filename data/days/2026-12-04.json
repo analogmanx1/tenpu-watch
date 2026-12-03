@@ -1,0 +1,4516 @@
+{
+ "date": "2026-12-04",
+ "updates": [
+  {
+   "brand": "トルバプタンOD錠7.5mg「オーツカ」／トル...",
+   "company": "製造販売元／株式会社大塚製薬工場 / 販売提携／大塚製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2139011F3050_1_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2139011F3050_1_06/",
+   "fetched_at": "2026-12-04 06:31:48",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/180079_2139011F3050_1_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/180079_2139011F3050_1_06",
+   "meta": {
+    "packins_no": "2139011F3050_1_06",
+    "company_id": "180079",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "トルバプタンOD錠7.5mg「オーツカ」",
+     "トルバプタンOD錠15mg「オーツカ」",
+     "トルバプタンOD錠30mg「オーツカ」"
+    ],
+    "generic_name": "トルバプタン口腔内崩壊錠",
+    "therapeutic_class": "V2-受容体拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "トルバプタンOD錠30mg「オーツカ」"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.１ 組成"
+     ],
+     "text": "1錠中トルバプタン"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.１ 組成"
+     ],
+     "text": "ヒドロキシプロピルセルロース、D-マンニトール・低置換度ヒドロキシプロピルセルロース・ポリビニルアルコール（完全けん化物）造粒物、クロスポビドン、スクラロース、トウモロコシデンプン、青色2号アルミニウムレーキ、ステアリン酸マグネシウム"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.２ 製剤の性状"
+     ],
+     "text": ""
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.２ 製剤の性状"
+     ],
+     "text": "3.1mm"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.２ 製剤の性状"
+     ],
+     "text": "7.4mm"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.２ 製剤の性状"
+     ],
+     "text": "約160mg"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.２ 製剤の性状"
+     ],
+     "text": "青色の割線入りの四角形の素錠"
+    },
+    {
+     "path": [
+      "４.効能又は効果",
+      "〈トルバプタンOD錠30mg「オーツカ」〉",
+      "(1)"
+     ],
+     "text": "腎容積が既に増大しており、かつ、腎容積の増大速度が速い常染色体優性多発性のう胞腎の進行抑制"
+    },
+    {
+     "path": [
+      "１６.薬物動態",
+      "１６.１ 血中濃度",
+      "生物学的同等性"
+     ],
+     "text": "健康成人にトルバプタン15mg（OD錠又は普通錠）又は30mg注）（OD錠又は普通錠）を、クロスオーバー法により空腹時単回経口投与した時の薬物動態パラメータを表16-5に示す。Cmax及びAUCtの幾何平均値の比の90%信頼区間はいずれも0.80～1.25の範囲内であり、いずれの含量においてもOD錠と普通錠は生物学的に同等であった。また、トルバプタン7.5mgOD錠は「含量が異なる経口固形製剤の生物学的同等性ガイドライン」に基づき、標準製剤をトルバプタン15mgOD錠とした時、溶出挙動は同等と判定され、生物学的に同等とみなされた。"
+    },
+    {
+     "path": [
+      "２２.包装",
+      "〈トルバプタンOD錠30mg「オーツカ」〉"
+     ],
+     "text": "〈トルバプタンOD錠30mg「オーツカ」〉"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2139011F3050_1_05",
+    "prev_fetched_at": "2026-08-23 16:44:32",
+    "prev_seen_date": "2026-08-17",
+    "changes": []
+   }
+  },
+  {
+   "brand": "ペグフィルグラスチムBS皮下注3.6mg「GRP」",
+   "company": "製造販売元／グローバルレギュラトリーパートナーズ合同会社 / 販売元／サンド株式会社",
+   "reason": "更新",
+   "packins_no": "3399419G1021_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3399419G1021_1_01/",
+   "fetched_at": "2026-12-04 06:31:51",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/252200_3399419G1021_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/252200_3399419G1021_1_01",
+   "meta": {
+    "packins_no": "3399419G1021_1_01",
+    "company_id": "252200",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ペグフィルグラスチムBS皮下注3.6mg「GRP」"
+    ],
+    "generic_name": "ペグフィルグラスチム（遺伝子組換え）［ペグフィルグラスチム後続2］",
+    "therapeutic_class": "持続型G-CSF製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ペランパネル錠2mg「サワイ」／ペランパ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1139014C1050_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1139014C1050_1_01/",
+   "fetched_at": "2026-12-04 06:31:53",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_1139014C1050_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_1139014C1050_1_01",
+   "meta": {
+    "packins_no": "1139014C1050_1_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ペランパネル錠2mg「サワイ」",
+     "ペランパネル錠4mg「サワイ」",
+     "ペランパネル細粒1％「サワイ」"
+    ],
+    "generic_name": "ペランパネル",
+    "therapeutic_class": "抗てんかん剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "堀優太他：診療と新薬, 2026；63（8）：537-544"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "堀優太他：診療と新薬, 2026；63（8）：545-553"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "イストラデフィリンOD錠20mg「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1169016F2027_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1169016F2027_1_01/",
+   "fetched_at": "2026-12-04 06:31:55",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_1169016F2027_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_1169016F2027_1_01",
+   "meta": {
+    "packins_no": "1169016F2027_1_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "イストラデフィリンOD錠20mg「サワイ」"
+    ],
+    "generic_name": "イストラデフィリン",
+    "therapeutic_class": "アデノシンA2A受容体拮抗薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "東良柄他：診療と新薬, 2026；63（9）：634-646"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "グアンファシン徐放錠1mg「サワイ」／グ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1179057G1048_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179057G1048_1_01/",
+   "fetched_at": "2026-12-04 06:31:57",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_1179057G1048_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_1179057G1048_1_01",
+   "meta": {
+    "packins_no": "1179057G1048_1_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "グアンファシン徐放錠1mg「サワイ」",
+     "グアンファシン徐放錠2mg「サワイ」",
+     "グアンファシン徐放錠3mg「サワイ」"
+    ],
+    "generic_name": "グアンファシン塩酸塩",
+    "therapeutic_class": "注意欠陥／多動性障害治療剤\n（選択的α2Aアドレナリン受容体作動薬）"
+   },
+   "revised": [
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "濵野雄大他：新薬と臨牀, 2026；75（10）：942-962"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "トルバプタンOD錠7.5mg「サワイ」／トルバ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2139011D1049_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2139011D1049_1_04/",
+   "fetched_at": "2026-12-04 06:31:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_2139011D1049_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_2139011D1049_1_04",
+   "meta": {
+    "packins_no": "2139011D1049_1_04",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "トルバプタンOD錠7.5mg「サワイ」",
+     "トルバプタンOD錠15mg「サワイ」",
+     "トルバプタンOD錠30mg「サワイ」",
+     "トルバプタン顆粒1%「サワイ」"
+    ],
+    "generic_name": "トルバプタン",
+    "therapeutic_class": "V2-受容体拮抗剤"
+   },
+   "revised": [],
+   "diff": {
+    "prev_packins_no": "2139011D1049_1_03",
+    "prev_fetched_at": "2026-08-23 16:44:43",
+    "prev_seen_date": "2026-08-17",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第3版",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "効能変更、用法及び用量変更",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第5版"
+     },
+     {
+      "kind": "changed",
+      "path": "２３.主要文献",
+      "before": "社内資料：生物学的同等性試験（OD錠30mg）",
+      "after": "灘井亮他：診療と新薬, 2026；63（9）：617-633"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "テネリグリプチン錠20mg「サワイ」／テネ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "新規",
+   "packins_no": "3969015F1037_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969015F1037_1_01/",
+   "fetched_at": "2026-12-04 06:32:02",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_3969015F1037_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_3969015F1037_1_01",
+   "meta": {
+    "packins_no": "3969015F1037_1_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "テネリグリプチン錠20mg「サワイ」",
+     "テネリグリプチン錠40mg「サワイ」"
+    ],
+    "generic_name": "テネリグリプチン臭化水素酸塩水和物",
+    "therapeutic_class": "選択的DPP-4阻害剤　-2型糖尿病治療剤-"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アトバコン内用懸濁液15％「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "6290006S1035_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6290006S1035_1_01/",
+   "fetched_at": "2026-12-04 06:32:04",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_6290006S1035_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_6290006S1035_1_01",
+   "meta": {
+    "packins_no": "6290006S1035_1_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "アトバコン内用懸濁液15％「サワイ」"
+    ],
+    "generic_name": "アトバコン",
+    "therapeutic_class": "ニューモシスチス肺炎治療薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リマプロスト アルファデクス錠5μg「SN...",
+   "company": "製造販売元／シオノケミカル株式会社",
+   "reason": "新規",
+   "packins_no": "33990A8F1088_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/33990A8F1088_1_01/",
+   "fetched_at": "2026-12-04 06:32:58",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340409_33990A8F1088_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340409_33990A8F1088_1_01",
+   "meta": {
+    "packins_no": "33990A8F1088_1_01",
+    "company_id": "340409",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-12",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "リマプロスト　アルファデクス錠5μg「SN」"
+    ],
+    "generic_name": "リマプロスト　アルファデクス",
+    "therapeutic_class": "経口プロスタグランジンE1誘導体製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "リマプロスト　アルファデクス錠5μg「SN」"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "リマプロスト　アルファデクス錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "リマプロスト アルファデクス錠5μg「SN...",
+   "company": "製造販売元／シオノケミカル株式会社 / 販売元／日本ケミファ株式会社",
+   "reason": "新規",
+   "packins_no": "33990A8F1088_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/33990A8F1088_2_01/",
+   "fetched_at": "2026-12-04 06:33:00",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340409_33990A8F1088_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340409_33990A8F1088_2_01",
+   "meta": {
+    "packins_no": "33990A8F1088_2_01",
+    "company_id": "340409",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-12",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "リマプロスト　アルファデクス錠5μg「SN」"
+    ],
+    "generic_name": "リマプロスト　アルファデクス",
+    "therapeutic_class": "経口プロスタグランジンE1誘導体製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "リマプロスト　アルファデクス錠5μg「SN」"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "リマプロスト　アルファデクス錠"
+    },
+    {
+     "path": [
+      "２２.包装"
+     ],
+     "text": "210錠［21錠（PTP）×10、乾燥剤入り］"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "リマプロスト アルファデクス錠5μg「SN」",
+   "company": "製造販売元／シオノケミカル株式会社 / 販売元／東和薬品株式会社",
+   "reason": "新規",
+   "packins_no": "33990A8F1088_3_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/33990A8F1088_3_01/",
+   "fetched_at": "2026-12-04 06:33:51",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340409_33990A8F1088_3_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340409_33990A8F1088_3_01",
+   "meta": {
+    "packins_no": "33990A8F1088_3_01",
+    "company_id": "340409",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-12",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "リマプロスト アルファデクス錠5μg「SN」"
+    ],
+    "generic_name": "リマプロスト　アルファデクス",
+    "therapeutic_class": "経口プロスタグランジンE1誘導体製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "リマプロスト アルファデクス錠5μg「SN」"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "リマプロスト　アルファデクス錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "リマプロスト アルファデクス錠5μg「SN...",
+   "company": "製造販売元／シオノケミカル株式会社 / 販売元／日本薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "33990A8F1088_4_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/33990A8F1088_4_01/",
+   "fetched_at": "2026-12-04 06:33:53",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340409_33990A8F1088_4_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340409_33990A8F1088_4_01",
+   "meta": {
+    "packins_no": "33990A8F1088_4_01",
+    "company_id": "340409",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-01",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "リマプロスト　アルファデクス錠5μg「SN」"
+    ],
+    "generic_name": "リマプロスト　アルファデクス",
+    "therapeutic_class": "経口プロスタグランジンE1誘導体製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "リマプロスト　アルファデクス錠5μg「SN」"
+    },
+    {
+     "path": [
+      "ウ.承認番号"
+     ],
+     "text": ""
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "リマプロスト アルファデクス錠"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "日本薬品工業株式会社　学術安全管理部\n/日本ケミファグループ　くすり相談室"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「ZE」",
+   "company": "製造販売元／全星薬品工業株式会社 / 発売元／全星薬品株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1032_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1032_1_01/",
+   "fetched_at": "2026-12-04 06:33:55",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/380087_3969014F1032_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/380087_3969014F1032_1_01",
+   "meta": {
+    "packins_no": "3969014F1032_1_01",
+    "company_id": "380087",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「ZE」"
+    ],
+    "generic_name": "リナグリプチン",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤\n－2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／Meファルマ株式会社 / 販売提携／Meiji Seikaファルマ株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1059_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1059_1_01/",
+   "fetched_at": "2026-12-04 06:33:58",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_3969014F1059_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_3969014F1059_1_01",
+   "meta": {
+    "packins_no": "3969014F1059_1_01",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「ダイト」"
+    ],
+    "generic_name": "リナグリプチン水和物",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1059_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1059_2_01/",
+   "fetched_at": "2026-12-04 06:34:00",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_3969014F1059_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_3969014F1059_2_01",
+   "meta": {
+    "packins_no": "3969014F1059_2_01",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「ダイト」"
+    ],
+    "generic_name": "リナグリプチン水和物",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1059_3_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1059_3_01/",
+   "fetched_at": "2026-12-04 06:34:26",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_3969014F1059_3_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_3969014F1059_3_01",
+   "meta": {
+    "packins_no": "3969014F1059_3_01",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「ダイト」"
+    ],
+    "generic_name": "リナグリプチン水和物",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「ダイト」",
+   "company": "製造販売元／ダイト株式会社 / 販売元／株式会社フェルゼンファーマ",
+   "reason": "更新",
+   "packins_no": "3969014F1059_4_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1059_4_01/",
+   "fetched_at": "2026-12-04 06:34:28",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400073_3969014F1059_4_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400073_3969014F1059_4_01",
+   "meta": {
+    "packins_no": "3969014F1059_4_01",
+    "company_id": "400073",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「ダイト」"
+    ],
+    "generic_name": "リナグリプチン水和物",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アロプリノール錠100mg「DSP」",
+   "company": "製造販売元／住友ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "3943001F1691_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3943001F1691_1_04/",
+   "fetched_at": "2026-12-04 06:34:30",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400093_3943001F1691_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400093_3943001F1691_1_04",
+   "meta": {
+    "packins_no": "3943001F1691_1_04",
+    "company_id": "400093",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2024-03",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アロプリノール錠100mg「DSP」"
+    ],
+    "generic_name": "アロプリノール",
+    "therapeutic_class": "高尿酸血症治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "レボホリナート点滴静注用25mg「タカタ」...",
+   "company": "製造販売元／高田製薬株式会社",
+   "reason": "更新",
+   "packins_no": "39294A0D1049_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39294A0D1049_1_02/",
+   "fetched_at": "2026-12-04 06:34:32",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400186_39294A0D1049_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400186_39294A0D1049_1_02",
+   "meta": {
+    "packins_no": "39294A0D1049_1_02",
+    "company_id": "400186",
+    "revision": {
+     "current": {
+      "ym": "2026-09",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "レボホリナート点滴静注用25mg「タカタ」",
+     "レボホリナート点滴静注用100mg「タカタ」"
+    ],
+    "generic_name": "レボホリナートカルシウム水和物",
+    "therapeutic_class": "活性型葉酸製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "レボホリナート点滴静注用25mg「タカタ」"
+    },
+    {
+     "path": [],
+     "text": "レボホリナート点滴静注用100mg「タカタ」"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "39294A0D1049_1_01",
+    "prev_fetched_at": "2026-09-16 19:34:37",
+    "prev_seen_date": "2026-09-15",
+    "changes": [
+     {
+      "kind": "changed",
+      "path": "３.組成・性状 > ３.１ 組成",
+      "before": "1バイアル中\nレボホリナートカルシウム水和物",
+      "after": "1バイアル中\n日局レボホリナートカルシウム水和物"
+     },
+     {
+      "kind": "changed",
+      "path": "３.組成・性状 > ３.１ 組成",
+      "before": "1バイアル中\nレボホリナートカルシウム水和物",
+      "after": "1バイアル中\n日局レボホリナートカルシウム水和物"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ブロチゾラムOD錠0.25mg「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "11240A2F2027_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/11240A2F2027_1_01/",
+   "fetched_at": "2026-12-04 06:34:35",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_11240A2F2027_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_11240A2F2027_1_01",
+   "meta": {
+    "packins_no": "11240A2F2027_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ブロチゾラムOD錠0.25mg「TSP」"
+    ],
+    "generic_name": "ブロチゾラム口腔内崩壊錠",
+    "therapeutic_class": "睡眠導入剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ブロチゾラムOD錠0.25mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ロキソプロフェンNa錠60mg「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "11490A1F1130_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/11490A1F1130_1_01/",
+   "fetched_at": "2026-12-04 06:34:37",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_11490A1F1130_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_11490A1F1130_1_01",
+   "meta": {
+    "packins_no": "11490A1F1130_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2025-12",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "ロキソプロフェンNa錠60mg「TSP」"
+    ],
+    "generic_name": "ロキソプロフェンナトリウム錠",
+    "therapeutic_class": "鎮痛・抗炎症・解熱剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ロキソプロフェンNa錠60mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ラメルテオン錠8mg「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "11900B6F1087_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/11900B6F1087_1_01/",
+   "fetched_at": "2026-12-04 06:34:39",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_11900B6F1087_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_11900B6F1087_1_01",
+   "meta": {
+    "packins_no": "11900B6F1087_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-05",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ラメルテオン錠8mg「TSP」"
+    ],
+    "generic_name": "ラメルテオン錠",
+    "therapeutic_class": "メラトニン受容体アゴニスト"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ラメルテオン錠8mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "フルチカゾンフランカルボン酸エステル...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "13297A7Q1088_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/13297A7Q1088_1_01/",
+   "fetched_at": "2026-12-04 06:34:41",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_13297A7Q1088_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_13297A7Q1088_1_01",
+   "meta": {
+    "packins_no": "13297A7Q1088_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-02",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "フルチカゾンフランカルボン酸エステル点鼻液27.5μg「TSP」56噴霧用",
+     "フルチカゾンフランカルボン酸エステル点鼻液27.5μg「TSP」120噴霧用"
+    ],
+    "generic_name": "フルチカゾンフランカルボン酸エステル点鼻液",
+    "therapeutic_class": "定量噴霧式アレルギー性鼻炎治療剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "フルチカゾンフランカルボン酸エステル点鼻液27.5μg「TSP」56噴霧用"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "フルチカゾンフランカルボン酸エステル点鼻液27.5μg「TSP」120噴霧用"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ビソプロロールフマル酸塩錠0.625mg「TSP」...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21230A2F1060_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21230A2F1060_1_01/",
+   "fetched_at": "2026-12-04 06:35:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21230A2F1060_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21230A2F1060_1_01",
+   "meta": {
+    "packins_no": "21230A2F1060_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-09",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "ビソプロロールフマル酸塩錠0.625mg「TSP」",
+     "ビソプロロールフマル酸塩錠2.5mg「TSP」",
+     "ビソプロロールフマル酸塩錠5mg「TSP」"
+    ],
+    "generic_name": "ビソプロロールフマル酸塩錠",
+    "therapeutic_class": "選択的β1アンタゴニスト"
+   },
+   "revised": [
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）"
+     ],
+     "text": "スフィンゴシン1-リン酸受容体調節剤"
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）",
+      "(2)"
+     ],
+     "text": "オザニモド塩酸塩等"
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）"
+     ],
+     "text": "スフィンゴシン1-リン酸受容体調節剤の投与開始時に併用すると重度の徐脈や心ブロックが認められることがある。"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ドキサゾシン錠0.5mg「TSP」／ドキサゾシン...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21490A1F1070_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21490A1F1070_1_01/",
+   "fetched_at": "2026-12-04 06:36:25",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21490A1F1070_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21490A1F1070_1_01",
+   "meta": {
+    "packins_no": "21490A1F1070_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-03",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ドキサゾシン錠0.5mg「TSP」",
+     "ドキサゾシン錠1mg「TSP」",
+     "ドキサゾシン錠2mg「TSP」",
+     "ドキサゾシン錠4mg「TSP」"
+    ],
+    "generic_name": "ドキサゾシンメシル酸塩錠",
+    "therapeutic_class": "血圧降下剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ドキサゾシン錠0.5mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ドキサゾシン錠1mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ドキサゾシン錠2mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ドキサゾシン錠4mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "カンデサルタン錠2mg「TSP」／カンデサル...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21490A2F5054_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21490A2F5054_1_01/",
+   "fetched_at": "2026-12-04 06:36:28",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21490A2F5054_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21490A2F5054_1_01",
+   "meta": {
+    "packins_no": "21490A2F5054_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-01",
+      "ver": "第6版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第5版"
+     }
+    },
+    "brands": [
+     "カンデサルタン錠2mg「TSP」",
+     "カンデサルタン錠4mg「TSP」",
+     "カンデサルタン錠8mg「TSP」",
+     "カンデサルタン錠12mg「TSP」"
+    ],
+    "generic_name": "カンデサルタン シレキセチル錠",
+    "therapeutic_class": "持続性アンジオテンシンⅡ受容体拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "カンデサルタン錠2mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "カンデサルタン錠4mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "カンデサルタン錠8mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "カンデサルタン錠12mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アジルサルタン錠10mg「TSP」／アジルサル...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21490B8F1092_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21490B8F1092_1_01/",
+   "fetched_at": "2026-12-04 06:36:30",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21490B8F1092_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21490B8F1092_1_01",
+   "meta": {
+    "packins_no": "21490B8F1092_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "アジルサルタン錠10mg「TSP」",
+     "アジルサルタン錠20mg「TSP」",
+     "アジルサルタン錠40mg「TSP」"
+    ],
+    "generic_name": "アジルサルタン錠",
+    "therapeutic_class": "持続性AT1レセプターブロッカー"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "アジルサルタン錠10mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "アジルサルタン錠20mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "アジルサルタン錠40mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ジルムロ配合錠LD「TSP」／ジルムロ配合錠...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21491B0F1108_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21491B0F1108_1_01/",
+   "fetched_at": "2026-12-04 06:36:32",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21491B0F1108_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21491B0F1108_1_01",
+   "meta": {
+    "packins_no": "21491B0F1108_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ジルムロ配合錠LD「TSP」",
+     "ジルムロ配合錠HD「TSP」"
+    ],
+    "generic_name": "アジルサルタン・アムロジピンベシル酸塩配合錠",
+    "therapeutic_class": "持続性AT1レセプターブロッカー/持続性Ca拮抗薬配合剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ジルムロ配合錠LD「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ジルムロ配合錠HD「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "フェノフィブラート錠53.3mg「TSP」／フェ...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21830A1F1030_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21830A1F1030_1_01/",
+   "fetched_at": "2026-12-04 06:36:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21830A1F1030_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21830A1F1030_1_01",
+   "meta": {
+    "packins_no": "21830A1F1030_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "フェノフィブラート錠53.3mg「TSP」",
+     "フェノフィブラート錠80mg「TSP」"
+    ],
+    "generic_name": "フェノフィブラート錠",
+    "therapeutic_class": "高脂血症治療剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "フェノフィブラート錠53.3mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "フェノフィブラート錠80mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "シンバスタチン錠5mg「TSP」／シンバスタ...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "21890A5F1066_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/21890A5F1066_1_01/",
+   "fetched_at": "2026-12-04 06:37:52",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_21890A5F1066_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_21890A5F1066_1_01",
+   "meta": {
+    "packins_no": "21890A5F1066_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-09",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "シンバスタチン錠5mg「TSP」",
+     "シンバスタチン錠10mg「TSP」"
+    ],
+    "generic_name": "シンバスタチン錠",
+    "therapeutic_class": "HMG-CoA還元酵素阻害剤 / 高脂血症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２.禁忌（次の患者には投与しないこと）",
+      "(4)"
+     ],
+     "text": "イトラコナゾール、ミコナゾール、ポサコナゾール、アタザナビル、コビシスタットを含有する製剤、セリチニブ、ロナファルニブを投与中の患者"
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.１ 併用禁忌（併用しないこと）"
+     ],
+     "text": "ロナファルニブ："
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.１ 併用禁忌（併用しないこと）",
+      "(1)"
+     ],
+     "text": "ゾキンヴィ"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ブロムヘキシン塩酸塩注射液4mg「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "22344A0A1023_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/22344A0A1023_1_01/",
+   "fetched_at": "2026-12-04 06:38:19",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_22344A0A1023_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_22344A0A1023_1_01",
+   "meta": {
+    "packins_no": "22344A0A1023_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ブロムヘキシン塩酸塩注射液4mg「TSP」"
+    ],
+    "generic_name": "ブロムヘキシン塩酸塩注射液",
+    "therapeutic_class": "気道粘液溶解剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ブロムヘキシン塩酸塩注射液4mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ブロムヘキシン塩酸塩吸入液0.2%「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "22347A0G1020_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/22347A0G1020_1_01/",
+   "fetched_at": "2026-12-04 06:38:21",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_22347A0G1020_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_22347A0G1020_1_01",
+   "meta": {
+    "packins_no": "22347A0G1020_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ブロムヘキシン塩酸塩吸入液0.2%「TSP」"
+    ],
+    "generic_name": "ブロムヘキシン塩酸塩吸入液",
+    "therapeutic_class": "気道粘液溶解剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ブロムヘキシン塩酸塩吸入液0.2%「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アンブロキソール塩酸塩錠15mg「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "22390A0F1083_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/22390A0F1083_1_01/",
+   "fetched_at": "2026-12-04 06:38:23",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_22390A0F1083_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_22390A0F1083_1_01",
+   "meta": {
+    "packins_no": "22390A0F1083_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "アンブロキソール塩酸塩錠15mg「TSP」"
+    ],
+    "generic_name": "アンブロキソール塩酸塩錠",
+    "therapeutic_class": "気道潤滑去痰剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "アンブロキソール塩酸塩錠15mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アンブロキソール塩酸塩シロップ小児用0....",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "22390A0Q1033_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/22390A0Q1033_1_01/",
+   "fetched_at": "2026-12-04 06:38:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_22390A0Q1033_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_22390A0Q1033_1_01",
+   "meta": {
+    "packins_no": "22390A0Q1033_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "アンブロキソール塩酸塩シロップ小児用0.3%「TSP」"
+    ],
+    "generic_name": "アンブロキソール塩酸塩シロップ",
+    "therapeutic_class": "気道潤滑去痰剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "アンブロキソール塩酸塩シロップ小児用0.3%「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ランソプラゾールOD錠15mg「TSP」／ランソ...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "23290A4F1056_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/23290A4F1056_1_01/",
+   "fetched_at": "2026-12-04 06:38:51",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_23290A4F1056_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_23290A4F1056_1_01",
+   "meta": {
+    "packins_no": "23290A4F1056_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第8版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第7版"
+     }
+    },
+    "brands": [
+     "ランソプラゾールOD錠15mg「TSP」",
+     "ランソプラゾールOD錠30mg「TSP」"
+    ],
+    "generic_name": "ランソプラゾール腸溶性口腔内崩壊錠",
+    "therapeutic_class": "プロトンポンプインヒビター"
+   },
+   "revised": [
+    {
+     "path": [
+      "８.重要な基本的注意",
+      "〈効能共通〉",
+      "(1)"
+     ],
+     "text": "本剤の長期投与により低マグネシウム血症があらわれることがあるので、本剤を長期投与する際は、定期的に血中マグネシウム濃度を測定すること。"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.１ 重大な副作用",
+      "〈効能共通〉",
+      "低マグネシウム血症（頻度不明）"
+     ],
+     "text": "低マグネシウム血症（頻度不明）"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.１ 重大な副作用",
+      "〈効能共通〉",
+      "低マグネシウム血症（頻度不明）"
+     ],
+     "text": "本剤の長期投与により、QT延長、痙攣、しびれ等を伴う低マグネシウム血症があらわれることがある。また、低マグネシウム血症に起因した低カルシウム血症、低カリウム血症等の電解質異常を伴う場合がある。これらの電解質異常が疑われる症状があらわれた場合には、血中マグネシウム濃度の測定を行い、異常が認められた場合は、マグネシウムの補充等の適切な処置を行うこと。"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "かすみ目、脱力感、関節痛、低ナトリウム血症、低カリウム血症、低カルシウム血症"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "オメプラゾール腸溶錠10mg「TSP」／オメプ...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "23290A8H1055_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/23290A8H1055_1_01/",
+   "fetched_at": "2026-12-04 06:39:17",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_23290A8H1055_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_23290A8H1055_1_01",
+   "meta": {
+    "packins_no": "23290A8H1055_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "オメプラゾール腸溶錠10mg「TSP」",
+     "オメプラゾール腸溶錠20mg「TSP」"
+    ],
+    "generic_name": "オメプラゾール腸溶錠",
+    "therapeutic_class": "プロトンポンプ・インヒビター"
+   },
+   "revised": [
+    {
+     "path": [
+      "８.重要な基本的注意",
+      "〈効能共通〉",
+      "(2)"
+     ],
+     "text": "本剤の長期投与により低マグネシウム血症があらわれることがあるので、本剤を長期投与する際は、定期的に血中マグネシウム濃度を測定すること。"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.１ 重大な副作用",
+      "低マグネシウム血症（頻度不明）"
+     ],
+     "text": "低マグネシウム血症（頻度不明）"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.１ 重大な副作用",
+      "低マグネシウム血症（頻度不明）"
+     ],
+     "text": "本剤の長期投与により、QT延長、痙攣、しびれ等を伴う低マグネシウム血症があらわれることがある。また、低マグネシウム血症に起因した低カルシウム血症、低カリウム血症等の電解質異常を伴う場合がある。これらの電解質異常が疑われる症状があらわれた場合には、血中マグネシウム濃度の測定を行い、異常が認められた場合は、マグネシウムの補充等の適切な処置を行うこと。"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "頻尿、味覚異常、動悸、月経異常、筋肉痛、発汗、筋力低下、霧視、浮腫、女性化乳房、及びBUN、クレアチニン、尿酸、トリグリセライド、血清カリウム、総コレステロールの上昇"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ボグリボース錠0.2mg「TSP」／ボグリボース...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "39690A5F1053_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39690A5F1053_1_01/",
+   "fetched_at": "2026-12-04 06:39:44",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_39690A5F1053_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_39690A5F1053_1_01",
+   "meta": {
+    "packins_no": "39690A5F1053_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ボグリボース錠0.2mg「TSP」",
+     "ボグリボース錠0.3mg「TSP」"
+    ],
+    "generic_name": "ボグリボース錠",
+    "therapeutic_class": "食後過血糖改善剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ボグリボース錠0.2mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ボグリボース錠0.3mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ボグリボースOD錠0.2mg「TSP」／ボグリボー...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "39690A5F3048_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39690A5F3048_1_01/",
+   "fetched_at": "2026-12-04 06:39:46",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_39690A5F3048_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_39690A5F3048_1_01",
+   "meta": {
+    "packins_no": "39690A5F3048_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-06",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "ボグリボースOD錠0.2mg「TSP」",
+     "ボグリボースOD錠0.3mg「TSP」"
+    ],
+    "generic_name": "ボグリボース口腔内崩壊錠",
+    "therapeutic_class": "食後過血糖改善剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ボグリボースOD錠0.2mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ボグリボースOD錠0.3mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ピオグリタゾン錠15mg「TSP」／ピオグリタ...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "39690A8F1057_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39690A8F1057_1_01/",
+   "fetched_at": "2026-12-04 06:39:48",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_39690A8F1057_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_39690A8F1057_1_01",
+   "meta": {
+    "packins_no": "39690A8F1057_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-03",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ピオグリタゾン錠15mg「TSP」",
+     "ピオグリタゾン錠30mg「TSP」"
+    ],
+    "generic_name": "ピオグリタゾン塩酸塩錠",
+    "therapeutic_class": "インスリン抵抗性改善剤 / -2型糖尿病治療剤-"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "ピオグリタゾン錠15mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "ピオグリタゾン錠30mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "レボセチリジン塩酸塩錠5mg「TSP」",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "新規",
+   "packins_no": "44900C0F1202_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/44900C0F1202_1_01/",
+   "fetched_at": "2026-12-04 06:39:50",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_44900C0F1202_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_44900C0F1202_1_01",
+   "meta": {
+    "packins_no": "44900C0F1202_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-02",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "レボセチリジン塩酸塩錠5mg「TSP」"
+    ],
+    "generic_name": "レボセチリジン塩酸塩",
+    "therapeutic_class": "持続性選択H1受容体拮抗・アレルギー性疾患治療剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "レボセチリジン塩酸塩錠5mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "トルバプタンOD錠7.5mg「DSEP」／トルバプタ...",
+   "company": "製造販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "2139011F3034_1_09",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2139011F3034_1_09/",
+   "fetched_at": "2026-12-04 06:39:53",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430773_2139011F3034_1_09",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430773_2139011F3034_1_09",
+   "meta": {
+    "packins_no": "2139011F3034_1_09",
+    "company_id": "430773",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "トルバプタンOD錠7.5mg「DSEP」",
+     "トルバプタンOD錠15mg「DSEP」",
+     "トルバプタンOD錠30mg「DSEP」"
+    ],
+    "generic_name": "トルバプタン口腔内崩壊錠",
+    "therapeutic_class": "V2-受容体拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "トルバプタンOD錠30mg「DSEP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "1錠中\nトルバプタン（日局）"
+    },
+    {
+     "path": [],
+     "text": "30mg"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "9.6mm"
+    },
+    {
+     "path": [],
+     "text": "4.4mm"
+    },
+    {
+     "path": [],
+     "text": "300mg"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "〈〉"
+    },
+    {
+     "path": [
+      "生物学的同等性試験",
+      "〈〉"
+     ],
+     "text": "〈〉"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "〈〉"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2139011F3034_1_08",
+    "prev_fetched_at": "2026-08-23 17:12:10",
+    "prev_seen_date": "2026-08-17",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (3)",
+      "before": "本剤は水排泄を増加させるが、ナトリウム排泄を増加させないことから、他の利尿薬（ループ利尿薬、サイアザイド系利尿薬、抗アルドステロン薬等）と併用して使用すること。なお、ヒト心房性ナトリウム利尿ペプチドとの併用経験はない。",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (4)",
+      "before": "体液貯留所見が消失した際には投与を中止すること。症状消失後の維持に関する有効性は確認されていない。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (1)",
+      "before": null,
+      "after": "本剤は水排泄を増加させるが、ナトリウム排泄を増加させないことから、他の利尿薬（ループ利尿薬、サイアザイド系利尿薬、抗アルドステロン薬等）と併用して使用すること。なお、ヒト心房性ナトリウム利尿ペプチドとの併用経験はない。"
+     },
+     {
+      "kind": "added",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (2)",
+      "before": null,
+      "after": "体液貯留所見が消失した際には投与を中止すること。症状消失後の維持に関する有効性は確認されていない。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "アビラテロン酢酸エステル錠250mg「DSEP」...",
+   "company": "製造販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "4291033F1032_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291033F1032_1_03/",
+   "fetched_at": "2026-12-04 06:39:55",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430773_4291033F1032_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430773_4291033F1032_1_03",
+   "meta": {
+    "packins_no": "4291033F1032_1_03",
+    "company_id": "430773",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-11",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "アビラテロン酢酸エステル錠250mg「DSEP」",
+     "アビラテロン酢酸エステル錠500mg「DSEP」"
+    ],
+    "generic_name": "アビラテロン酢酸エステル錠",
+    "therapeutic_class": "前立腺癌治療剤（CYP17阻害剤）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "アビラテロン酢酸エステル錠500mg「DSEP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "1錠中\nアビラテロン酢酸エステル"
+    },
+    {
+     "path": [],
+     "text": "乳糖水和物、ケイ酸処理結晶セルロース、クロスカルメロースナトリウム、ラウリル硫酸ナトリウム、ヒプロメロース、ステアリン酸マグネシウム、軽質無水ケイ酸、ポリビニルアルコール（部分けん化物）、酸化チタン、マクロゴール4000、タルク、三二酸化鉄、黒酸化鉄"
+    },
+    {
+     "path": [],
+     "text": "フィルムコーティング錠"
+    },
+    {
+     "path": [],
+     "text": "紫色"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "20.0mm"
+    },
+    {
+     "path": [],
+     "text": "10.0mm"
+    },
+    {
+     "path": [],
+     "text": "6.9mm"
+    },
+    {
+     "path": [],
+     "text": "1150mg"
+    },
+    {
+     "path": [],
+     "text": "A500\nEP"
+    },
+    {
+     "path": [
+      "生物学的同等性"
+     ],
+     "text": "生物学的同等性"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "4291033F1032_1_02",
+    "prev_fetched_at": "2026-08-23 16:49:16",
+    "prev_seen_date": "2026-08-17",
+    "changes": []
+   }
+  },
+  {
+   "brand": "ドロエチフレックス配合錠「あすか」",
+   "company": "製造販売元／あすか製薬株式会社 / 販売元／武田薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2482011F2043_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2482011F2043_1_01/",
+   "fetched_at": "2026-12-04 06:39:58",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/470007_2482011F2043_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/470007_2482011F2043_1_01",
+   "meta": {
+    "packins_no": "2482011F2043_1_01",
+    "company_id": "470007",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ドロエチフレックス配合錠「あすか」"
+    ],
+    "generic_name": "ドロスピレノン・エチニルエストラジオール",
+    "therapeutic_class": "子宮内膜症に伴う疼痛改善剤・月経困難症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）"
+     ],
+     "text": "HIVプロテアーゼ阻害剤"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "トルバプタンOD錠3.75mg「TE」／トルバプタ...",
+   "company": "製造販売元／トーアエイヨー株式会社",
+   "reason": "更新",
+   "packins_no": "2139011F3042_1_11",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2139011F3042_1_11/",
+   "fetched_at": "2026-12-04 06:40:00",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480008_2139011F3042_1_11",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480008_2139011F3042_1_11",
+   "meta": {
+    "packins_no": "2139011F3042_1_11",
+    "company_id": "480008",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第8版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第7版"
+     }
+    },
+    "brands": [
+     "トルバプタンOD錠3.75mg「TE」",
+     "トルバプタンOD錠7.5mg「TE」",
+     "トルバプタンOD錠15mg「TE」",
+     "トルバプタンOD錠30mg「TE」"
+    ],
+    "generic_name": "トルバプタン口腔内崩壊錠",
+    "therapeutic_class": "V2-受容体拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2139011F3042_1_10",
+    "prev_fetched_at": "2026-08-23 17:12:12",
+    "prev_seen_date": "2026-08-17",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第8版"
+     },
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第6版",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "効能変更、用法及び用量変更",
+      "after": null
+     }
+    ]
+   }
+  },
+  {
+   "brand": "リナグリプチン錠5mg「杏林」",
+   "company": "製造販売元／キョーリンリメディオ株式会社 / 販売元／杏林製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1040_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1040_1_01/",
+   "fetched_at": "2026-12-04 06:41:18",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480209_3969014F1040_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480209_3969014F1040_1_01",
+   "meta": {
+    "packins_no": "3969014F1040_1_01",
+    "company_id": "480209",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「杏林」"
+    ],
+    "generic_name": "リナグリプチン",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ペランパネル錠2mg「トーワ」／ペランパ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "1139014F1057_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1139014F1057_1_01/",
+   "fetched_at": "2026-12-04 06:41:44",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_1139014F1057_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_1139014F1057_1_01",
+   "meta": {
+    "packins_no": "1139014F1057_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "ペランパネル錠2mg「トーワ」",
+     "ペランパネル錠4mg「トーワ」",
+     "ペランパネルDS1%「トーワ」"
+    ],
+    "generic_name": "ペランパネル製剤",
+    "therapeutic_class": "抗てんかん剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "イストラデフィリンOD錠20mg「トーワ」",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "1169016F2035_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1169016F2035_1_01/",
+   "fetched_at": "2026-12-04 06:41:47",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_1169016F2035_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_1169016F2035_1_01",
+   "meta": {
+    "packins_no": "1169016F2035_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "イストラデフィリンOD錠20mg「トーワ」"
+    ],
+    "generic_name": "イストラデフィリン口腔内崩壊錠",
+    "therapeutic_class": "アデノシンA2A受容体拮抗薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "グアンファシン徐放錠1mg「トーワ」／グ...",
+   "company": "製造販売元／東和薬品株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "1179057G1056_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179057G1056_2_01/",
+   "fetched_at": "2026-12-04 06:43:37",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_1179057G1056_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_1179057G1056_2_01",
+   "meta": {
+    "packins_no": "1179057G1056_2_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "グアンファシン徐放錠1mg「トーワ」",
+     "グアンファシン徐放錠2mg「トーワ」",
+     "グアンファシン徐放錠3mg「トーワ」"
+    ],
+    "generic_name": "グアンファシン塩酸塩徐放錠",
+    "therapeutic_class": "注意欠陥／多動性障害治療剤 / （選択的α2Aアドレナリン受容体作動薬）"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "トルバプタンOD錠7.5mg「トーワ」／トルバ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "2139011D1030_1_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2139011D1030_1_08/",
+   "fetched_at": "2026-12-04 06:43:39",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_2139011D1030_1_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_2139011D1030_1_08",
+   "meta": {
+    "packins_no": "2139011D1030_1_08",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第6版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第5版"
+     }
+    },
+    "brands": [
+     "トルバプタンOD錠7.5mg「トーワ」",
+     "トルバプタンOD錠15mg「トーワ」",
+     "トルバプタンOD錠30mg「トーワ」",
+     "トルバプタン顆粒1%「トーワ」"
+    ],
+    "generic_name": "トルバプタン口腔内崩壊錠/顆粒",
+    "therapeutic_class": "V2-受容体拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "イ.日本標準商品分類番号"
+     ],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "トルバプタンOD錠30mg「トーワ」"
+    },
+    {
+     "path": [
+      "４.効能又は効果",
+      "〈トルバプタンOD錠30mg「トーワ」〉"
+     ],
+     "text": "〈トルバプタンOD錠30mg「トーワ」〉"
+    },
+    {
+     "path": [
+      "４.効能又は効果",
+      "〈トルバプタンOD錠30mg「トーワ」〉",
+      "○腎容積が既に増大しており、かつ、腎容積の増大速度が速い常染色体優性多発性のう胞腎の進行抑制"
+     ],
+     "text": "○腎容積が既に増大しており、かつ、腎容積の増大速度が速い常染色体優性多発性のう胞腎の進行抑制"
+    },
+    {
+     "path": [
+      "１６.薬物動態",
+      "１６.８ その他",
+      "〈トルバプタンOD錠7.5mg「トーワ」、トルバプタンOD錠30mg「トーワ」〉"
+     ],
+     "text": "〈トルバプタンOD錠7.5mg「トーワ」、トルバプタンOD錠30mg「トーワ」〉"
+    },
+    {
+     "path": [
+      "１６.薬物動態",
+      "１６.８ その他",
+      "〈トルバプタンOD錠7.5mg「トーワ」、トルバプタンOD錠30mg「トーワ」〉"
+     ],
+     "text": "トルバプタンOD錠7.5mg「トーワ」及びトルバプタンOD錠30mg「トーワ」は、「含量が異なる経口固形製剤の生物学的同等性試験ガイドライン」に基づき、トルバプタンOD錠15mg「トーワ」を標準製剤とした溶出試験の結果、溶出挙動が同等と判定され、生物学的に同等とみなされた。,"
+    },
+    {
+     "path": [
+      "２２.包装",
+      "〈トルバプタンOD錠30mg「トーワ」〉"
+     ],
+     "text": "〈トルバプタンOD錠30mg「トーワ」〉"
+    },
+    {
+     "path": [
+      "２２.包装",
+      "〈トルバプタンOD錠30mg「トーワ」〉"
+     ],
+     "text": "10錠［10錠×1：PTP］"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "社内資料：生物学的同等性試験（OD錠30mg）"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2139011D1030_1_07",
+    "prev_fetched_at": "2026-08-23 16:52:11",
+    "prev_seen_date": "2026-08-17",
+    "changes": []
+   }
+  },
+  {
+   "brand": "エルデカルシトール錠0.5μg「トーワ」／...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "3112006F1031_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3112006F1031_1_01/",
+   "fetched_at": "2026-12-04 06:43:42",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_3112006F1031_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_3112006F1031_1_01",
+   "meta": {
+    "packins_no": "3112006F1031_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-09",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "エルデカルシトール錠0.5μg「トーワ」",
+     "エルデカルシトール錠0.75μg「トーワ」"
+    ],
+    "generic_name": "エルデカルシトール錠",
+    "therapeutic_class": "骨粗鬆症治療剤（活性型ビタミンD3製剤）"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "シタグリプチン錠12.5mg「トーワ」／シタ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "3969010F1069_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969010F1069_1_01/",
+   "fetched_at": "2026-12-04 06:43:44",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_3969010F1069_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_3969010F1069_1_01",
+   "meta": {
+    "packins_no": "3969010F1069_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "シタグリプチン錠12.5mg「トーワ」",
+     "シタグリプチン錠25mg「トーワ」",
+     "シタグリプチン錠50mg「トーワ」",
+     "シタグリプチン錠100mg「トーワ」"
+    ],
+    "generic_name": "シタグリプチンリン酸塩錠",
+    "therapeutic_class": "選択的DPP-4阻害剤 / －糖尿病用剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「トーワ」／リナグ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1067_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1067_1_01/",
+   "fetched_at": "2026-12-04 06:43:47",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_3969014F1067_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_3969014F1067_1_01",
+   "meta": {
+    "packins_no": "3969014F1067_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「トーワ」",
+     "リナグリプチンOD錠5mg「トーワ」"
+    ],
+    "generic_name": "リナグリプチン製剤",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ポマリドミドカプセル1mg「トーワ」／ポ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "4291038M1042_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291038M1042_1_01/",
+   "fetched_at": "2026-12-04 06:43:50",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_4291038M1042_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_4291038M1042_1_01",
+   "meta": {
+    "packins_no": "4291038M1042_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-11",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ポマリドミドカプセル1mg「トーワ」",
+     "ポマリドミドカプセル2mg「トーワ」",
+     "ポマリドミドカプセル3mg「トーワ」",
+     "ポマリドミドカプセル4mg「トーワ」"
+    ],
+    "generic_name": "ポマリドミドカプセル",
+    "therapeutic_class": "抗造血器悪性腫瘍剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "６.用法及び用量",
+      "〈ボルテゾミブ及びデキサメタゾン併用〉"
+     ],
+     "text": "〈ボルテゾミブ及びデキサメタゾン併用〉"
+    },
+    {
+     "path": [
+      "６.用法及び用量",
+      "〈ボルテゾミブ及びデキサメタゾン併用〉"
+     ],
+     "text": "通常、成人にはポマリドミドとして1日1回4mgを14日間連日経口投与した後、7日間休薬する。これを1サイクルとして投与を繰り返す。なお、患者の状態により適宜減量する。"
+    },
+    {
+     "path": [
+      "１７.臨床成績",
+      "１７.１ 有効性及び安全性に関する試験",
+      "〈ボルテゾミブ及びデキサメタゾン併用〉",
+      "国際共同第Ⅲ相試験"
+     ],
+     "text": "国際共同第Ⅲ相試験"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "セフジトレン ピボキシル細粒小児用10%...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "6132015C1154_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6132015C1154_1_01/",
+   "fetched_at": "2026-12-04 06:43:54",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_6132015C1154_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_6132015C1154_1_01",
+   "meta": {
+    "packins_no": "6132015C1154_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "セフジトレン　ピボキシル細粒小児用10%「トーワ」"
+    ],
+    "generic_name": "セフジトレン　ピボキシル",
+    "therapeutic_class": "経口用セフェム系抗生物質製剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "セフジトレン ピボキシル錠100mg「トーワ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "6132015F1126_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6132015F1126_1_01/",
+   "fetched_at": "2026-12-04 06:44:20",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_6132015F1126_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_6132015F1126_1_01",
+   "meta": {
+    "packins_no": "6132015F1126_1_01",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "セフジトレン　ピボキシル錠100mg「トーワ」"
+    ],
+    "generic_name": "セフジトレン　ピボキシル",
+    "therapeutic_class": "経口用セフェム系抗生物質製剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "トルバプタンOD錠3.75mg「ニプロ」／トルバ...",
+   "company": "製造販売元／ニプロ株式会社",
+   "reason": "更新",
+   "packins_no": "2139011F3069_1_09",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2139011F3069_1_09/",
+   "fetched_at": "2026-12-04 06:44:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530100_2139011F3069_1_09",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530100_2139011F3069_1_09",
+   "meta": {
+    "packins_no": "2139011F3069_1_09",
+    "company_id": "530100",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第8版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第7版"
+     }
+    },
+    "brands": [
+     "トルバプタンOD錠3.75mg「ニプロ」",
+     "トルバプタンOD錠7.5mg「ニプロ」",
+     "トルバプタンOD錠15mg「ニプロ」",
+     "トルバプタンOD錠30mg「ニプロ」"
+    ],
+    "generic_name": "トルバプタン口腔内崩壊錠",
+    "therapeutic_class": "V2-受容体拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "室温保存"
+    },
+    {
+     "path": [],
+     "text": "3年"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "1錠中\n日本薬局方　トルバプタン"
+    },
+    {
+     "path": [],
+     "text": "乳糖水和物、結晶セルロース、ヒドロキシプロピルセルロース、クロスカルメロースナトリウム、軽質無水ケイ酸、ステアリン酸マグネシウム、スクラロース、青色2号アルミニウムレーキ"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "9.6mm"
+    },
+    {
+     "path": [],
+     "text": "4.4mm"
+    },
+    {
+     "path": [],
+     "text": "300mg"
+    },
+    {
+     "path": [],
+     "text": "薄い青色の割線入りの素錠\n（口腔内崩壊錠）"
+    },
+    {
+     "path": [
+      "〈〉",
+      "(1)"
+     ],
+     "text": "腎容積が既に増大しており、かつ、腎容積の増大速度が速い常染色体優性多発性のう胞腎の進行抑制"
+    },
+    {
+     "path": [
+      "生物学的同等性試験",
+      "〈〉"
+     ],
+     "text": "〈〉"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "〈〉"
+    },
+    {
+     "path": [],
+     "text": "社内資料：生物学的同等性試験（OD錠30mg、絶食時・水あり投与）"
+    },
+    {
+     "path": [],
+     "text": "社内資料：生物学的同等性試験（OD錠30mg、絶食時・水なし投与）"
+    },
+    {
+     "path": [],
+     "text": "社内資料：生物学的同等性試験（OD錠30mg、食後・水あり投与）"
+    },
+    {
+     "path": [],
+     "text": "社内資料：生物学的同等性試験（OD錠30mg、食後・水なし投与）"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2139011F3069_1_08",
+    "prev_fetched_at": "2026-08-23 17:12:17",
+    "prev_seen_date": "2026-08-17",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "（参考）",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "OD錠\n3.75mg\n7.5mg",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "OD錠\n15mg",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "OD錠\n30mg",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "心不全における体液貯留",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "－",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "肝硬変における体液貯留",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "－",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "－",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "常染色体優性多発性のう胞腎",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "○：効能あり、―：効能なし",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "（参考）"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "OD錠\n3.75mg\n7.5mg"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "OD錠\n15mg"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "OD錠\n30mg"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "心不全における体液貯留"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "－"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "肝硬変における体液貯留"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "－"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "－"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "常染色体優性多発性のう胞腎"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "○：効能あり、―：効能なし"
+     },
+     {
+      "kind": "removed",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (3)",
+      "before": "本剤は水排泄を増加させるが、ナトリウム排泄を増加させないことから、他の利尿薬（ループ利尿薬、サイアザイド系利尿薬、抗アルドステロン薬等）と併用して使用すること。なお、ヒト心房性ナトリウム利尿ペプチドとの併用経験はない。",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (4)",
+      "before": "体液貯留所見が消失した際には投与を中止すること。症状消失後の維持に関する有効性は確認されていない。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (1)",
+      "before": null,
+      "after": "本剤は水排泄を増加させるが、ナトリウム排泄を増加させないことから、他の利尿薬（ループ利尿薬、サイアザイド系利尿薬、抗アルドステロン薬等）と併用して使用すること。なお、ヒト心房性ナトリウム利尿ペプチドとの併用経験はない。"
+     },
+     {
+      "kind": "added",
+      "path": "〈心不全及び肝硬変における体液貯留〉 > (2)",
+      "before": null,
+      "after": "体液貯留所見が消失した際には投与を中止すること。症状消失後の維持に関する有効性は確認されていない。"
+     },
+     {
+      "kind": "removed",
+      "path": "薬剤交付時の注意 > (1) > (1)",
+      "before": "PTP包装の薬剤はPTPシートから取り出して服用するよう指導すること。PTPシートの誤飲により、硬い鋭角部が食道粘膜へ刺入し、更には穿孔をおこして縦隔洞炎等の重篤な合併症を併発することがある。",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "薬剤交付時の注意 > (1) > (2)",
+      "before": "本剤は舌の上にのせて唾液を浸潤させると速やかに崩壊するため、水なしで服用可能である。また、水で服用することもできる。",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "薬剤交付時の注意 > (1) > (3)",
+      "before": "本剤は寝たままの状態では、水なしで服用させないこと。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "薬剤交付時の注意 > (1)",
+      "before": null,
+      "after": "PTP包装の薬剤はPTPシートから取り出して服用するよう指導すること。PTPシートの誤飲により、硬い鋭角部が食道粘膜へ刺入し、更には穿孔をおこして縦隔洞炎等の重篤な合併症を併発することがある。"
+     },
+     {
+      "kind": "added",
+      "path": "薬剤交付時の注意 > (2)",
+      "before": null,
+      "after": "本剤は舌の上にのせて唾液を浸潤させると速やかに崩壊するため、水なしで服用可能である。また、水で服用することもできる。"
+     },
+     {
+      "kind": "added",
+      "path": "薬剤交付時の注意 > (3)",
+      "before": null,
+      "after": "本剤は寝たままの状態では、水なしで服用させないこと。"
+     },
+     {
+      "kind": "removed",
+      "path": "(1)",
+      "before": "アルミピロー開封後は湿気を避けて保存すること。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "アルミピロー開封後は湿気を避けて保存すること。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "リナグリプチン錠5mg「ニプロ」",
+   "company": "製造販売元／ニプロ株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1083_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1083_1_01/",
+   "fetched_at": "2026-12-04 06:44:57",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530100_3969014F1083_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530100_3969014F1083_1_01",
+   "meta": {
+    "packins_no": "3969014F1083_1_01",
+    "company_id": "530100",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「ニプロ」"
+    ],
+    "generic_name": "リナグリプチン錠",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "シタグリプチン錠12.5mg「日新」／シタグ...",
+   "company": "製造販売元／日新製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3969010F1077_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969010F1077_1_01/",
+   "fetched_at": "2026-12-04 06:45:01",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530113_3969010F1077_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530113_3969010F1077_1_01",
+   "meta": {
+    "packins_no": "3969010F1077_1_01",
+    "company_id": "530113",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "シタグリプチン錠12.5mg「日新」",
+     "シタグリプチン錠25mg「日新」",
+     "シタグリプチン錠50mg「日新」",
+     "シタグリプチン錠100mg「日新」"
+    ],
+    "generic_name": "シタグリプチンリン酸塩",
+    "therapeutic_class": "選択的DPP-4阻害剤 / ◎糖尿病用剤◎"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "シタグリプチン錠12.5mg「日新」／シタグ...",
+   "company": "製造販売元／日新製薬株式会社 / 販売元／高田製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3969010F1077_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969010F1077_2_01/",
+   "fetched_at": "2026-12-04 06:45:05",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530113_3969010F1077_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530113_3969010F1077_2_01",
+   "meta": {
+    "packins_no": "3969010F1077_2_01",
+    "company_id": "530113",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "シタグリプチン錠12.5mg「日新」",
+     "シタグリプチン錠25mg「日新」",
+     "シタグリプチン錠50mg「日新」",
+     "シタグリプチン錠100mg「日新」"
+    ],
+    "generic_name": "シタグリプチンリン酸塩",
+    "therapeutic_class": "選択的DPP-4阻害剤 / ◎糖尿病用剤◎"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「日新」",
+   "company": "製造販売元／日新製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1075_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1075_1_01/",
+   "fetched_at": "2026-12-04 06:45:10",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530113_3969014F1075_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530113_3969014F1075_1_01",
+   "meta": {
+    "packins_no": "3969014F1075_1_01",
+    "company_id": "530113",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「日新」"
+    ],
+    "generic_name": "リナグリプチン水和物",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "リナグリプチン錠5mg「日新」",
+   "company": "製造販売元／日新製薬株式会社 / 販売元／日本ケミファ株式会社",
+   "reason": "更新",
+   "packins_no": "3969014F1075_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969014F1075_2_01/",
+   "fetched_at": "2026-12-04 06:45:14",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530113_3969014F1075_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530113_3969014F1075_2_01",
+   "meta": {
+    "packins_no": "3969014F1075_2_01",
+    "company_id": "530113",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "リナグリプチン錠5mg「日新」"
+    ],
+    "generic_name": "リナグリプチン水和物",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤 / －2型糖尿病治療剤－"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "イストラデフィリン錠20mg「ケミファ」",
+   "company": "製造販売元／日本ケミファ株式会社",
+   "reason": "更新",
+   "packins_no": "1169016F1055_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1169016F1055_1_01/",
+   "fetched_at": "2026-12-04 06:45:17",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530213_1169016F1055_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530213_1169016F1055_1_01",
+   "meta": {
+    "packins_no": "1169016F1055_1_01",
+    "company_id": "530213",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "イストラデフィリン錠20mg「ケミファ」"
+    ],
+    "generic_name": "イストラデフィリン",
+    "therapeutic_class": "アデノシンA2A受容体拮抗薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "イストラデフィリン錠20mg「ケミファ」",
+   "company": "製造販売元／日本ケミファ株式会社 / 販売元／共創未来ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "1169016F1055_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1169016F1055_2_01/",
+   "fetched_at": "2026-12-04 06:45:43",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530213_1169016F1055_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530213_1169016F1055_2_01",
+   "meta": {
+    "packins_no": "1169016F1055_2_01",
+    "company_id": "530213",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "イストラデフィリン錠20mg「ケミファ」"
+    ],
+    "generic_name": "イストラデフィリン",
+    "therapeutic_class": "アデノシンA2A受容体拮抗薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "エソメプラゾール錠10mg「JG」／エソメプ...",
+   "company": "製造販売元／日本ジェネリック株式会社",
+   "reason": "更新",
+   "packins_no": "23290A9F1024_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/23290A9F1024_1_03/",
+   "fetched_at": "2026-12-04 06:45:45",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/580591_23290A9F1024_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/580591_23290A9F1024_1_03",
+   "meta": {
+    "packins_no": "23290A9F1024_1_03",
+    "company_id": "580591",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "エソメプラゾール錠10mg「JG」",
+     "エソメプラゾール錠20mg「JG」"
+    ],
+    "generic_name": "エソメプラゾールマグネシウム水和物錠",
+    "therapeutic_class": "プロトンポンプ・インヒビター"
+   },
+   "revised": [
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    },
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "23290A9F1024_1_02",
+    "prev_fetched_at": "2026-08-23 17:07:49",
+    "prev_seen_date": "2026-08-19",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第2版"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "シタグリプチン錠12.5mg「JG」／シタグリプ...",
+   "company": "製造販売元／日本ジェネリック株式会社",
+   "reason": "更新",
+   "packins_no": "39690B2F1061_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39690B2F1061_1_03/",
+   "fetched_at": "2026-12-04 06:45:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/580591_39690B2F1061_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/580591_39690B2F1061_1_03",
+   "meta": {
+    "packins_no": "39690B2F1061_1_03",
+    "company_id": "580591",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "シタグリプチン錠12.5mg「JG」",
+     "シタグリプチン錠25mg「JG」",
+     "シタグリプチン錠50mg「JG」",
+     "シタグリプチン錠100mg「JG」"
+    ],
+    "generic_name": "シタグリプチンリン酸塩錠",
+    "therapeutic_class": "選択的DPP-4阻害剤 / 糖尿病用剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    },
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    },
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    },
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "39690B2F1061_1_02",
+    "prev_fetched_at": "2026-08-23 17:09:23",
+    "prev_seen_date": "2026-08-20",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第2版"
+     },
+     {
+      "kind": "changed",
+      "path": "２２.包装 > (2)",
+      "before": "100錠［10錠（PTP）×10、乾燥剤機能付脱酸素剤入り］",
+      "after": "100錠［10錠（PTP）×10、乾燥機能付き脱酸素剤入り］"
+     },
+     {
+      "kind": "changed",
+      "path": "２２.包装 > 〈シタグリプチン錠25mg「JG」〉",
+      "before": "100錠［10錠（PTP）×10、乾燥剤機能付脱酸素剤入り］",
+      "after": "100錠［10錠（PTP）×10、乾燥機能付き脱酸素剤入り］"
+     },
+     {
+      "kind": "changed",
+      "path": "２２.包装 > 〈シタグリプチン錠50mg「JG」〉",
+      "before": "100錠［10錠（PTP）×10、乾燥剤機能付脱酸素剤入り］\n 200錠［プラスチック容器、バラ、乾燥剤機能付脱酸素剤入り］",
+      "after": "100錠［10錠（PTP）×10、乾燥機能付き脱酸素剤入り］\n 200錠［プラスチック容器、バラ、乾燥機能付き脱酸素剤入り］"
+     },
+     {
+      "kind": "changed",
+      "path": "２２.包装 > 〈シタグリプチン錠100mg「JG」〉",
+      "before": "100錠［10錠（PTP）×10、乾燥剤機能付脱酸素剤入り］",
+      "after": "100錠［10錠（PTP）×10、乾燥機能付き脱酸素剤入り］"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "リナグリプチンOD錠5mg「JG」",
+   "company": "製造販売元／日本ジェネリック株式会社",
+   "reason": "更新",
+   "packins_no": "39690B3F2038_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39690B3F2038_1_04/",
+   "fetched_at": "2026-12-04 06:45:55",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/580591_39690B3F2038_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/580591_39690B3F2038_1_04",
+   "meta": {
+    "packins_no": "39690B3F2038_1_04",
+    "company_id": "580591",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "リナグリプチンOD錠5mg「JG」"
+    ],
+    "generic_name": "リナグリプチン口腔内崩壊錠",
+    "therapeutic_class": "胆汁排泄型選択的DPP-4阻害剤\n-2型糖尿病治療剤-"
+   },
+   "revised": [
+    {
+     "path": [
+      "ウ.販売開始年月"
+     ],
+     "text": ""
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "39690B3F2038_1_03",
+    "prev_fetched_at": "2026-09-16 19:38:33",
+    "prev_seen_date": "2026-09-15",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第2版"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ポマリドミドカプセル1mg「F」／ポマリド...",
+   "company": "製造販売元（輸入）／富士製薬工業株式会社",
+   "reason": "更新",
+   "packins_no": "4291038M1034_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291038M1034_1_01/",
+   "fetched_at": "2026-12-04 06:45:57",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670109_4291038M1034_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670109_4291038M1034_1_01",
+   "meta": {
+    "packins_no": "4291038M1034_1_01",
+    "company_id": "670109",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ポマリドミドカプセル1mg「F」",
+     "ポマリドミドカプセル2mg「F」",
+     "ポマリドミドカプセル3mg「F」",
+     "ポマリドミドカプセル4mg「F」"
+    ],
+    "generic_name": "ポマリドミド",
+    "therapeutic_class": "抗造血器悪性腫瘍剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "(2)"
+     ],
+     "text": "臨床試験に組み入れられた患者の前治療歴等について、「17.臨床成績」の項の内容を熟知し、本剤の有効性及び安全性を十分に理解した上で、適応患者の選択を行うこと。,,,,"
+    },
+    {
+     "path": [
+      "〈ボルテゾミブ及びデキサメタゾン併用〉"
+     ],
+     "text": "〈ボルテゾミブ及びデキサメタゾン併用〉"
+    },
+    {
+     "path": [
+      "(1)"
+     ],
+     "text": "本剤を含むがん化学療法は、「17.臨床成績」の項の内容、特に、用法・用量を十分に理解した上で行うこと。,,,,"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "リプラスG3号輸液／リプラスG3号輸液",
+   "company": "製造販売元／扶桑薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "3319510A5152_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319510A5152_1_01/",
+   "fetched_at": "2026-12-04 06:45:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670156_3319510A5152_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670156_3319510A5152_1_01",
+   "meta": {
+    "packins_no": "3319510A5152_1_01",
+    "company_id": "670156",
+    "revision": {
+     "current": {
+      "ym": "2026-11",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "リプラスG3号輸液",
+     "リプラスG3号輸液"
+    ],
+    "generic_name": "-",
+    "therapeutic_class": "ブドウ糖加乳酸維持液"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "リプラスG3号輸液"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "リプラスG3号輸液"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "キンダリー透析剤5E／キンダリー透析剤5E",
+   "company": "製造販売元／扶桑薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "3410542D1021_1_09",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3410542D1021_1_09/",
+   "fetched_at": "2026-12-04 06:46:25",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670156_3410542D1021_1_09",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670156_3410542D1021_1_09",
+   "meta": {
+    "packins_no": "3410542D1021_1_09",
+    "company_id": "670156",
+    "revision": {
+     "current": {
+      "ym": "2026-10",
+      "ver": "第6版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第5版"
+     }
+    },
+    "brands": [
+     "キンダリー透析剤5E",
+     "キンダリー透析剤5E"
+    ],
+    "generic_name": "-",
+    "therapeutic_class": "人工腎臓透析用剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "扶桑薬品工業株式会社 くすり相談室"
+    },
+    {
+     "path": [],
+     "text": "製造販売元"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "3410542D1021_1_08",
+    "prev_fetched_at": "2026-10-01 18:12:34",
+    "prev_seen_date": "2026-10-01",
+    "changes": [
+     {
+      "kind": "changed",
+      "path": "",
+      "before": "慢性腎不全における透析型人工腎臓の灌流液として用いる。\n（無糖の透析液では血糖値管理の困難な患者及び他の重炭酸型透析液では高カリウム血症、高マグネシウム血症の改善が不十分な場合、又は高カルシウム血症を起こすおそれのある場合に用いる。）",
+      "after": "慢性腎不全における透析型人工腎臓の灌流液として用いる。（無糖の透析液では血糖値管理の困難な患者及び他の重炭酸型透析液では高カリウム血症、高マグネシウム血症の改善が不十分な場合、又は高カルシウム血症を起こすおそれのある場合に用いる。）"
+     },
+     {
+      "kind": "changed",
+      "path": "〈9L用〉",
+      "before": "通常、粉末溶解装置で溶解し、血液透析を行う場合の灌流液として使用する。\n用時、A剤（2704.8g）に透析用水を加えて溶解し、9LとしA液とする。\nB剤（炭酸水素ナトリウム794g）に透析用水を加えて、所定の容量に溶解し、これにA液9L及び透析用水を加えて315Lとする。\n用量は透析時間により異なるが、通常、灌流液として150～300Lを用いる。",
+      "after": "通常、粉末溶解装置で溶解し、血液透析を行う場合の灌流液として使用する。用時、A剤（2704.8g）に透析用水を加えて溶解し、9LとしA液とする。B剤（炭酸水素ナトリウム794g）に透析用水を加えて、所定の容量に溶解し、これにA液9L及び透析用水を加えて315Lとする。\n用量は透析時間により異なるが、通常、灌流液として150～300Lを用いる。"
+     },
+     {
+      "kind": "changed",
+      "path": "〈10L用〉",
+      "before": "通常、粉末溶解装置で溶解し、血液透析を行う場合の灌流液として使用する。\n用時、A剤（3004.8g）に透析用水を加えて溶解し、10LとしA液とする。\nB剤（炭酸水素ナトリウム882g）に透析用水を加えて、所定の容量に溶解し、これにA液10L及び透析用水を加えて350Lとする。\n用量は透析時間により異なるが、通常、灌流液として150～300Lを用いる。",
+      "after": "通常、粉末溶解装置で溶解し、血液透析を行う場合の灌流液として使用する。用時、A剤（3004.8g）に透析用水を加えて溶解し、10LとしA液とする。B剤（炭酸水素ナトリウム882g）に透析用水を加えて、所定の容量に溶解し、これにA液10L及び透析用水を加えて350Lとする。\n用量は透析時間により異なるが、通常、灌流液として150～300Lを用いる。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "メソトレキセート注射液5mg/2mL",
+   "company": "製造販売元／ファイザー株式会社",
+   "reason": "更新",
+   "packins_no": "42224A0A1021_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/42224A0A1021_1_02/",
+   "fetched_at": "2026-12-04 06:47:43",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/672212_42224A0A1021_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/672212_42224A0A1021_1_02",
+   "meta": {
+    "packins_no": "42224A0A1021_1_02",
+    "company_id": "672212",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": null
+     }
+    },
+    "brands": [
+     "メソトレキセート注射液5mg/2mL"
+    ],
+    "generic_name": "メトトレキサート",
+    "therapeutic_class": "葉酸代謝拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１.警告",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "(1)"
+     ],
+     "text": "緊急時に十分対応できる医療施設において、造血幹細胞移植に対して十分な知識・経験を持つ医師のもとで、本剤の投与が適切と判断される症例についてのみ投与すること。"
+    },
+    {
+     "path": [
+      "４.効能又は効果",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "６.用法及び用量",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "７.用法及び用量に関連する注意",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "１１.副作用"
+     ],
+     "text": "次の副作用があらわれることがあるので、観察を十分に行い、異常が認められた場合には投与を中止するなど適切な処置を行うこと。メトトレキサート通常療法、CMF療法、M-VAC療法において、本剤によると思われる骨髄抑制、肝機能障害、粘膜・消化管障害等の細胞毒性に起因する副作用が発現した場合には、本剤の拮抗剤であるホリナートカルシウム（ロイコボリンカルシウム）を投与すること。"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用",
+      "〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "注）メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制においては、使用成績調査等の副作用発現頻度が明確となる調査を実施していない。"
+    },
+    {
+     "path": [
+      "１４.適用上の注意",
+      "薬剤調製時の注意",
+      "〈CMF療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "(1)"
+     ],
+     "text": "通常、本剤2mLを希釈せず、そのまま用いる。もしくは本剤2mLに生理食塩液又は5%ブドウ糖液を加え全量20mLとして用いる。"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "42224A0A1021_1_01",
+    "prev_fetched_at": "2026-08-23 16:56:50",
+    "prev_seen_date": "2026-08-17",
+    "changes": [
+     {
+      "kind": "changed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第1版",
+      "after": "第2版"
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "効能変更、用法及び用量変更"
+     },
+     {
+      "kind": "removed",
+      "path": "１.警告 > 〈M-VAC療法〉",
+      "before": "M-VAC療法は毒性を有する薬剤の併用療法であるので、緊急時に十分対応できる医療施設において、癌化学療法に十分な経験を持つ医師のもとで、本療法が適切と判断される症例についてのみ本療法を実施すること。また、各併用薬剤の電子添文を参照して適応患者の選択に十分注意すること。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "１.警告 > 〈M-VAC療法〉 > (1)",
+      "before": null,
+      "after": "M-VAC療法は毒性を有する薬剤の併用療法であるので、緊急時に十分対応できる医療施設において、癌化学療法に十分な経験を持つ医師のもとで、本療法が適切と判断される症例についてのみ本療法を実施すること。また、各併用薬剤の電子添文を参照して適応患者の選択に十分注意すること。"
+     },
+     {
+      "kind": "added",
+      "path": "１.警告 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "１.警告 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉 > (1)",
+      "before": null,
+      "after": "緊急時に十分対応できる医療施設において、造血幹細胞移植に対して十分な知識・経験を持つ医師のもとで、本剤の投与が適切と判断される症例についてのみ投与すること。"
+     },
+     {
+      "kind": "added",
+      "path": "４.効能又は効果 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "６.用法及び用量 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "６.用法及び用量 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "メトトレキサートとして、15mg/m2を移植後1日目に、10mg/m2を移植後3日目、6日目、11日目に静脈内に投与する。患者の状態に応じて適宜減量する。"
+     },
+     {
+      "kind": "added",
+      "path": "７.用法及び用量に関連する注意 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "７.用法及び用量に関連する注意 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "造血幹細胞移植時の移植片対宿主病の抑制に本剤を使用する際の本剤の投与量や免疫抑制剤との併用については診療ガイドライン等の最新の情報を参照すること。"
+     },
+     {
+      "kind": "changed",
+      "path": "１１.副作用",
+      "before": "次の副作用があらわれることがあるので、観察を十分に行い、異常が認められた場合には投与を中止するなど適切な処置を行うこと。骨髄抑制、肝機能障害、粘膜・消化管障害等の細胞毒性に起因する副作用が発現した場合には、適切な処置を行いながら、本剤の拮抗剤であるホリナートカルシウム（ロイコボリンカルシウム）を投与すること。",
+      "after": "次の副作用があらわれることがあるので、観察を十分に行い、異常が認められた場合には投与を中止するなど適切な処置を行うこと。メトトレキサート通常療法、CMF療法、M-VAC療法において、本剤によると思われる骨髄抑制、肝機能障害、粘膜・消化管障害等の細胞毒性に起因する副作用が発現した場合には、本剤の拮抗剤であるホリナートカルシウム（ロイコボリンカルシウム）を投与すること。"
+     },
+     {
+      "kind": "changed",
+      "path": "１１.副作用 > １１.１ 重大な副作用 > 進行性多巣性白質脳症（PML）（頻度不明）",
+      "before": "本剤投与中及び投与終了後は患者の状態を十分に観察すること。意識障害、認知機能障害、麻痺症状（片麻痺、四肢麻痺）、構音障害、失語等の症状があらわれた場合は、MRIによる画像診断及び脳脊髄液検査を行うとともに、投与を中止し、適切な処置を行うこと。",
+      "after": "本剤投与中及び投与終了後は患者の状態を十分に観察すること。意識障害、認知機能障害、麻痺症状（片麻痺、四肢麻痺）、構音障害、失語等の症状があらわれた場合は、MRI による画像診断及び脳脊髄液検査を行うとともに、投与を中止し、適切な処置を行うこと。"
+     },
+     {
+      "kind": "removed",
+      "path": "１１.副作用 > １１.２ その他の副作用 > 〈メトトレキサート通常療法、M-VAC療法〉",
+      "before": "〈メトトレキサート通常療法、M-VAC療法〉",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "１１.副作用 > １１.２ その他の副作用 > 〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "changed",
+      "path": "１１.副作用 > １１.２ その他の副作用",
+      "before": "注）メトトレキサート通常療法、M-VAC療法においては、使用成績調査等の副作用発現頻度が明確となる調査を実施していない。",
+      "after": "注）メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制においては、使用成績調査等の副作用発現頻度が明確となる調査を実施していない。"
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、M-VAC療法〉",
+      "before": "〈CMF療法、M-VAC療法〉",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、M-VAC療法〉 > (1)",
+      "before": "通常、本剤2mLを希釈せず、そのまま用いる。もしくは本剤2mLに生理食塩液又は5%ブドウ糖液を加え全量20mLとして用いる。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈CMF療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉 > (1)",
+      "before": null,
+      "after": "通常、本剤2mLを希釈せず、そのまま用いる。もしくは本剤2mLに生理食塩液又は5%ブドウ糖液を加え全量20mLとして用いる。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "メソトレキセート注射液50mg/2mL",
+   "company": "製造販売元／ファイザー株式会社",
+   "reason": "更新",
+   "packins_no": "42224A0A2028_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/42224A0A2028_1_02/",
+   "fetched_at": "2026-12-04 06:47:46",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/672212_42224A0A2028_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/672212_42224A0A2028_1_02",
+   "meta": {
+    "packins_no": "42224A0A2028_1_02",
+    "company_id": "672212",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": null
+     }
+    },
+    "brands": [
+     "メソトレキセート注射液50mg/2mL"
+    ],
+    "generic_name": "メトトレキサート",
+    "therapeutic_class": "葉酸代謝拮抗剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１.警告",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "(1)"
+     ],
+     "text": "緊急時に十分対応できる医療施設において、造血幹細胞移植に対して十分な知識・経験を持つ医師のもとで、本剤の投与が適切と判断される症例についてのみ投与すること。"
+    },
+    {
+     "path": [
+      "４.効能又は効果",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "６.用法及び用量",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "７.用法及び用量に関連する注意",
+      "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用",
+      "〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+     ],
+     "text": "〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "注）メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制においては、使用成績調査等の副作用発現頻度が明確となる調査を実施していない。"
+    },
+    {
+     "path": [
+      "１４.適用上の注意",
+      "薬剤調製時の注意",
+      "〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "(1)"
+     ],
+     "text": "通常、本剤2mLに生理食塩液又は5％ブドウ糖液を加え全量を20mLとして用いる。"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "42224A0A2028_1_01",
+    "prev_fetched_at": "2026-08-23 17:03:02",
+    "prev_seen_date": "2026-08-18",
+    "changes": [
+     {
+      "kind": "changed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第1版",
+      "after": "第2版"
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "効能変更、用法及び用量変更"
+     },
+     {
+      "kind": "added",
+      "path": "１.警告 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "１.警告 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉 > (1)",
+      "before": null,
+      "after": "緊急時に十分対応できる医療施設において、造血幹細胞移植に対して十分な知識・経験を持つ医師のもとで、本剤の投与が適切と判断される症例についてのみ投与すること。"
+     },
+     {
+      "kind": "added",
+      "path": "４.効能又は効果 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "６.用法及び用量 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "６.用法及び用量 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "メトトレキサートとして、15mg/m2を移植後1日目に、10mg/m2を移植後3日目、6日目、11日目に静脈内に投与する。患者の状態に応じて適宜減量する。"
+     },
+     {
+      "kind": "added",
+      "path": "７.用法及び用量に関連する注意 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "７.用法及び用量に関連する注意 > 〈造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "造血幹細胞移植時の移植片対宿主病の抑制に本剤を使用する際の本剤の投与量や免疫抑制剤との併用については診療ガイドライン等の最新の情報を参照すること。"
+     },
+     {
+      "kind": "changed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "スルホンアミド系薬剤",
+      "after": "スルホンアミド系薬剤\nテトラサイクリン\nクロラムフェニコール\nフェニトイン\nバルビツール酸誘導体"
+     },
+     {
+      "kind": "removed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "テトラサイクリン",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "クロラムフェニコール",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "フェニトイン",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "バルビツール酸誘導体",
+      "after": null
+     },
+     {
+      "kind": "changed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "ペニシリン\n（ピペラシリン等）",
+      "after": "ペニシリン\n（ピペラシリン等）\nプロベネシド"
+     },
+     {
+      "kind": "removed",
+      "path": "１０.相互作用 > １０.２ 併用注意（併用に注意すること）",
+      "before": "プロベネシド",
+      "after": null
+     },
+     {
+      "kind": "changed",
+      "path": "１１.副作用",
+      "before": "次の副作用があらわれることがあるので、観察を十分に行い、異常が認められた場合には投与を中止するなど適切な処置を行うこと。メトトレキサート通常療法、CMF療法、M-VAC療法で本剤によると思われる骨髄抑制、肝機能障害、粘膜・消化管障害等の細胞毒性に起因する副作用が発現した場合には、本剤の拮抗剤であるホリナートカルシウム（ロイコボリンカルシウム）を投与すること。",
+      "after": "次の副作用があらわれることがあるので、観察を十分に行い、異常が認められた場合には投与を中止するなど適切な処置を行うこと。メトトレキサート通常療法、CMF療法、M-VAC療法において、本剤によると思われる骨髄抑制、肝機能障害、粘膜・消化管障害等の細胞毒性に起因する副作用が発現した場合には、本剤の拮抗剤であるホリナートカルシウム（ロイコボリンカルシウム）を投与すること。"
+     },
+     {
+      "kind": "removed",
+      "path": "１１.副作用 > １１.２ その他の副作用 > 〈メトトレキサート通常療法、M-VAC療法〉",
+      "before": "〈メトトレキサート通常療法、M-VAC療法〉",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "１１.副作用 > １１.２ その他の副作用 > 〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "changed",
+      "path": "１１.副作用 > １１.２ その他の副作用",
+      "before": "注）メトトレキサート通常療法、M-VAC療法においては、使用成績調査等の副作用発現頻度が明確となる調査を実施していない。",
+      "after": "注）メトトレキサート通常療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制においては、使用成績調査等の副作用発現頻度が明確となる調査を実施していない。"
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法〉",
+      "before": "〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法〉",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法〉 > (1)",
+      "before": "通常、本剤2mLに生理食塩液又は5％ブドウ糖液を加え全量を20mLとして用いる。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉",
+      "before": null,
+      "after": "〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉"
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤調製時の注意 > 〈CMF療法、メトトレキサート・フルオロウラシル交代療法、M-VAC療法、造血幹細胞移植時の移植片対宿主病の抑制〉 > (1)",
+      "before": null,
+      "after": "通常、本剤2mLに生理食塩液又は5％ブドウ糖液を加え全量を20mLとして用いる。"
+     },
+     {
+      "kind": "changed",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意 > (1)",
+      "before": "筋肉内注射にあたっては、組織・神経などへの影響を避けるため下記の点に注意すること。",
+      "after": "筋肉内投与はやむを得ない場合にのみ、必要最小限に行うこと。なお、特に同一部位への反復注射は行わないこと。また、新生児、低出生体重児、乳児、小児には特に注意すること。"
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意 > (1) > (1)",
+      "before": "筋肉内投与はやむを得ない場合にのみ、必要最小限に行うこと。なお、特に同一部位への反復注射は行わないこと。また、新生児、低出生体重児、乳児、小児には特に注意すること。",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意 > (1) > (2)",
+      "before": "神経走行部位を避けるよう注意すること。",
+      "after": null
+     },
+     {
+      "kind": "removed",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意 > (1) > (3)",
+      "before": "注射針を刺入したとき、激痛を訴えたり、血液の逆流をみた場合は、直ちに針を抜き、部位を変えて注射すること。",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意",
+      "before": null,
+      "after": "筋肉内注射にあたっては、組織・神経などへの影響を避けるため下記の点に注意すること。"
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意 > (2)",
+      "before": null,
+      "after": "神経走行部位を避けるよう注意すること。"
+     },
+     {
+      "kind": "added",
+      "path": "１４.適用上の注意 > 薬剤投与時の注意 > (3)",
+      "before": null,
+      "after": "注射針を刺入したとき、激痛を訴えたり、血液の逆流をみた場合は、直ちに針を抜き、部位を変えて注射すること。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "エバミール錠1.0",
+   "company": "製造販売元／丸石製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1124010F1021_3_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1124010F1021_3_03/",
+   "fetched_at": "2026-12-04 06:47:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/730119_1124010F1021_3_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/730119_1124010F1021_3_03",
+   "meta": {
+    "packins_no": "1124010F1021_3_03",
+    "company_id": "730119",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-06",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "エバミール錠1.0"
+    ],
+    "generic_name": "ロルメタゼパム",
+    "therapeutic_class": "睡眠導入剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "3年"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "MIA1"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "グアンファシン徐放錠1mg「明治」／グア...",
+   "company": "製造販売元／Meiji Seika ファルマ株式会社",
+   "reason": "更新",
+   "packins_no": "1179057G1064_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179057G1064_1_01/",
+   "fetched_at": "2026-12-04 06:47:52",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780009_1179057G1064_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780009_1179057G1064_1_01",
+   "meta": {
+    "packins_no": "1179057G1064_1_01",
+    "company_id": "780009",
+    "revision": {
+     "current": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "グアンファシン徐放錠1mg「明治」",
+     "グアンファシン徐放錠3mg「明治」"
+    ],
+    "generic_name": "グアンファシン塩酸塩徐放錠",
+    "therapeutic_class": "注意欠陥／多動性障害治療剤\n（選択的α2Aアドレナリン受容体作動薬）"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "シタグリプチン錠12.5mg「サワイ」／シタ...",
+   "company": "製造販売元／メディサ新薬株式会社 / 発売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3969010F1050_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3969010F1050_1_01/",
+   "fetched_at": "2026-12-04 06:47:54",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780075_3969010F1050_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780075_3969010F1050_1_01",
+   "meta": {
+    "packins_no": "3969010F1050_1_01",
+    "company_id": "780075",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "シタグリプチン錠12.5mg「サワイ」",
+     "シタグリプチン錠25mg「サワイ」",
+     "シタグリプチン錠50mg「サワイ」",
+     "シタグリプチン錠100mg「サワイ」"
+    ],
+    "generic_name": "シタグリプチンリン酸塩",
+    "therapeutic_class": "選択的DPP-4阻害剤 / 糖尿病用剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "灘井亮他：診療と新薬, 2026；63（8）：554-563"
+    }
+   ],
+   "diff": null
+  }
+ ],
+ "deletes": [
+  {
+   "brand": "セフジトレン ピボキシル細粒小児用10%「トーワ」",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "YJコード変更のため",
+   "yj_hint": "61320A1C1059_2_01"
+  },
+  {
+   "brand": "セフジトレン ピボキシル錠100mg「トーワ」",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "YJコード変更のため",
+   "yj_hint": "61320A1F1055_2_01"
+  }
+ ],
+ "created_at": "2026-12-04 06:31:48",
+ "updated_at": "2026-12-04 06:48:20",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
