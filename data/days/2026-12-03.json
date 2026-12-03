@@ -1,6 +1,54 @@
 {
  "date": "2026-12-03",
- "updates": [],
+ "updates": [
+  {
+   "brand": "ジセレカ錠200mg／ジセレカ錠100mg",
+   "company": "製造販売元／ギリアド・サイエンシズ株式会社 / 販売元／エーザイ株式会社 / プロモーション提携／EAファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "3999053F1023_1_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999053F1023_1_06/",
+   "fetched_at": "2026-12-03 17:30:20",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/230867_3999053F1023_1_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/230867_3999053F1023_1_06",
+   "meta": {
+    "packins_no": "3999053F1023_1_06",
+    "company_id": "230867",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2026-01",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "ジセレカ錠200mg",
+     "ジセレカ錠100mg"
+    ],
+    "generic_name": "フィルゴチニブマレイン酸塩錠",
+    "therapeutic_class": "ヤヌスキナーゼ（JAK）阻害剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "〈効能共通〉"
+     ],
+     "text": "〈効能共通〉"
+    },
+    {
+     "path": [
+      "〈潰瘍性大腸炎〉"
+     ],
+     "text": "〈潰瘍性大腸炎〉"
+    }
+   ],
+   "diff": null
+  }
+ ],
  "deletes": [
   {
    "brand": "バルサルタン錠20mg「BMD」／バルサルタン錠40mg「BMD」／バルサルタン錠80mg「BMD」／バルサルタン錠160mg「BMD」",
@@ -10,6 +58,6 @@
   }
  ],
  "created_at": "2026-12-03 06:30:37",
- "updated_at": "2026-12-03 06:30:37",
+ "updated_at": "2026-12-03 17:30:22",
  "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 }
