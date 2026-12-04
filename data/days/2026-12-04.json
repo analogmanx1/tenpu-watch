@@ -7064,6 +7064,179 @@
     }
    ],
    "diff": null
+  },
+  {
+   "brand": "レボホリナート点滴静注用25mg「タカタ」...",
+   "company": "製造販売元／高田製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3929407D1195_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3929407D1195_1_01/",
+   "fetched_at": "2026-12-05 06:30:37",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400186_3929407D1195_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400186_3929407D1195_1_01",
+   "meta": {
+    "packins_no": "3929407D1195_1_01",
+    "company_id": "400186",
+    "revision": {
+     "current": {
+      "ym": "2026-09",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-07",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "レボホリナート点滴静注用25mg「タカタ」",
+     "レボホリナート点滴静注用100mg「タカタ」"
+    ],
+    "generic_name": "レボホリナートカルシウム水和物",
+    "therapeutic_class": "活性型葉酸製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "レボホリナート点滴静注用25mg「タカタ」"
+    },
+    {
+     "path": [],
+     "text": "レボホリナート点滴静注用100mg「タカタ」"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ビソプロロールフマル酸塩錠0.625mg「TSP」...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2123016F1212_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2123016F1212_1_01/",
+   "fetched_at": "2026-12-05 06:30:39",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_2123016F1212_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_2123016F1212_1_01",
+   "meta": {
+    "packins_no": "2123016F1212_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-09",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "ビソプロロールフマル酸塩錠0.625mg「TSP」",
+     "ビソプロロールフマル酸塩錠2.5mg「TSP」",
+     "ビソプロロールフマル酸塩錠5mg「TSP」"
+    ],
+    "generic_name": "ビソプロロールフマル酸塩錠",
+    "therapeutic_class": "選択的β1アンタゴニスト"
+   },
+   "revised": [
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）"
+     ],
+     "text": "スフィンゴシン1-リン酸受容体調節剤"
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）",
+      "(2)"
+     ],
+     "text": "オザニモド塩酸塩等"
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.２ 併用注意（併用に注意すること）"
+     ],
+     "text": "スフィンゴシン1-リン酸受容体調節剤の投与開始時に併用すると重度の徐脈や心ブロックが認められることがある。"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アジルサルタン錠10mg「TSP」／アジルサル...",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2149048F1103_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2149048F1103_1_01/",
+   "fetched_at": "2026-12-05 06:30:43",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400813_2149048F1103_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400813_2149048F1103_1_01",
+   "meta": {
+    "packins_no": "2149048F1103_1_01",
+    "company_id": "400813",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "アジルサルタン錠10mg「TSP」",
+     "アジルサルタン錠20mg「TSP」",
+     "アジルサルタン錠40mg「TSP」"
+    ],
+    "generic_name": "アジルサルタン錠",
+    "therapeutic_class": "持続性AT1レセプターブロッカー"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "アジルサルタン錠10mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "アジルサルタン錠20mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": "アジルサルタン錠40mg「TSP」"
+    },
+    {
+     "path": [],
+     "text": ""
+    },
+    {
+     "path": [],
+     "text": ""
+    }
+   ],
+   "diff": null
   }
  ],
  "deletes": [
@@ -7081,6 +7254,6 @@
   }
  ],
  "created_at": "2026-12-04 06:31:48",
- "updated_at": "2026-12-04 17:37:57",
+ "updated_at": "2026-12-05 06:30:45",
  "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 }

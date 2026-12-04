@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-05",
+ "updates": [],
+ "deletes": [
+  {
+   "brand": "テネリグリプチン錠20mg「サワイ」／テネリグリプチン錠40mg「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "暫定コードからYJコードに差替えたため。",
+   "yj_hint": "39690A6F1031_1_01"
+  }
+ ],
+ "created_at": "2026-12-05 06:30:45",
+ "updated_at": "2026-12-05 06:30:45",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
