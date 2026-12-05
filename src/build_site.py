@@ -518,6 +518,17 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .fkmode{display:flex;gap:0;margin:.3rem 0 .5rem;border:1px solid var(--acc);border-radius:.5rem;overflow:hidden;width:max-content;max-width:100%}
 .fkmode button{font:inherit;font-size:.95rem;padding:.45rem 1rem;border:0;background:var(--bg);color:var(--acc);cursor:pointer}
 .fkmode button+button{border-left:1px solid var(--acc)}.fkmode button.on{background:var(--acc);color:var(--bg);font-weight:700}
+.ifbar[hidden],.ckin[hidden]{display:none}
+.ckin{display:grid;gap:.3rem;margin:.2rem 0 .5rem;max-width:560px}.ckin label{font-size:.9rem;font-weight:700;margin-top:.2rem}
+.ckin textarea,.ckin input{font:inherit;font-size:1rem;width:100%;box-sizing:border-box;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);resize:vertical}
+.ckdrug{margin:.6rem 0 .9rem;padding:.45rem .8rem .2rem;border:1px solid var(--line);border-radius:.5rem}.ckh{font-weight:700;font-size:1.05rem;margin-bottom:.15rem}
+.ckg{margin:.4rem 0 .5rem;padding-left:.7rem;border-left:4px solid var(--line)}.ckg.yes{border-left-color:var(--imp)}.ckg.part{border-left-color:var(--f2)}
+.ckv{font-weight:700}.ckv.yes{color:var(--imp)}.ckv.part{color:var(--f2)}.ckv.no{color:var(--mut)}.ckg .small mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
+.cklab{font-size:.9rem;font-weight:700;margin-top:.2rem}#cqs{display:grid;gap:.35rem}
+.ckrow{display:flex;gap:.35rem;align-items:center}.ckrow .cqi{flex:1 1 auto;min-width:0}
+.ckdel{font:inherit;flex:0 0 auto;width:2.2rem;height:2.2rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--mut);cursor:pointer}
+.ckadd{font:inherit;font-size:.92rem;justify-self:start;padding:.35rem .9rem;border:1px dashed var(--acc);border-radius:.4rem;background:var(--bg);color:var(--acc);cursor:pointer}
+.ckp{display:block;padding:.25rem 0}.sjbr .ckp a{display:inline;padding:0;margin:0}
 .aeopts[hidden]{display:none}.aeopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:.2rem 0 .4rem;font-size:.92rem}.aeopts select{font:inherit;padding:.15rem .3rem}
 .fkbadge{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--f0);border-radius:.6rem;padding:0 .5rem;margin-right:.35rem;vertical-align:.08rem}
 .fkbadge.l3{background:var(--f3)}.fkbadge.l2{background:var(--f2)}.fkbadge.l1{background:var(--f1)}
@@ -562,7 +573,7 @@ table.arch td,table.arch th,table.del td,table.del th{padding:.35rem .4rem}
 .tierbtn{min-height:calc(var(--tap) - 8px);padding:.35rem .9rem}.tiers select{margin-left:0;min-height:calc(var(--tap) - 8px)}
 .sjbr a{display:block;padding:.35rem 0;margin:0}
 .fkopen{display:inline-block;padding:.2rem 0;line-height:1.45}.fkband{padding-left:.55rem}.fkband>summary.fkf{padding:.3rem 0}
-.fkmode{width:100%}.fkmode button{flex:1 1 50%;min-height:var(--tap)}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
+.fkmode{width:100%}.fkmode button{flex:1 1 33%;min-height:var(--tap);font-size:.85rem;padding:.4rem .3rem}.fkmode .mlong{display:none}.ckin textarea,.ckin input{padding:.55rem .7rem}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
 .yrsec{padding-left:.55rem}.yrsec>summary.yr1{padding:.3rem 0}.yrlinks a{display:block;padding:.35rem 0;margin:0}
 table.yk{margin-left:0}table.yk td{padding:.15rem .6rem .15rem 0}details.yk>summary{padding:.3rem 0}
 }
@@ -1020,7 +1031,7 @@ FUKU_JS = r"""
     box.innerHTML=h+src;
   }
   res.addEventListener('click',ev=>{
-    const a=ev.target.closest('a'), hs=mode==='ae'?hist2:hist;
+    const a=ev.target.closest('a'), hs=mode==='ae'?hist2:mode==='drug'?hist:null;
     if(a&&a.classList.contains('fkopen')){ ev.preventDefault(); const w=q.value.normalize('NFKC').trim(); if(hs&&w)hs.addQuery(w); (mode==='ae'?aeOpen:open)(a.closest('.hit')); return; }
     if(a&&hs&&a.dataset.hl) hs.addOpen(a.dataset.hl,a.href);
   });
@@ -1119,15 +1130,137 @@ FUKU_JS = r"""
         +`<p class="small">出典: <a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a> ${esc(e.c)}</p>${same}</div>`;
     }).join('');
   }
+  // ---- 飲んでる薬で確かめる(薬×副作用)。薬は読点・改行で区切って何種類でも。rev.json を使う ----
+  const cqs=document.getElementById('cqs'), ce=document.getElementById('ce'), CK='tenpu-watch:fukusayo:mine';
+  const EX=['アムロジピン','メトホルミン','ロキソニン'];
+  function addBox(v,focus){
+    const row=document.createElement('div'); row.className='ckrow';
+    row.innerHTML=`<input type="text" class="cqi" autocomplete="off" enterkeyhint="next" placeholder="例: ${EX[cqs.children.length%EX.length]}"><button type="button" class="ckdel" title="この欄を消す" aria-label="この欄を消す">✕</button>`;
+    row.querySelector('input').value=v||'';
+    cqs.appendChild(row);
+    if(focus) row.querySelector('input').focus();
+  }
+  const drugVals=()=>[...cqs.querySelectorAll('.cqi')].map(i=>i.value.normalize('NFKC').trim()).filter(Boolean);
+  // 入れた薬はこの端末だけに覚えておく(前の「、」区切りの形で覚えていても読める)
+  let saved=[];
+  try{ const v=localStorage.getItem(CK); if(v) saved=v.startsWith('[')?JSON.parse(v):v.split(/[、,，;；\n]+/); }catch(e){}
+  saved=saved.map(s=>String(s).trim()).filter(Boolean);
+  (saved.length?saved:['']).forEach(v=>addBox(v));
+  document.getElementById('cqadd').addEventListener('click',()=>addBox('',true));
+  // Enter で次の欄へ(最後の欄なら欄を1つ足す)。日本語の変換を決めるEnterでは動かない
+  cqs.addEventListener('keydown',ev=>{
+    if(ev.key!=='Enter'||ev.isComposing||ev.keyCode===229||!ev.target.classList.contains('cqi')) return;
+    ev.preventDefault();
+    const r=ev.target.closest('.ckrow'), nx=r.nextElementSibling;
+    if(nx) nx.querySelector('input').focus(); else if(ev.target.value.trim()) addBox('',true); else ce.focus();
+  });
+  cqs.addEventListener('click',ev=>{
+    const b=ev.target.closest('.ckdel'); if(!b) return;
+    const r=b.closest('.ckrow');
+    if(cqs.children.length>1) r.remove(); else r.querySelector('input').value='';
+    run();
+  });
+  let ckSeq=0, ckRaw='';
+  const nameScore=(e,k0)=>(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._g.includes(k0)||e._n.includes(k0))?1:2;
+  // 表になっていない本文(x)がある薬だけ、中身ファイルを読んで本文からも探す
+  async function xHit(h,nk){
+    if(rev.x&&!rev._x.has(h)) return '';
+    try{ const d=await body(h); const x=d&&d.x; return x&&nk.every(k=>norm(x).includes(k))?x:''; }catch(e){ return ''; }
+  }
+  async function judge(x,nk){
+    x.ds=[...x.ds.values()];
+    for(const v of x.ds){
+      v.ids=[]; v.x='';
+      if(v.h){ v.ids=(rev.h[v.h]||[]).filter(i=>nk.every(k=>rev._n[i].includes(k))); if(!v.ids.length) v.x=await xHit(v.h,nk); }
+      v.st=v.ids.length||v.x?'yes':'no';
+    }
+    x.ds.sort((a,b)=>(a.st==='yes'?0:1)-(b.st==='yes'?0:1)||b.list.length-a.list.length);
+    x.yes=x.ds.filter(v=>v.st==='yes');
+    x.st=!x.yes.length?'no':x.yes.length===x.ds.length?'yes':'part';
+    x.n=x.ds.reduce((s,v)=>s+v.list.length,0);
+  }
+  async function chkDrug(d,nk){
+    const w=d.split(/\s+/).filter(Boolean).map(norm), k0=w[0];
+    const G=new Map();
+    items.forEach(e=>{
+      if(!w.every(k=>e._h.includes(k))) return;
+      const g=e.g||e.n, s=nameScore(e,k0);
+      if(!G.has(g)) G.set(g,{g,s,ds:new Map()});
+      const x=G.get(g); x.s=Math.min(x.s,s);
+      if(!x.ds.has(e.h)) x.ds.set(e.h,{h:e.h,list:[]});
+      x.ds.get(e.h).list.push(e);
+    });
+    const gs=[...G.values()].sort((a,b)=>a.s-b.s||a.g.localeCompare(b.g,'ja'));
+    const best=gs.length?gs[0].s:0;
+    // 名前がいちばんよく合う成分を主に出す。ほか(配合剤など)は畳む。多すぎるぶんは判定しない
+    const main=gs.filter(x=>x.s===best).slice(0,8), rest=gs.filter(x=>!main.includes(x)), restJ=rest.slice(0,30);
+    for(const x of main.concat(restJ)) await judge(x,nk);
+    return {d,main,restJ,nRest:rest.length};
+  }
+  const CKV={yes:'<span class="ckv yes">✅ 記載あり</span>',part:'<span class="ckv part">🔶 一部の製品に記載あり</span>',no:'<span class="ckv no">➖ 記載なし</span>'};
+  const pdfA=e=>`<a href="${esc(PDFB+e.u)}" target="_blank" rel="noopener">📕 ${esc(e.n)} ↗</a>`;
+  function ckComp(x){
+    const rep=(x.yes[0]||x.ds[0]).list[0];
+    let h=`<div class="ckg ${x.st}">${CKV[x.st]} <b>${esc(x.g)}</b>`;
+    if(x.st==='no'){
+      h+=`<br><span class="small">添付文書の「副作用」の章に「${esc(ckRaw)}」の言葉はありません${x.ds.some(v=>!v.h)?'(副作用の章が無い製品を含む)':''}</span>`;
+    }else{
+      const ids=[...new Set(x.yes.flatMap(v=>v.ids))].sort(cmpRow);   // 記載の違いをまたいで同じ行は1回だけ
+      if(ids.length) h+=`<ul class="fkrows">${ids.map(rowHtml).join('')}</ul>`;
+      const xs=x.yes.find(v=>v.x);
+      if(xs) h+=`<p class="small">表になっていない記載: ${hl(xs.x,70)}</p>`;
+      if(x.st==='part') h+=`<details class="more"><summary>どの製品に書いてある?</summary><div class="sjbr">${x.ds.map(v=>`<span class="ckp">${v.st==='yes'?'<b class="ckv yes">✅ 記載あり</b>':'<b class="ckv no">➖ 記載なし</b>'} ${pdfA(v.list[0])}${v.list.length>1?` <span class="small">ほか${v.list.length-1}件</span>`:''}</span>`).join('')}</div></details>`;
+    }
+    h+=`<p class="small">出典: ${pdfA(rep)} ｜ 製品${x.n}件${x.ds.length>1?`・記載の違い${x.ds.length}通り`+(x.st==='part'?`(うち${x.yes.length}通りに記載)`:''):''}</p></div>`;
+    return h;
+  }
+  async function chkRun(){
+    const seq=++ckSeq;
+    const chunks=drugVals();
+    try{ localStorage.setItem(CK,JSON.stringify(chunks)); }catch(e){}
+    const raw=ce.value.normalize('NFKC').trim(), kw=raw.split(/\s+/).filter(Boolean);
+    if(!chunks.length||!kw.length){ cnt.textContent=!chunks.length?'飲んでいる薬の名前を入れてください(1つの欄に1つずつ。「＋ 薬を追加」で欄が増えます)':'調べたい副作用の名前を入れてください'; res.innerHTML=''; return; }
+    if(!rev){
+      cnt.textContent='副作用の一覧を読み込み中…';
+      try{ await loadRev(); }catch(e){ cnt.textContent='副作用の一覧を読み込めませんでした。時間をおいて開き直してください'; return; }
+      if(seq!==ckSeq) return;
+    }
+    if(rev.x&&!rev._x) rev._x=new Set(rev.x);
+    // 「アムロジピン メトホルミン」のように空白で並べて何も当たらないときは、空白でも区切り直す
+    const drugs=[];
+    chunks.forEach(c=>{
+      const w=c.split(/\s+/).filter(Boolean);
+      if(w.length>1&&!items.some(e=>w.every(k=>e._h.includes(norm(k))))) drugs.push(...w); else drugs.push(c);
+    });
+    const nk=kw.map(norm);
+    cnt.textContent='確認中…';
+    const out=[];
+    for(const d of drugs){ out.push(await chkDrug(d,nk)); if(seq!==ckSeq) return; }
+    aeKw=kw; ckRaw=raw;
+    const tally={yes:0,part:0,no:0,miss:0};
+    out.forEach(o=>{ if(!o.main.length){ tally.miss++; return; } const s=o.main.some(x=>x.st==='yes')?'yes':o.main.some(x=>x.st==='part')?'part':'no'; tally[s]++; });
+    cnt.textContent=`${drugs.length}種類の薬で「${raw}」を確認しました: ✅記載あり ${tally.yes}・🔶一部の製品 ${tally.part}・➖記載なし ${tally.no}`+(tally.miss?`・見つからない薬 ${tally.miss}`:'');
+    res.innerHTML=out.map(o=>{
+      let h=`<div class="ckdrug"><div class="ckh">💊 ${esc(o.d)}</div>`;
+      if(!o.main.length) return h+'<p class="err">この名前の薬が見つかりませんでした(名前を短くするか、一般名・販売名で試してください)</p></div>';
+      h+=o.main.map(ckComp).join('');
+      if(o.nRest) h+=`<details class="more"><summary>名前に「${esc(o.d)}」を含むほかの成分(配合剤など)${o.nRest}件: 記載あり ${o.restJ.filter(x=>x.st!=='no').length}件</summary>${o.restJ.map(ckComp).join('')}${o.nRest>o.restJ.length?`<p class="small">ほか${o.nRest-o.restJ.length}件は省略(名前をもう少し詳しく入れてください)</p>`:''}</details>`;
+      return h+'</div>';
+    }).join('');
+  }
+  let ckT=0;
+  const ckLater=()=>{ clearTimeout(ckT); ckT=setTimeout(run,250); };
+  cqs.addEventListener('input',ckLater); ce.addEventListener('input',ckLater);
+
   function setMode(m,keep){
-    mode=m==='ae'?'ae':'drug';
+    mode=m==='ae'||m==='chk'?m:'drug';
     try{ localStorage.setItem(MK,mode); }catch(e){}
     document.querySelectorAll('#fkmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-    document.querySelectorAll('[data-for]').forEach(el=>{ el.hidden=el.dataset.for!==mode; });
+    document.querySelectorAll('[data-for]').forEach(el=>{ el.hidden=!el.dataset.for.split(' ').includes(mode); });
     document.getElementById('hist').style.display=mode==='drug'?'':'none';
     document.getElementById('hist2').style.display=mode==='ae'?'':'none';
     q.placeholder=mode==='ae'?'例: 間質性肺炎 / 横紋筋融解症 / 低血糖':'例: アムロジピン / ノルバスク / メトホルミン';
-    if(!keep){ q.value=''; q.focus(); }
+    if(!keep){ if(mode==='chk') ([...cqs.querySelectorAll('.cqi')].find(i=>!i.value.trim())||ce).focus(); else { q.value=''; q.focus(); } }
     run();
   }
   document.getElementById('fkmode').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b&&b.dataset.m!==mode) setMode(b.dataset.m); });
@@ -1135,6 +1268,7 @@ FUKU_JS = r"""
 
   function run(){
     if(mode==='ae') return aeRun();
+    if(mode==='chk') return chkRun();
     const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}製品。薬剤名を入力してください`; res.innerHTML=''; groups=[]; if(hist)hist.show(); return; }
     if(hist)hist.hide();
@@ -1179,8 +1313,15 @@ def render_fukusayo_page(store: dict | None, n_items: int) -> str:
           .replace("__SER__", json.dumps(fukusayo_index.SERIOUS, ensure_ascii=False)))
     return f"""
 <h1>📊 {FUKU_TITLE}</h1>
-<div class="fkmode" id="fkmode" role="tablist"><button type="button" data-m="drug" class="on">💊 薬から探す</button><button type="button" data-m="ae">🔍 副作用から探す</button></div>
-<div class="ifbar">
+<div class="fkmode" id="fkmode" role="tablist"><button type="button" data-m="drug" class="on">💊 薬から<span class="mlong">探す</span></button><button type="button" data-m="ae">🔍 副作用から<span class="mlong">探す</span></button><button type="button" data-m="chk">🎯 飲んでる薬で<span class="mlong">確かめる</span></button></div>
+<div class="ckin" data-for="chk" hidden>
+  <div class="cklab">💊 飲んでいる薬(1つの欄に1つずつ)</div>
+  <div id="cqs"></div>
+  <button type="button" id="cqadd" class="ckadd">＋ 薬を追加</button>
+  <label for="ce">🔍 気になる副作用</label>
+  <input id="ce" type="search" autocomplete="off" placeholder="例: 便秘 / 低血糖 / 間質性肺炎">
+</div>
+<div class="ifbar" data-for="drug ae">
   <input id="q" type="search" placeholder="例: アムロジピン / ノルバスク / メトホルミン" autofocus autocomplete="off">
   <a class="btn" href="{PMDA_SEARCH_URL}" target="_blank" rel="noopener" title="PMDAの医療用医薬品 情報検索を別タブで開きます">PMDAで添付文書を検索 ↗</a>
 </div>
@@ -1194,7 +1335,11 @@ def render_fukusayo_page(store: dict | None, n_items: int) -> str:
 <p class="small" data-for="ae" hidden>副作用の名前(例: 間質性肺炎)を入れると、添付文書の「副作用」にその言葉が書いてある薬を<b>成分(一般名)ごと</b>に、<b>頻度の高い順</b>に並べます。
 成分名をクリックすると、書いてある行(探した言葉に色)と製品が出ます。同じ成分でも会社によって書き方・頻度の帯が違うことがあり、そのときは「記載1・記載2…」と分けて出します。
 <b>言葉の一致で探す</b>ので、「間質性肺炎」と「間質性肺疾患」は別の言葉として扱います。見つからないときは、言葉を短くしたり別の言い方も試してください。スペースで区切るとAND検索です。
-<b>1行に複数の副作用がまとめて書いてあるとき、頻度はその行全体のもの</b>です(探した副作用だけの頻度とは限りません。並び順は目安にして、必ず添付文書で確認してください)。</p></details>
+<b>1行に複数の副作用がまとめて書いてあるとき、頻度はその行全体のもの</b>です(探した副作用だけの頻度とは限りません。並び順は目安にして、必ず添付文書で確認してください)。</p>
+<p class="small" data-for="chk" hidden>いま飲んでいる薬(一般名・販売名)と気になる副作用を入れると、薬ごとに添付文書の「副作用」の章にその言葉が<b>書いてあるか</b>を出します。
+<span class="ckv yes">✅ 記載あり</span>=書いてある行を頻度の帯つきで表示、<span class="ckv part">🔶 一部の製品に記載あり</span>=同じ成分でも製品(錠剤とテープ剤・会社など)によって書いてあったり無かったり(「どの製品に書いてある?」で確認)、<span class="ckv no">➖ 記載なし</span>=その言葉が書いていない。
+薬は1つの欄に1つずつ入れます。「＋ 薬を追加」で欄が増え(Enterでも次の欄へ)、✕でその欄を消せます(入れた薬はこの端末にだけ覚えておきます)。<b>言葉の一致で探す</b>ので、見つからないときは言葉を短くしたり別の言い方(例: 肝障害/肝機能障害)も試してください。
+<b>「記載なし」は「起きない」という意味ではありません。</b>見ているのは「副作用」の章だけです(飲み合わせ・ほかの章の注意は見ていません)。必ず添付文書で確認してください。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
 <div id="hist2" style="display:none"></div>

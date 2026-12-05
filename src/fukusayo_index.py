@@ -326,7 +326,8 @@ def rev_data(items: list[dict], store: dict | None) -> dict:
     同じ行(帯・重大かどうか・文言)は後発品どうしで何度も出るので1回だけ持ち、中身ごとに行の番号で指す(ファイルを軽くするため)。
       "f": 帯の一覧 [[帯, 色分け, 並べ順1, 並べ順2, 下限%], …](並べ順は band_key。下限は「1%以上だけ」などの絞り込みに使う。頻度不明=-1)
       "r": 行の一覧 [[帯の番号, 重大なら1, 副作用の文言], …]
-      "h": {中身の番号: [行の番号, …]}"""
+      "h": {中身の番号: [行の番号, …]}
+      "x": [表になっていない本文(x)がある中身の番号, …](「飲んでる薬で確かめる」が、本文も見る必要がある薬だけ b/*.json を読むため)"""
     bodies = (store or {}).get("bodies") or {}
     used = sorted({it["h"] for it in items if it.get("h")})
     band_ix: dict[str, int] = {}
@@ -350,7 +351,8 @@ def rev_data(items: list[dict], store: dict | None) -> dict:
                 ids.append(i)
         if ids:
             hmap[h] = ids
-    return {"f": fl, "r": rl, "h": hmap}
+    xs = [h for h in used if (bodies.get(h) or {}).get("x")]
+    return {"f": fl, "r": rl, "h": hmap, "x": xs}
 
 
 if __name__ == "__main__":
