@@ -116,6 +116,17 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .fkmode{display:flex;gap:0;margin:.3rem 0 .5rem;border:1px solid var(--acc);border-radius:.5rem;overflow:hidden;width:max-content;max-width:100%}
 .fkmode button{font:inherit;font-size:.95rem;padding:.45rem 1rem;border:0;background:var(--bg);color:var(--acc);cursor:pointer}
 .fkmode button+button{border-left:1px solid var(--acc)}.fkmode button.on{background:var(--acc);color:var(--bg);font-weight:700}
+.ifbar[hidden],.ckin[hidden]{display:none}
+.ckin{display:grid;gap:.3rem;margin:.2rem 0 .5rem;max-width:560px}.ckin label{font-size:.9rem;font-weight:700;margin-top:.2rem}
+.ckin textarea,.ckin input{font:inherit;font-size:1rem;width:100%;box-sizing:border-box;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);resize:vertical}
+.ckdrug{margin:.6rem 0 .9rem;padding:.45rem .8rem .2rem;border:1px solid var(--line);border-radius:.5rem}.ckh{font-weight:700;font-size:1.05rem;margin-bottom:.15rem}
+.ckg{margin:.4rem 0 .5rem;padding-left:.7rem;border-left:4px solid var(--line)}.ckg.yes{border-left-color:var(--imp)}.ckg.part{border-left-color:var(--f2)}
+.ckv{font-weight:700}.ckv.yes{color:var(--imp)}.ckv.part{color:var(--f2)}.ckv.no{color:var(--mut)}.ckg .small mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
+.cklab{font-size:.9rem;font-weight:700;margin-top:.2rem}#cqs{display:grid;gap:.35rem}
+.ckrow{display:flex;gap:.35rem;align-items:center}.ckrow .cqi{flex:1 1 auto;min-width:0}
+.ckdel{font:inherit;flex:0 0 auto;width:2.2rem;height:2.2rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--mut);cursor:pointer}
+.ckadd{font:inherit;font-size:.92rem;justify-self:start;padding:.35rem .9rem;border:1px dashed var(--acc);border-radius:.4rem;background:var(--bg);color:var(--acc);cursor:pointer}
+.ckp{display:block;padding:.25rem 0}.sjbr .ckp a{display:inline;padding:0;margin:0}
 .aeopts[hidden]{display:none}.aeopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:.2rem 0 .4rem;font-size:.92rem}.aeopts select{font:inherit;padding:.15rem .3rem}
 .fkbadge{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--f0);border-radius:.6rem;padding:0 .5rem;margin-right:.35rem;vertical-align:.08rem}
 .fkbadge.l3{background:var(--f3)}.fkbadge.l2{background:var(--f2)}.fkbadge.l1{background:var(--f1)}
@@ -160,7 +171,7 @@ table.arch td,table.arch th,table.del td,table.del th{padding:.35rem .4rem}
 .tierbtn{min-height:calc(var(--tap) - 8px);padding:.35rem .9rem}.tiers select{margin-left:0;min-height:calc(var(--tap) - 8px)}
 .sjbr a{display:block;padding:.35rem 0;margin:0}
 .fkopen{display:inline-block;padding:.2rem 0;line-height:1.45}.fkband{padding-left:.55rem}.fkband>summary.fkf{padding:.3rem 0}
-.fkmode{width:100%}.fkmode button{flex:1 1 50%;min-height:var(--tap)}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
+.fkmode{width:100%}.fkmode button{flex:1 1 33%;min-height:var(--tap);font-size:.85rem;padding:.4rem .3rem}.fkmode .mlong{display:none}.ckin textarea,.ckin input{padding:.55rem .7rem}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
 .yrsec{padding-left:.55rem}.yrsec>summary.yr1{padding:.3rem 0}.yrlinks a{display:block;padding:.35rem 0;margin:0}
 table.yk{margin-left:0}table.yk td{padding:.15rem .6rem .15rem 0}details.yk>summary{padding:.3rem 0}
 }
