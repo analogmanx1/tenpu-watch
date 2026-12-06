@@ -48,6 +48,8 @@ WEEK_URL = "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 TENPULIST_URL = "https://www.info.pmda.go.jp/psearch/tenpulist.jsp"  # 添付文書更新の元データサイト(PMDA)
 HOME_TITLE = "ホーム"                 # トップ(入口)ページの名前。site/home.json の title で上書き可
 SITE_TITLE = "薬剤師ツールボックス"  # 薬剤師ツールボックス(添付文書ウォッチ+ツール)の名前
+SITE_URL = "https://analogmanx1.github.io/tenpu-watch/"   # 公開URL(RSSの中のリンクは絶対URLが要るので使う)
+FEED_DAYS = 30   # RSS(watch/feed.xml)に載せる日数。直近◯日分(中身が空の日は数えない)
 WATCH_TITLE = "添付文書更新情報"   # 2026-11-26 「添付文書ウォッチ」から改名(フォルダ名・タスク名などの中の名前は旧名のまま)
 IF_TITLE = "インタビューフォーム検索"
 TENPU_TITLE = "添付文書検索"
@@ -138,6 +140,93 @@ def is_important(path) -> bool:
     return any(k in top for k in IMPORTANT_KEYS)
 
 
+def entry_important(u: dict) -> bool:
+    """1件(添付文書1つ)に「安全性・用法など重要項目の改訂」が含まれるか(改訂マーク+差分の両方を見る)"""
+    imp = any(is_important(r.get("path") or []) for r in (u.get("revised") or []))
+    if (u.get("diff") or {}).get("changes"):
+        imp = imp or any(is_important((c.get("path") or "").split(" > ")) for c in u["diff"]["changes"])
+    return imp
+
+
+def _rfc822(stamp: str) -> str:
+    """'2026-12-05 06:30:45'(JST)→ RSSの日付書式 'Sat, 05 Dec 2026 06:30:45 +0900'"""
+    try:
+        t = datetime.strptime(stamp[:19], "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        t = datetime.strptime(stamp[:10], "%Y-%m-%d")
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    return f"{days[t.weekday()]}, {t.day:02d} {mons[t.month - 1]} {t.year} {t:%H:%M:%S} +0900"
+
+
+def render_feed(days: list[dict]) -> str:
+    """添付文書更新情報のRSS(1日=1件。2026-12-06 アナログマンさんの選択「A」)。
+    日付は「データの時刻」から作る(中身が同じなら出力も同じ→無駄なコミットが出ない)。
+    PMDAが夜に行を足して同じ日の中身が増えても、guid(その日のページのURL)が同じなので1件のまま書き換わる"""
+    watch_url = SITE_URL + "watch/"
+    items = []
+    for d in days:
+        ups = d.get("updates") or []
+        dels = d.get("deletes") or []
+        if not ups and not dels:
+            continue   # 中身が空の日は載せない
+        if len(items) >= FEED_DAYS:
+            break
+        imps = [entry_important(u) for u in ups]
+        n_upd = sum(1 for u in ups if u.get("reason") == "更新")
+        n_new = sum(1 for u in ups if u.get("reason") == "新規")
+        n_imp = sum(imps)
+        counts = []   # 0件の項目は書かない(「更新0・新規0」は見づらいため)
+        if n_upd:
+            counts.append(f"更新{n_upd}")
+        if n_new:
+            counts.append(f"新規{n_new}")
+        if len(ups) - n_upd - n_new:
+            counts.append(f"その他{len(ups) - n_upd - n_new}")
+        if dels:
+            counts.append(f"削除{len(dels)}")
+        if n_imp:
+            counts.append(f"⚠重要{n_imp}")
+        md = d["date"].split("-")
+        title = f"{int(md[1])}/{int(md[2])} の添付文書更新({'・'.join(counts)})"
+        link = f"{watch_url}days/{d['date']}.html"
+        # 本文(HTML)。⚠重要項目つきを先頭に、あとは掲載順
+        body = [f"<p>{esc(fmt_date(d['date']))} の更新: {esc('・'.join(counts))}</p>"]
+        if ups:
+            body.append("<ul>")
+            for i in sorted(range(len(ups)), key=lambda i: (not imps[i], i)):
+                u = ups[i]
+                t = " / ".join((u.get("meta") or {}).get("brands") or []) or u.get("brand", "")
+                body.append(f"<li>{'⚠ ' if imps[i] else ''}{esc(t)}({esc(u.get('reason', ''))})"
+                            + (f" — {esc(u.get('company'))}" if u.get("company") else "") + "</li>")
+            body.append("</ul>")
+        if dels:
+            body.append("<p>削除: " + "、".join(esc(x.get("brand") or "") for x in dels) + "</p>")
+        body.append(f'<p><a href="{esc(link)}">この日の改訂箇所・差分を見る</a></p>')
+        stamp = d.get("created_at") or d["date"]
+        items.append(f"""  <item>
+    <title>{esc(title)}</title>
+    <link>{esc(link)}</link>
+    <guid isPermaLink="true">{esc(link)}</guid>
+    <pubDate>{_rfc822(stamp)}</pubDate>
+    <description>{esc("".join(body))}</description>
+  </item>""")
+    stamps = [d.get("updated_at") or d.get("created_at") or "" for d in days]
+    last = max(stamps) if any(stamps) else ""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{esc(WATCH_TITLE)}({esc(HOME_TITLE)})</title>
+  <link>{esc(watch_url)}index.html</link>
+  <atom:link href="{esc(watch_url)}feed.xml" rel="self" type="application/rss+xml"/>
+  <description>PMDAに掲載された医療用医薬品の添付文書の更新を、1日ごとにまとめてお知らせします(個人運営の非公式サイト。出典: PMDA)。</description>
+  <language>ja</language>
+""" + (f"  <lastBuildDate>{_rfc822(last)}</lastBuildDate>\n" if last else "") + "\n".join(items) + """
+</channel>
+</rss>
+"""
+
+
 def path_html(path) -> str:
     if not path:
         return '<span class="path">(見出しなし)</span>'
@@ -213,6 +302,7 @@ def head_extra(rel: str) -> str:
     return (f'<link rel="icon" href="{rel}assets/icon-32.png" type="image/png">\n'
             f'<link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png">\n'
             f'<link rel="manifest" href="{rel}manifest.webmanifest">\n'
+            f'<link rel="alternate" type="application/rss+xml" title="{esc(WATCH_TITLE)}(RSS)" href="{rel}watch/feed.xml">\n'
             f'<meta name="theme-color" content="{THEME_COLOR}">\n'
             f'<meta name="apple-mobile-web-app-title" content="{esc(HOME_TITLE)}">')
 
@@ -398,6 +488,15 @@ def render_day(day: dict) -> str:
     return "\n".join(out)
 
 
+# 添付文書更新情報のトップに置く「RSSで受け取る」の箱。ふだんは1行だけ、開くとURL+コピーボタン
+RSS_BOX = """<details class="rss"><summary>📡 RSSで受け取る</summary>
+<p>RSSリーダー(Feedly・Inoreader など)にこのURLを登録すると、更新があった日に1日1件で届きます。</p>
+<div class="rssrow"><input type="text" readonly value="__FEED__" onclick="this.select()">
+<button type="button" onclick="var i=this.previousElementSibling;i.select();navigator.clipboard&&navigator.clipboard.writeText(i.value);this.textContent='コピーしました'">コピー</button></div>
+</details>
+"""
+
+
 # ---------------------------------------------------------------- 生成
 CSS = """
 :root{--bg:#fff;--fg:#222;--mut:#666;--line:#e3e3e3;--card:#fafafa;--acc:#2a62b8;--imp:#b8321a;--ins:#e6ffed;--del:#ffeef0;--insfg:#116329;--delfg:#82071e;
@@ -437,6 +536,9 @@ ins{background:var(--ins);color:var(--insfg);text-decoration:none;font-weight:60
 .err{color:var(--imp)}.small{font-size:.85rem;color:var(--mut)}
 table.del,table.arch{border-collapse:collapse;width:100%;font-size:.92rem}table.del td,table.del th,table.arch td,table.arch th{border:1px solid var(--line);padding:.3rem .5rem;text-align:left}
 .toc ol{margin:.3rem 0;padding-left:1.4rem}
+details.rss{margin:.2rem 0 .8rem}details.rss>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9rem}details.rss>p{margin:.3rem 0;font-size:.85rem;color:var(--mut)}
+.rssrow{display:flex;gap:.4rem;max-width:600px}.rssrow input{flex:1;min-width:0;font-size:.85rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
+.rssrow button{font-size:.85rem;padding:.35rem .8rem;border:1px solid var(--acc);border-radius:.4rem;background:var(--acc);color:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
 .foot{margin-top:3rem;font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:.6rem}
 #q{width:100%;max-width:500px;font-size:1rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
 .hit{padding:.4rem 0;border-bottom:1px solid var(--line)}
@@ -2081,9 +2183,7 @@ def build(root: Path) -> None:
         for u in d.get("updates") or []:
             meta = u.get("meta") or {}
             paths = [" > ".join(r.get("path") or []) for r in (u.get("revised") or [])]
-            imp = any(is_important(r.get("path") or []) for r in (u.get("revised") or []))
-            if (u.get("diff") or {}).get("changes"):
-                imp = imp or any(is_important((c.get("path") or "").split(" > ")) for c in u["diff"]["changes"])
+            imp = entry_important(u)
             n_imp += int(imp)
             search_rows.append({
                 "d": d["date"], "k": u.get("packins_no") or "",
@@ -2100,7 +2200,8 @@ def build(root: Path) -> None:
 
     if days:
         latest = days[0]
-        body = f'<p class="small">最新の記録日: {fmt_date(latest["date"])}(PMDAの掲載は通常、営業日ごと)</p>' + render_day(latest)
+        body = (f'<p class="small">最新の記録日: {fmt_date(latest["date"])}(PMDAの掲載は通常、営業日ごと)</p>'
+                + RSS_BOX.replace("__FEED__", esc(SITE_URL + "watch/feed.xml")) + render_day(latest))
         (watch / "index.html").write_text(layout(WATCH_TITLE, body, "../", dates, latest["date"], built_at, tools), encoding="utf-8", newline="\n")
     else:
         (watch / "index.html").write_text(layout(WATCH_TITLE, "<h1>まだデータがありません</h1>", "../", dates, None, built_at, tools), encoding="utf-8", newline="\n")
@@ -2113,6 +2214,8 @@ def build(root: Path) -> None:
             + rows + "</table>")
     (watch / "archive.html").write_text(layout("バックナンバー", body, "../", dates, None, built_at, tools), encoding="utf-8", newline="\n")
 
+    # RSS(更新のお知らせ。2026-12-06 追加。1日=1件・直近 FEED_DAYS 日分)
+    (watch / "feed.xml").write_text(render_feed(days), encoding="utf-8", newline="\n")
     (watch / "search.json").write_text(json.dumps(search_rows, ensure_ascii=False), encoding="utf-8", newline="\n")
     (watch / "search.html").write_text(layout("検索", SEARCH_JS, "../", dates, None, built_at, tools), encoding="utf-8", newline="\n")
 

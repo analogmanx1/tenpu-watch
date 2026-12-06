@@ -35,6 +35,9 @@ ins{background:var(--ins);color:var(--insfg);text-decoration:none;font-weight:60
 .err{color:var(--imp)}.small{font-size:.85rem;color:var(--mut)}
 table.del,table.arch{border-collapse:collapse;width:100%;font-size:.92rem}table.del td,table.del th,table.arch td,table.arch th{border:1px solid var(--line);padding:.3rem .5rem;text-align:left}
 .toc ol{margin:.3rem 0;padding-left:1.4rem}
+details.rss{margin:.2rem 0 .8rem}details.rss>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9rem}details.rss>p{margin:.3rem 0;font-size:.85rem;color:var(--mut)}
+.rssrow{display:flex;gap:.4rem;max-width:600px}.rssrow input{flex:1;min-width:0;font-size:.85rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
+.rssrow button{font-size:.85rem;padding:.35rem .8rem;border:1px solid var(--acc);border-radius:.4rem;background:var(--acc);color:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
 .foot{margin-top:3rem;font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:.6rem}
 #q{width:100%;max-width:500px;font-size:1rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
 .hit{padding:.4rem 0;border-bottom:1px solid var(--line)}
