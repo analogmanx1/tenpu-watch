@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>併用禁忌チェック</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="添付文書更新情報(RSS)" href="../watch/feed.xml">
+<meta name="theme-color" content="#2a62b8">
+<meta name="apple-mobile-web-app-title" content="ファーマビット">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">🏠 ファーマビット</a>
+  <nav class="topnav">
+    <details class="menu"><summary>💊 薬剤師ツールボックス ▾</summary><div class="dd">
+      <a class="head" href="../toolbox/index.html">💊 薬剤師ツールボックス トップ</a>
+      <a class="head" href="../watch/index.html">📄 添付文書更新情報</a>
+      <a class="sub" href="../watch/archive.html">バックナンバー</a>
+      <a class="sub" href="../watch/search.html">検索</a>
+      <a class="head" href="../tenpu/index.html">📕 添付文書検索</a>
+      <a class="head" href="../if/index.html">📘 インタビューフォーム検索</a>
+      <a class="head" href="../shikibetsu/index.html">🔎 識別コード検索</a>
+      <a class="head" href="../fukusayo/index.html">📊 副作用検索</a>
+      <a class="head" href="../yakuri/index.html">🧬 薬理作用検索</a>
+      <a class="head" href="../touseki/index.html">🩸 透析投薬ガイドライン検索</a>
+      <a class="head" href="../shujutsu/index.html">🏥 術前休薬・禁忌チェック</a>
+      <a class="head" href="../zouei/index.html">💉 造影剤チェック(休薬・併用注意)</a>
+      <span class="head">🧮 ツール</span>
+      <a class="sub" href="../tools/accumulation.html">蓄積率（蓄積係数）計算</a><a class="sub" href="../tools/days.html">日数計算（薬はいつまで？）</a><a class="sub" href="../tools/dialysis.html">血液透析による薬物除去率</a><a class="sub" href="../tools/gamma.html">ガンマ計算（γ計算）</a><a class="sub" href="../tools/bisono.html">ビソノテープ⇔ビソプロロール錠 換算表</a>
+      <a class="head" href="../juutoku/index.html">🚨 重篤副作用マニュアル</a>
+      <a class="head" href="../kyokyu/index.html">📦 供給状況検索</a>
+      <a class="head" href="../heiyo/index.html">🚫 併用禁忌チェック</a>
+    </div></details>
+  </nav>
+</header>
+<div class="wrap">
+
+<main class="main">
+
+<h1>🚫 併用禁忌チェック</h1>
+<div class="ckin hyin">
+  <div class="cklab">💊 調べたい薬(1つの欄に1つずつ。名前を入れて、出てきた候補から選ぶ)</div>
+  <div id="hqs"></div>
+  <button type="button" id="hqadd" class="ckadd">＋ 薬を追加</button>
+</div>
+<details class="help" open><summary>使い方</summary><p class="small">薬の名前(一般名・販売名・会社名。スペースで区切って絞り込み)を入れると候補が出ます。<b>候補をクリック(またはEnter)で、その欄に確定</b>します。確定すると次の欄が出ます。✕でその欄を消せます(選んだ薬はこの端末にだけ覚えておきます)。
+薬が2つ以上そろうと、すべての組み合わせについて、<b>どちらかの添付文書の「併用禁忌」に、もう一方の成分の名前が書いてあるか</b>を出します。</p>
+<p class="small"><b class="hyng">「記載なし」は「一緒に使っても安全」という意味ではありません。</b>見ているのは添付文書の「10.1 併用禁忌」の表だけです(併用注意・ほかの章は見ていません)。
+名前の突き合わせは機械的なので、「CYP3A4を強く阻害する薬剤」のような<b>分類での書き方は照合できません</b>。下の「💊 薬ごとの併用禁忌」の「👀 名前で照合できなかった行」も確認してください。<b>必ず最新の添付文書で確認してください。</b></p></details>
+<p class="small" id="cnt"></p>
+<div id="res"></div>
+<p class="small" id="ifmeta">一覧データ: 2026-12-06 時点・添付文書 11,226/11,226件を確認済み(うち併用禁忌の記載あり 2,004件・書き方の違い 519通り)。併用禁忌の行 1,504行のうち、名前で照合できない行 144行。元データは<a href="https://www.info.pmda.go.jp/psearch/tenpulist.jsp" target="_blank" rel="noopener">PMDAの添付文書 ↗</a>の「10.1 併用禁忌」の表(自宅PCの自動更新が、改版された添付文書を毎日確認して差し替えます)。
+成分の名前は、添付文書一覧の一般名から塩・水和物などを外したもの(ワルファリンカリウム → ワルファリン)と販売名で突き合わせています。「・」でつながった配合剤の書き方(例: ボノプラザン・アモキシシリン・クラリスロマイシン)は、全部の成分を含む薬だけに当てています。</p>
+<script>
+(async function(){
+  const PDFB="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/", PACKB="https://www.info.pmda.go.jp/go/pack/", NB=32, SK='tenpu-watch:heiyo:mine', SUGMAX=30;
+  const box=document.getElementById('hqs'), cnt=document.getElementById('cnt'), res=document.getElementById('res');
+  const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  const br=s=>esc(s).replace(/\n/g,'<br>');
+  const co=c=>(c||'').split(' / ')[0].replace(/^[^／]*／/,'');   // 会社名は最初の1社だけ(「製造販売元／」などは外す)
+  const pdf=e=>`<a href="${esc(PDFB+e.u)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(PACKB+e.u.substring(e.u.indexOf('_')+1)+'/')}" target="_blank" rel="noopener">HTML版 ↗</a>`;
+  cnt.textContent='薬の一覧を読み込み中…';
+  let data;
+  try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした。時間をおいて開き直してください'; return; }
+  const items=data.items||[], cores=data.cores||[];
+  items.forEach(e=>{ e._n=norm(e.n); e._g=norm(e.g); e._h=e._g+' '+e._n+' '+norm(e.c); e._k=new Set(e.k||[]); });
+  // 中身(併用禁忌の表)は b/00.json〜 に分けてあり、選んだ薬のぶんだけ読む
+  const files={};
+  function body(h){
+    const k=String(parseInt(h.slice(0,2),16)%NB).padStart(2,'0');
+    if(!files[k]) files[k]=fetch('b/'+k+'.json').then(r=>r.json());
+    return files[k].then(d=>d[h]);
+  }
+
+  // ---- 入力欄: 打つと候補が出る → 選ぶとその欄に確定 ----
+  const EX=['バイアグラ','ニトロペン','クラリス'];
+  function addRow(e,focus){
+    const row=document.createElement('div'); row.className='ckrow hyrow';
+    row.innerHTML=`<div class="hybox"><input type="text" class="cqi" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" placeholder="例: ${EX[box.children.length%EX.length]}"><div class="hysel small" hidden></div><div class="hysug" role="listbox" hidden></div></div><button type="button" class="ckdel" title="この欄を消す" aria-label="この欄を消す">✕</button>`;
+    box.appendChild(row);
+    if(e) fix(row,e,true);
+    if(focus) row.querySelector('input').focus();
+    return row;
+  }
+  function fix(row,e,quiet){
+    const i=row.querySelector('input'), sel=row.querySelector('.hysel');
+    row.dataset.u=e.u; row._e=e; i.value=e.n; i.classList.add('fixed');
+    sel.hidden=false; sel.textContent=`✔ ${e.g} ｜ ${co(e.c)}`;
+    closeSug(row);
+    if(!quiet){
+      save(); check();
+      // 空いている欄が無ければ1つ足して、そこへ移る(続けて入れやすいように)
+      const empty=[...box.querySelectorAll('.hyrow')].find(r=>!r._e&&!r.querySelector('input').value.trim());
+      (empty||addRow(null)).querySelector('input').focus();
+    }
+  }
+  function unfix(row){
+    if(!row._e) return;
+    delete row.dataset.u; row._e=null;
+    row.querySelector('input').classList.remove('fixed');
+    row.querySelector('.hysel').hidden=true;
+    save(); check();
+  }
+  function closeSug(row){ const s=row.querySelector('.hysug'); s.hidden=true; s.innerHTML=''; row._hits=[]; row._act=-1; }
+  function suggest(row){
+    const i=row.querySelector('input'), s=row.querySelector('.hysug');
+    const kw=i.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    if(!kw.length){ closeSug(row); return; }
+    const k0=kw[0];
+    let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
+    hits.forEach(e=>{ e._s=(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._g.includes(k0)||e._n.includes(k0))?1:2; });
+    hits.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||a.n.localeCompare(b.n,'ja'));
+    const total=hits.length; hits=hits.slice(0,SUGMAX);
+    row._hits=hits; row._act=-1;
+    s.innerHTML=hits.length
+      ? hits.map((e,j)=>`<button type="button" class="hyopt" role="option" data-j="${j}"><b>${esc(e.n)}</b><span class="small">${esc(e.g)} ｜ ${esc(co(e.c))}</span></button>`).join('')
+        +(total>SUGMAX?`<div class="small hymore">ほか ${total-SUGMAX}件。もう少し詳しく入れてください(スペースで区切って会社名なども使えます)</div>`:'')
+      : '<div class="small hymore">見つかりません。名前を短くするか、一般名・販売名で試してください</div>';
+    s.hidden=false;
+  }
+  function move(row,d){
+    const opts=row.querySelectorAll('.hyopt'); if(!opts.length) return;
+    row._act=(row._act+d+opts.length)%opts.length;
+    opts.forEach((o,j)=>o.classList.toggle('act',j===row._act));
+    opts[row._act].scrollIntoView({block:'nearest'});
+  }
+  box.addEventListener('input',ev=>{
+    const row=ev.target.closest('.hyrow'); if(!row) return;
+    unfix(row); suggest(row);
+  });
+  box.addEventListener('focusin',ev=>{ const row=ev.target.closest('.hyrow'); if(row&&ev.target.matches('input')&&!row._e&&ev.target.value.trim()) suggest(row); });
+  box.addEventListener('keydown',ev=>{
+    const row=ev.target.closest('.hyrow'); if(!row||!ev.target.matches('input')) return;
+    if(ev.isComposing||ev.keyCode===229) return;   // 日本語の変換中のキーでは動かない
+    if(ev.key==='ArrowDown'){ ev.preventDefault(); if(row.querySelector('.hysug').hidden) suggest(row); move(row,1); }
+    else if(ev.key==='ArrowUp'){ ev.preventDefault(); move(row,-1); }
+    else if(ev.key==='Escape'){ closeSug(row); }
+    else if(ev.key==='Enter'){
+      ev.preventDefault();
+      const hs=row._hits||[];
+      if(row._act>=0&&hs[row._act]) fix(row,hs[row._act]);
+      else if(hs.length===1) fix(row,hs[0]);
+      else if(hs.length) move(row,1);
+    }
+  });
+  // 候補のクリック(入力欄のフォーカスが外れる前に拾う)
+  box.addEventListener('pointerdown',ev=>{
+    const o=ev.target.closest('.hyopt'); if(!o) return;
+    ev.preventDefault();
+    const row=o.closest('.hyrow'); fix(row,row._hits[+o.dataset.j]);
+  });
+  box.addEventListener('click',ev=>{
+    const o=ev.target.closest('.hyopt');
+    if(o){ const row=o.closest('.hyrow'); if(row._hits&&row._hits[+o.dataset.j]&&!row._e) fix(row,row._hits[+o.dataset.j]); return; }
+    const b=ev.target.closest('.ckdel'); if(!b) return;
+    const row=b.closest('.hyrow');
+    if(box.children.length>1) row.remove(); else { row.querySelector('input').value=''; unfix(row); closeSug(row); }
+    save(); check();
+  });
+  document.addEventListener('pointerdown',ev=>{ if(!ev.target.closest('.hybox')) box.querySelectorAll('.hyrow').forEach(closeSug); });
+  document.getElementById('hqadd').addEventListener('click',()=>addRow(null,true));
+  // 選んだ薬はこの端末にだけ覚えておく
+  function save(){
+    try{ localStorage.setItem(SK,JSON.stringify([...box.querySelectorAll('.hyrow')].filter(r=>r._e).map(r=>[r._e.u,r._e.n]))); }catch(e){}
+  }
+  let saved=[];
+  try{ saved=JSON.parse(localStorage.getItem(SK)||'[]'); }catch(e){}
+  const byU=new Map(items.map(e=>[e.u,e]));
+  saved.forEach(([u,n])=>{ const e=byU.get(u)||items.find(x=>x.n===n); if(e) addRow(e); });
+  addRow(null);
+  box.addEventListener('focusout',()=>setTimeout(()=>{ if(!box.contains(document.activeElement)) box.querySelectorAll('.hyrow').forEach(closeSug); },150));
+
+  // ---- 判定 ----
+  const hitRow=(g,K)=>(g||[]).some(alts=>alts.some(a=>a.length&&a.every(i=>K.has(i))));
+  function mark(text,K){
+    // 相手の薬の欄の中で、もう一方の薬の成分名に色を付ける(なぜ当たったかが分かるように)
+    let h=br(text);
+    [...K].map(i=>cores[i]).filter(Boolean).sort((a,b)=>b.length-a.length).forEach(c=>{
+      const re=new RegExp(esc(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'); h=h.replace(re,m=>`<mark>${m}</mark>`);
+    });
+    return h;
+  }
+  function rowHtml(r,K){
+    return `<div class="hyr"><div class="hyn"><span class="hylb">相手の薬</span>${K?mark(r[0],K):br(r[0])}</div>`
+      +(r[1]?`<div><span class="hylb">臨床症状・措置方法</span>${br(r[1])}</div>`:'')
+      +(r[2]?`<div class="small"><span class="hylb">機序・危険因子</span>${br(r[2])}</div>`:'')+'</div>';
+  }
+  let seq=0;
+  async function check(){
+    const s=++seq;
+    const rows=[...box.querySelectorAll('.hyrow')];
+    const sel=rows.filter(r=>r._e).map(r=>r._e);
+    const loose=rows.filter(r=>!r._e&&r.querySelector('input').value.trim()).length;
+    const warn=loose?`(候補から選んでいない欄が${loose}つあります。候補をクリックして確定してください)`:'';
+    if(sel.length<1){ cnt.textContent='調べたい薬の名前を入れて、出てきた候補から選んでください'+warn; res.innerHTML=''; return; }
+    cnt.textContent='確認中…';
+    const bodies=new Map();
+    for(const e of sel){
+      if(e.h&&!bodies.has(e.h)){ try{ bodies.set(e.h,await body(e.h)); }catch(err){ bodies.set(e.h,null); } }
+    }
+    if(s!==seq) return;
+    const pairs=[], nohit=[];
+    for(let a=0;a<sel.length;a++) for(let b=a+1;b<sel.length;b++){
+      const A=sel[a], B=sel[b], found=[];
+      for(const [X,Y] of [[A,B],[B,A]]){
+        const d=X.h&&bodies.get(X.h);
+        const rs=d?(d.r||[]).filter(r=>hitRow(r[3],Y._k)):[];
+        if(rs.length) found.push({X,Y,rs});
+      }
+      (found.length?pairs:nohit).push({A,B,found});
+    }
+    const nPair=sel.length*(sel.length-1)/2;
+    cnt.innerHTML=sel.length<2
+      ? '薬をもう1つ以上選ぶと、組み合わせを確認します'+esc(warn)
+      : `${sel.length}種類の薬・${nPair}通りの組み合わせを確認しました: `
+        +(pairs.length?`<b class="hyng">🚫 併用禁忌の記載あり ${pairs.length}組</b>`:'<b>🚫 併用禁忌の記載あり 0組</b>')+` ・➖ 記載なし ${nohit.length}組`+esc(warn);
+    let h='';
+    h+=pairs.map(p=>`<div class="hyhit"><div class="hyh">🚫 <b>${esc(p.A.n)}</b> × <b>${esc(p.B.n)}</b></div>`
+      +p.found.map(f=>`<div class="hysrc">📕 <b>${esc(f.X.n)}</b> の添付文書の「併用禁忌」に、${esc(f.Y.g||f.Y.n)} の記載があります</div>`
+        +f.rs.map(r=>rowHtml(r,f.Y._k)).join('')+`<p class="small">出典: ${pdf(f.X)}</p>`).join('')
+      +'</div>').join('');
+    if(nohit.length) h+=`<details class="more hyno"><summary>➖ 併用禁忌の記載なし ${nohit.length}組</summary><ul>${nohit.map(p=>`<li>${esc(p.A.n)} × ${esc(p.B.n)}</li>`).join('')}</ul></details>`;
+    // 薬ごとの併用禁忌(名前で照合できない行=分類で書かれた行などは、ここで目で確かめてもらう)
+    h+='<h2 class="hy2">💊 薬ごとの併用禁忌</h2>'+sel.map(e=>{
+      let t=`<div class="ckdrug"><div class="ckh">💊 ${esc(e.n)}</div><div class="small">${esc(e.g)} ｜ ${esc(co(e.c))}</div>`;
+      if(e.h===null) return t+'<p class="small">この薬の添付文書はまだ読み込めていません(毎日の自動更新で順次読み込みます)。ほかの薬の添付文書の側からは確認しています。</p></div>';
+      if(!e.h) return t+`<p class="small">添付文書に「併用禁忌」の記載はありません。</p><p class="small">出典: ${pdf(e)}</p></div>`;
+      const d=bodies.get(e.h);
+      if(!d) return t+'<p class="err">読み込めませんでした。時間をおいて開き直してください。</p></div>';
+      const rs=d.r||[], free=rs.filter(r=>!(r[3]||[]).length);
+      if(free.length||d.x) t+=`<details class="more hyfree" open><summary>👀 名前で照合できなかった行 ${free.length+(d.x?1:0)}件(目で確かめてください)</summary><p class="small">「骨髄抑制を起こす薬剤」のように分類で書かれた相手や、いまは販売されていない薬の名前など。ほかの薬が当てはまらないか確認してください。</p>${free.map(r=>rowHtml(r)).join('')}${d.x?`<div class="hyr"><div class="hyn"><span class="hylb">表になっていない記載</span>${br(d.x)}</div></div>`:''}</details>`;
+      t+=`<details class="more"><summary>この薬の併用禁忌をすべて見る(${rs.length}行)</summary>${rs.map(r=>rowHtml(r)).join('')}</details>`;
+      return t+`<p class="small">出典: ${pdf(e)}</p></div>`;
+    }).join('');
+    res.innerHTML=h;
+  }
+  check();
+})();
+</script>
+
+<footer class="foot">
+  <p>個人運営の非公式サイトです。添付文書更新情報の出典: PMDA「過去1週間以内に更新された添付文書情報」および各添付文書XML。データ最終更新: 2026-12-05 06:30:45 JST</p>
+</footer>
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

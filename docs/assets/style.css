@@ -126,7 +126,11 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .ckg{margin:.4rem 0 .5rem;padding-left:.7rem;border-left:4px solid var(--line)}.ckg.yes{border-left-color:var(--imp)}.ckg.part{border-left-color:var(--f2)}
 .ckv{font-weight:700}.ckv.yes{color:var(--imp)}.ckv.part{color:var(--f2)}.ckv.no{color:var(--mut)}.ckg .small mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
 .cklab{font-size:.9rem;font-weight:700;margin-top:.2rem}#cqs{display:grid;gap:.35rem}
-.ckrow{display:flex;gap:.35rem;align-items:center}.ckrow .cqi{flex:1 1 auto;min-width:0}
+.ckrow{display:flex;gap:.35rem;align-items:center;position:relative}.ckrow .cqi{flex:1 1 auto;min-width:0}
+.cksug{position:absolute;top:100%;left:0;right:2.6rem;z-index:20;margin:.15rem 0 0;padding:.2rem 0;list-style:none;background:var(--bg);border:1px solid var(--acc);border-radius:.4rem;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:min(60vh,22rem);overflow-y:auto}
+.cksug[hidden]{display:none}.cksug li{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;min-height:var(--tap,2.2rem);box-sizing:border-box;cursor:pointer}
+.cksug li.on,.cksug li:hover{background:var(--card)}.cksug .sn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.cksug .sk{flex:0 0 auto;font-size:.75rem;color:var(--mut);border:1px solid var(--line);border-radius:.6rem;padding:0 .45rem}.cksug .sc{flex:0 0 auto;font-size:.8rem;color:var(--mut)}
 .ckdel{font:inherit;flex:0 0 auto;width:2.2rem;height:2.2rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--mut);cursor:pointer}
 .ckadd{font:inherit;font-size:.92rem;justify-self:start;padding:.35rem .9rem;border:1px dashed var(--acc);border-radius:.4rem;background:var(--bg);color:var(--acc);cursor:pointer}
 .ckp{display:block;padding:.25rem 0}.sjbr .ckp a{display:inline;padding:0;margin:0}
@@ -147,6 +151,23 @@ ul.fkrows{list-style:none;padding:0;margin:.15rem 0}ul.fkrows li{margin:.2rem 0;
 table.yrt{border-collapse:collapse;margin:.3rem 0;font-size:.88rem;display:block;overflow-x:auto;max-width:100%}
 table.yrt td{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top}table.yrt caption{text-align:left;font-weight:600;font-size:.88rem;padding:.1rem 0}
 .yrlinks{margin:.6rem 0 .1rem;font-size:.9rem}.yrlinks a{display:inline-block;margin-right:.9rem}
+/* ---- 併用禁忌チェック(heiyo)。入力欄の候補・確定した欄・当たった組み合わせ ---- */
+.hyin{max-width:640px}.hybox{position:relative;flex:1 1 auto;min-width:0}.hybox .cqi{width:100%}
+.hybox .cqi.fixed{border-color:var(--acc);background:var(--card);font-weight:700}
+.hysel{color:var(--acc);margin:.1rem 0 0 .2rem}
+.hysug{position:absolute;z-index:20;left:0;right:0;top:2.5rem;max-height:20rem;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:.4rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hyopt{display:block;width:100%;text-align:left;font:inherit;padding:.4rem .6rem;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.hyopt .small{display:block;color:var(--mut)}.hyopt:hover,.hyopt.act{background:var(--card);outline:2px solid var(--acc);outline-offset:-2px}
+.hymore{padding:.4rem .6rem;color:var(--mut)}.hyrow{align-items:flex-start}
+.hyng{color:var(--imp)}
+.hyhit{margin:.7rem 0 1rem;padding:.5rem .8rem .2rem;border:2px solid var(--imp);border-radius:.5rem}
+.hyh{font-size:1.08rem;margin-bottom:.3rem;color:var(--imp)}.hyh b{color:var(--fg)}
+.hysrc{margin:.45rem 0 .2rem;font-weight:600}
+.hyr{margin:.3rem 0 .5rem;padding:.35rem .6rem;border-left:4px solid var(--line);background:var(--card);border-radius:.2rem;display:grid;gap:.2rem}
+.hyhit .hyr{border-left-color:var(--imp)}
+.hyr mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
+.hylb{display:inline-block;font-size:.78rem;font-weight:700;color:var(--mut);margin-right:.5rem}
+.hyn{font-weight:600}.hy2{font-size:1.05rem;margin-top:1.3rem}.hyfree>summary{font-weight:700}
 /* ---- 添付文書検索の薬価(規格が YAKKA_OPEN_MAX 個までは表、多いと畳む) ---- */
 .yk{margin-top:.25rem;font-size:.92rem}
 table.yk{border-collapse:collapse;margin:.1rem 0 0 .4rem}table.yk td{padding:.05rem 1rem .05rem 0;vertical-align:top}
@@ -177,4 +198,5 @@ table.arch td,table.arch th,table.del td,table.del th{padding:.35rem .4rem}
 .fkmode{width:100%}.fkmode button{flex:1 1 33%;min-height:var(--tap);font-size:.85rem;padding:.4rem .3rem}.fkmode .mlong{display:none}.ckin textarea,.ckin input{padding:.55rem .7rem}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
 .yrsec{padding-left:.55rem}.yrsec>summary.yr1{padding:.3rem 0}.yrlinks a{display:block;padding:.35rem 0;margin:0}
 table.yk{margin-left:0}table.yk td{padding:.15rem .6rem .15rem 0}details.yk>summary{padding:.3rem 0}
+.hyopt{padding:.6rem .7rem}.hysug{top:2.9rem;max-height:60vh}.hyhit{padding:.45rem .6rem .2rem}.hyr{padding:.35rem .5rem}
 }

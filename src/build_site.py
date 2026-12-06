@@ -18,6 +18,7 @@ data/days/*.json から静的サイト(docs/)を生成する。
   docs/zouei/index.html + index.json … 造影剤チェック(同上。chuui_index.py の THEMES にテーマを足すと同じ型のページを増やせる)
   docs/juutoku/index.html … 重篤副作用マニュアル(元データは data/juutoku_index.json。src/juutoku_index.py がPMDA・厚労省のページから作る)
   docs/kyokyu/index.html + index.json … 供給状況検索(元データは data/kyokyu_index.json。src/kyokyu_index.py が厚労省の供給状況Excelから作る)。DSJPはリンクだけ
+  docs/heiyo/index.html + index.json + b/*.json … 併用禁忌チェック(元データは data/heiyo_index.json。src/heiyo_index.py が自宅PCでXMLの写しから差分更新)
   docs/assets/style.css            … 共通デザイン
   docs/tools/*.html                … 手作りのツール(計算機など)。ここは生成対象外、読むだけ
   ※ watch/ if/ toolbox/ assets/ index.html 以外は書き換えない
@@ -42,6 +43,7 @@ import fukusayo_index  # noqa: E402  (副作用検索の「頻度の帯ごと」
 import yakuri_index  # noqa: E402  (薬理作用検索の「18. 薬効薬理」+IFのPDFの突き合わせ)
 import juutoku_index  # noqa: E402  (重篤副作用疾患別対応マニュアルのURL(PMDA・厚労省))
 import kyokyu_index  # noqa: E402  (医療用医薬品供給状況(厚労省)のURL・DSJPの検索URL)
+import heiyo_index  # noqa: E402  (併用禁忌チェックの成分の突き合わせ)
 
 JST = timezone(timedelta(hours=9))
 WEEK_URL = "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
@@ -63,6 +65,7 @@ ZOUEI_TITLE = "造影剤チェック(休薬・併用注意)"   # 同じく「造
 JUUTOKU_TITLE = "重篤副作用マニュアル"   # 2026-12-02 追加。メニュー・タイルの名前(ページの見出しは正式名 JUUTOKU_FULL)
 JUUTOKU_FULL = "重篤副作用疾患別対応マニュアル"   # PMDA・厚労省の正式名
 KYOKYU_TITLE = "供給状況検索"   # 2026-12-02 追加。厚労省「医療用医薬品供給状況」を薬の名前で探す+DSJPへのリンク
+HEIYO_TITLE = "併用禁忌チェック"   # 2026-12-06 追加。選んだ薬の組み合わせに、添付文書の「10.1 併用禁忌」の記載があるかを出す
 KYOKYU_MAX = 300   # 供給状況検索: 一度に表示する件数の上限(多いときは「もう少し絞って」と出す)
 MOBILE_MAX = 800   # この幅(px)以下を「スマホ表示」にする(CSSの @media と nav.js の両方に入る。1か所で変えられる)
 YAKKA_OPEN_MAX = 3   # 添付文書検索の薬価: 規格がこの数までなら最初から表示、多いと「薬価(◯規格)を表示 ▾」で畳む
@@ -282,6 +285,7 @@ def top_nav(rel: str, tools: list[dict]) -> str:
       {tool_links}
       <a class="head" href="{rel}juutoku/index.html">🚨 {JUUTOKU_TITLE}</a>
       <a class="head" href="{rel}kyokyu/index.html">📦 {KYOKYU_TITLE}</a>
+      <a class="head" href="{rel}heiyo/index.html">🚫 {HEIYO_TITLE}</a>
     </div></details>"""
     return f"""<header class="top">
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
@@ -652,6 +656,23 @@ ul.fkrows{list-style:none;padding:0;margin:.15rem 0}ul.fkrows li{margin:.2rem 0;
 table.yrt{border-collapse:collapse;margin:.3rem 0;font-size:.88rem;display:block;overflow-x:auto;max-width:100%}
 table.yrt td{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top}table.yrt caption{text-align:left;font-weight:600;font-size:.88rem;padding:.1rem 0}
 .yrlinks{margin:.6rem 0 .1rem;font-size:.9rem}.yrlinks a{display:inline-block;margin-right:.9rem}
+/* ---- 併用禁忌チェック(heiyo)。入力欄の候補・確定した欄・当たった組み合わせ ---- */
+.hyin{max-width:640px}.hybox{position:relative;flex:1 1 auto;min-width:0}.hybox .cqi{width:100%}
+.hybox .cqi.fixed{border-color:var(--acc);background:var(--card);font-weight:700}
+.hysel{color:var(--acc);margin:.1rem 0 0 .2rem}
+.hysug{position:absolute;z-index:20;left:0;right:0;top:2.5rem;max-height:20rem;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:.4rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hyopt{display:block;width:100%;text-align:left;font:inherit;padding:.4rem .6rem;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.hyopt .small{display:block;color:var(--mut)}.hyopt:hover,.hyopt.act{background:var(--card);outline:2px solid var(--acc);outline-offset:-2px}
+.hymore{padding:.4rem .6rem;color:var(--mut)}.hyrow{align-items:flex-start}
+.hyng{color:var(--imp)}
+.hyhit{margin:.7rem 0 1rem;padding:.5rem .8rem .2rem;border:2px solid var(--imp);border-radius:.5rem}
+.hyh{font-size:1.08rem;margin-bottom:.3rem;color:var(--imp)}.hyh b{color:var(--fg)}
+.hysrc{margin:.45rem 0 .2rem;font-weight:600}
+.hyr{margin:.3rem 0 .5rem;padding:.35rem .6rem;border-left:4px solid var(--line);background:var(--card);border-radius:.2rem;display:grid;gap:.2rem}
+.hyhit .hyr{border-left-color:var(--imp)}
+.hyr mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
+.hylb{display:inline-block;font-size:.78rem;font-weight:700;color:var(--mut);margin-right:.5rem}
+.hyn{font-weight:600}.hy2{font-size:1.05rem;margin-top:1.3rem}.hyfree>summary{font-weight:700}
 /* ---- 添付文書検索の薬価(規格が YAKKA_OPEN_MAX 個までは表、多いと畳む) ---- */
 .yk{margin-top:.25rem;font-size:.92rem}
 table.yk{border-collapse:collapse;margin:.1rem 0 0 .4rem}table.yk td{padding:.05rem 1rem .05rem 0;vertical-align:top}
@@ -682,6 +703,7 @@ table.arch td,table.arch th,table.del td,table.del th{padding:.35rem .4rem}
 .fkmode{width:100%}.fkmode button{flex:1 1 33%;min-height:var(--tap);font-size:.85rem;padding:.4rem .3rem}.fkmode .mlong{display:none}.ckin textarea,.ckin input{padding:.55rem .7rem}.aeopts label{min-height:var(--tap);display:flex;align-items:center;gap:.3rem}
 .yrsec{padding-left:.55rem}.yrsec>summary.yr1{padding:.3rem 0}.yrlinks a{display:block;padding:.35rem 0;margin:0}
 table.yk{margin-left:0}table.yk td{padding:.15rem .6rem .15rem 0}details.yk>summary{padding:.3rem 0}
+.hyopt{padding:.6rem .7rem}.hysug{top:2.9rem;max-height:60vh}.hyhit{padding:.45rem .6rem .2rem}.hyr{padding:.35rem .5rem}
 }
 """
 
@@ -1674,6 +1696,235 @@ JUUTOKU_ALIASES = {
 }
 
 
+# ---------------------------------------------------------------- 併用禁忌チェック
+def heiyo_summary(store: dict | None, stats: dict | None) -> str:
+    if not store:
+        return "一覧データ未作成(自宅PCで python src/heiyo_index.py を実行して作成)"
+    m = store.get("meta") or {}
+    st = stats or {}
+    s = (f"一覧データ: {str(m.get('updated_at') or '')[:10]} 時点・添付文書 {m.get('docs', 0):,}/{m.get('targets', 0):,}件を確認済み"
+         f"(うち併用禁忌の記載あり {m.get('with_ci', 0):,}件・書き方の違い {m.get('bodies', 0):,}通り)")
+    if st.get("rows"):
+        s += f"。併用禁忌の行 {st['rows']:,}行のうち、名前で照合できない行 {st.get('free_rows', 0):,}行"
+    if m.get("pending"):
+        s += f"。データ収集中: 残り {m['pending']:,}件は毎日の自動更新で順次読み込みます(まだ読めていない薬も、相手の薬の添付文書からは確認できます)"
+    return s
+
+
+HEIYO_JS = r"""
+(async function(){
+  const PDFB=__PDFB__, PACKB=__PACKB__, NB=__NB__, SK='tenpu-watch:heiyo:mine', SUGMAX=30;
+  const box=document.getElementById('hqs'), cnt=document.getElementById('cnt'), res=document.getElementById('res');
+  const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  const br=s=>esc(s).replace(/\n/g,'<br>');
+  const co=c=>(c||'').split(' / ')[0].replace(/^[^／]*／/,'');   // 会社名は最初の1社だけ(「製造販売元／」などは外す)
+  const pdf=e=>`<a href="${esc(PDFB+e.u)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(PACKB+e.u.substring(e.u.indexOf('_')+1)+'/')}" target="_blank" rel="noopener">HTML版 ↗</a>`;
+  cnt.textContent='薬の一覧を読み込み中…';
+  let data;
+  try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした。時間をおいて開き直してください'; return; }
+  const items=data.items||[], cores=data.cores||[];
+  items.forEach(e=>{ e._n=norm(e.n); e._g=norm(e.g); e._h=e._g+' '+e._n+' '+norm(e.c); e._k=new Set(e.k||[]); });
+  // 中身(併用禁忌の表)は b/00.json〜 に分けてあり、選んだ薬のぶんだけ読む
+  const files={};
+  function body(h){
+    const k=String(parseInt(h.slice(0,2),16)%NB).padStart(2,'0');
+    if(!files[k]) files[k]=fetch('b/'+k+'.json').then(r=>r.json());
+    return files[k].then(d=>d[h]);
+  }
+
+  // ---- 入力欄: 打つと候補が出る → 選ぶとその欄に確定 ----
+  const EX=['バイアグラ','ニトロペン','クラリス'];
+  function addRow(e,focus){
+    const row=document.createElement('div'); row.className='ckrow hyrow';
+    row.innerHTML=`<div class="hybox"><input type="text" class="cqi" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" placeholder="例: ${EX[box.children.length%EX.length]}"><div class="hysel small" hidden></div><div class="hysug" role="listbox" hidden></div></div><button type="button" class="ckdel" title="この欄を消す" aria-label="この欄を消す">✕</button>`;
+    box.appendChild(row);
+    if(e) fix(row,e,true);
+    if(focus) row.querySelector('input').focus();
+    return row;
+  }
+  function fix(row,e,quiet){
+    const i=row.querySelector('input'), sel=row.querySelector('.hysel');
+    row.dataset.u=e.u; row._e=e; i.value=e.n; i.classList.add('fixed');
+    sel.hidden=false; sel.textContent=`✔ ${e.g} ｜ ${co(e.c)}`;
+    closeSug(row);
+    if(!quiet){
+      save(); check();
+      // 空いている欄が無ければ1つ足して、そこへ移る(続けて入れやすいように)
+      const empty=[...box.querySelectorAll('.hyrow')].find(r=>!r._e&&!r.querySelector('input').value.trim());
+      (empty||addRow(null)).querySelector('input').focus();
+    }
+  }
+  function unfix(row){
+    if(!row._e) return;
+    delete row.dataset.u; row._e=null;
+    row.querySelector('input').classList.remove('fixed');
+    row.querySelector('.hysel').hidden=true;
+    save(); check();
+  }
+  function closeSug(row){ const s=row.querySelector('.hysug'); s.hidden=true; s.innerHTML=''; row._hits=[]; row._act=-1; }
+  function suggest(row){
+    const i=row.querySelector('input'), s=row.querySelector('.hysug');
+    const kw=i.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    if(!kw.length){ closeSug(row); return; }
+    const k0=kw[0];
+    let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
+    hits.forEach(e=>{ e._s=(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._g.includes(k0)||e._n.includes(k0))?1:2; });
+    hits.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||a.n.localeCompare(b.n,'ja'));
+    const total=hits.length; hits=hits.slice(0,SUGMAX);
+    row._hits=hits; row._act=-1;
+    s.innerHTML=hits.length
+      ? hits.map((e,j)=>`<button type="button" class="hyopt" role="option" data-j="${j}"><b>${esc(e.n)}</b><span class="small">${esc(e.g)} ｜ ${esc(co(e.c))}</span></button>`).join('')
+        +(total>SUGMAX?`<div class="small hymore">ほか ${total-SUGMAX}件。もう少し詳しく入れてください(スペースで区切って会社名なども使えます)</div>`:'')
+      : '<div class="small hymore">見つかりません。名前を短くするか、一般名・販売名で試してください</div>';
+    s.hidden=false;
+  }
+  function move(row,d){
+    const opts=row.querySelectorAll('.hyopt'); if(!opts.length) return;
+    row._act=(row._act+d+opts.length)%opts.length;
+    opts.forEach((o,j)=>o.classList.toggle('act',j===row._act));
+    opts[row._act].scrollIntoView({block:'nearest'});
+  }
+  box.addEventListener('input',ev=>{
+    const row=ev.target.closest('.hyrow'); if(!row) return;
+    unfix(row); suggest(row);
+  });
+  box.addEventListener('focusin',ev=>{ const row=ev.target.closest('.hyrow'); if(row&&ev.target.matches('input')&&!row._e&&ev.target.value.trim()) suggest(row); });
+  box.addEventListener('keydown',ev=>{
+    const row=ev.target.closest('.hyrow'); if(!row||!ev.target.matches('input')) return;
+    if(ev.isComposing||ev.keyCode===229) return;   // 日本語の変換中のキーでは動かない
+    if(ev.key==='ArrowDown'){ ev.preventDefault(); if(row.querySelector('.hysug').hidden) suggest(row); move(row,1); }
+    else if(ev.key==='ArrowUp'){ ev.preventDefault(); move(row,-1); }
+    else if(ev.key==='Escape'){ closeSug(row); }
+    else if(ev.key==='Enter'){
+      ev.preventDefault();
+      const hs=row._hits||[];
+      if(row._act>=0&&hs[row._act]) fix(row,hs[row._act]);
+      else if(hs.length===1) fix(row,hs[0]);
+      else if(hs.length) move(row,1);
+    }
+  });
+  // 候補のクリック(入力欄のフォーカスが外れる前に拾う)
+  box.addEventListener('pointerdown',ev=>{
+    const o=ev.target.closest('.hyopt'); if(!o) return;
+    ev.preventDefault();
+    const row=o.closest('.hyrow'); fix(row,row._hits[+o.dataset.j]);
+  });
+  box.addEventListener('click',ev=>{
+    const o=ev.target.closest('.hyopt');
+    if(o){ const row=o.closest('.hyrow'); if(row._hits&&row._hits[+o.dataset.j]&&!row._e) fix(row,row._hits[+o.dataset.j]); return; }
+    const b=ev.target.closest('.ckdel'); if(!b) return;
+    const row=b.closest('.hyrow');
+    if(box.children.length>1) row.remove(); else { row.querySelector('input').value=''; unfix(row); closeSug(row); }
+    save(); check();
+  });
+  document.addEventListener('pointerdown',ev=>{ if(!ev.target.closest('.hybox')) box.querySelectorAll('.hyrow').forEach(closeSug); });
+  document.getElementById('hqadd').addEventListener('click',()=>addRow(null,true));
+  // 選んだ薬はこの端末にだけ覚えておく
+  function save(){
+    try{ localStorage.setItem(SK,JSON.stringify([...box.querySelectorAll('.hyrow')].filter(r=>r._e).map(r=>[r._e.u,r._e.n]))); }catch(e){}
+  }
+  let saved=[];
+  try{ saved=JSON.parse(localStorage.getItem(SK)||'[]'); }catch(e){}
+  const byU=new Map(items.map(e=>[e.u,e]));
+  saved.forEach(([u,n])=>{ const e=byU.get(u)||items.find(x=>x.n===n); if(e) addRow(e); });
+  addRow(null);
+  box.addEventListener('focusout',()=>setTimeout(()=>{ if(!box.contains(document.activeElement)) box.querySelectorAll('.hyrow').forEach(closeSug); },150));
+
+  // ---- 判定 ----
+  const hitRow=(g,K)=>(g||[]).some(alts=>alts.some(a=>a.length&&a.every(i=>K.has(i))));
+  function mark(text,K){
+    // 相手の薬の欄の中で、もう一方の薬の成分名に色を付ける(なぜ当たったかが分かるように)
+    let h=br(text);
+    [...K].map(i=>cores[i]).filter(Boolean).sort((a,b)=>b.length-a.length).forEach(c=>{
+      const re=new RegExp(esc(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'); h=h.replace(re,m=>`<mark>${m}</mark>`);
+    });
+    return h;
+  }
+  function rowHtml(r,K){
+    return `<div class="hyr"><div class="hyn"><span class="hylb">相手の薬</span>${K?mark(r[0],K):br(r[0])}</div>`
+      +(r[1]?`<div><span class="hylb">臨床症状・措置方法</span>${br(r[1])}</div>`:'')
+      +(r[2]?`<div class="small"><span class="hylb">機序・危険因子</span>${br(r[2])}</div>`:'')+'</div>';
+  }
+  let seq=0;
+  async function check(){
+    const s=++seq;
+    const rows=[...box.querySelectorAll('.hyrow')];
+    const sel=rows.filter(r=>r._e).map(r=>r._e);
+    const loose=rows.filter(r=>!r._e&&r.querySelector('input').value.trim()).length;
+    const warn=loose?`(候補から選んでいない欄が${loose}つあります。候補をクリックして確定してください)`:'';
+    if(sel.length<1){ cnt.textContent='調べたい薬の名前を入れて、出てきた候補から選んでください'+warn; res.innerHTML=''; return; }
+    cnt.textContent='確認中…';
+    const bodies=new Map();
+    for(const e of sel){
+      if(e.h&&!bodies.has(e.h)){ try{ bodies.set(e.h,await body(e.h)); }catch(err){ bodies.set(e.h,null); } }
+    }
+    if(s!==seq) return;
+    const pairs=[], nohit=[];
+    for(let a=0;a<sel.length;a++) for(let b=a+1;b<sel.length;b++){
+      const A=sel[a], B=sel[b], found=[];
+      for(const [X,Y] of [[A,B],[B,A]]){
+        const d=X.h&&bodies.get(X.h);
+        const rs=d?(d.r||[]).filter(r=>hitRow(r[3],Y._k)):[];
+        if(rs.length) found.push({X,Y,rs});
+      }
+      (found.length?pairs:nohit).push({A,B,found});
+    }
+    const nPair=sel.length*(sel.length-1)/2;
+    cnt.innerHTML=sel.length<2
+      ? '薬をもう1つ以上選ぶと、組み合わせを確認します'+esc(warn)
+      : `${sel.length}種類の薬・${nPair}通りの組み合わせを確認しました: `
+        +(pairs.length?`<b class="hyng">🚫 併用禁忌の記載あり ${pairs.length}組</b>`:'<b>🚫 併用禁忌の記載あり 0組</b>')+` ・➖ 記載なし ${nohit.length}組`+esc(warn);
+    let h='';
+    h+=pairs.map(p=>`<div class="hyhit"><div class="hyh">🚫 <b>${esc(p.A.n)}</b> × <b>${esc(p.B.n)}</b></div>`
+      +p.found.map(f=>`<div class="hysrc">📕 <b>${esc(f.X.n)}</b> の添付文書の「併用禁忌」に、${esc(f.Y.g||f.Y.n)} の記載があります</div>`
+        +f.rs.map(r=>rowHtml(r,f.Y._k)).join('')+`<p class="small">出典: ${pdf(f.X)}</p>`).join('')
+      +'</div>').join('');
+    if(nohit.length) h+=`<details class="more hyno"><summary>➖ 併用禁忌の記載なし ${nohit.length}組</summary><ul>${nohit.map(p=>`<li>${esc(p.A.n)} × ${esc(p.B.n)}</li>`).join('')}</ul></details>`;
+    // 薬ごとの併用禁忌(名前で照合できない行=分類で書かれた行などは、ここで目で確かめてもらう)
+    h+='<h2 class="hy2">💊 薬ごとの併用禁忌</h2>'+sel.map(e=>{
+      let t=`<div class="ckdrug"><div class="ckh">💊 ${esc(e.n)}</div><div class="small">${esc(e.g)} ｜ ${esc(co(e.c))}</div>`;
+      if(e.h===null) return t+'<p class="small">この薬の添付文書はまだ読み込めていません(毎日の自動更新で順次読み込みます)。ほかの薬の添付文書の側からは確認しています。</p></div>';
+      if(!e.h) return t+`<p class="small">添付文書に「併用禁忌」の記載はありません。</p><p class="small">出典: ${pdf(e)}</p></div>`;
+      const d=bodies.get(e.h);
+      if(!d) return t+'<p class="err">読み込めませんでした。時間をおいて開き直してください。</p></div>';
+      const rs=d.r||[], free=rs.filter(r=>!(r[3]||[]).length);
+      if(free.length||d.x) t+=`<details class="more hyfree" open><summary>👀 名前で照合できなかった行 ${free.length+(d.x?1:0)}件(目で確かめてください)</summary><p class="small">「骨髄抑制を起こす薬剤」のように分類で書かれた相手や、いまは販売されていない薬の名前など。ほかの薬が当てはまらないか確認してください。</p>${free.map(r=>rowHtml(r)).join('')}${d.x?`<div class="hyr"><div class="hyn"><span class="hylb">表になっていない記載</span>${br(d.x)}</div></div>`:''}</details>`;
+      t+=`<details class="more"><summary>この薬の併用禁忌をすべて見る(${rs.length}行)</summary>${rs.map(r=>rowHtml(r)).join('')}</details>`;
+      return t+`<p class="small">出典: ${pdf(e)}</p></div>`;
+    }).join('');
+    res.innerHTML=h;
+  }
+  check();
+})();
+"""
+
+
+def render_heiyo_page(store: dict | None, stats: dict | None) -> str:
+    """併用禁忌チェック。薬を1つの欄に1つずつ(打つと候補 → 選ぶと確定)→ 組み合わせごとに添付文書の「併用禁忌」の記載を出す。
+    中身(併用禁忌の表)は docs/heiyo/b/*.json に分けてあり、選んだ薬のぶんだけ読む"""
+    note = heiyo_summary(store, stats)
+    js = (HEIYO_JS.replace("__PDFB__", json.dumps(TENPU_PDF_BASE)).replace("__PACKB__", json.dumps(PACK_HTML_BASE))
+          .replace("__NB__", str(heiyo_index.BUCKETS)))
+    return f"""
+<h1>🚫 {HEIYO_TITLE}</h1>
+<div class="ckin hyin">
+  <div class="cklab">💊 調べたい薬(1つの欄に1つずつ。名前を入れて、出てきた候補から選ぶ)</div>
+  <div id="hqs"></div>
+  <button type="button" id="hqadd" class="ckadd">＋ 薬を追加</button>
+</div>
+<details class="help" open><summary>使い方</summary><p class="small">薬の名前(一般名・販売名・会社名。スペースで区切って絞り込み)を入れると候補が出ます。<b>候補をクリック(またはEnter)で、その欄に確定</b>します。確定すると次の欄が出ます。✕でその欄を消せます(選んだ薬はこの端末にだけ覚えておきます)。
+薬が2つ以上そろうと、すべての組み合わせについて、<b>どちらかの添付文書の「併用禁忌」に、もう一方の成分の名前が書いてあるか</b>を出します。</p>
+<p class="small"><b class="hyng">「記載なし」は「一緒に使っても安全」という意味ではありません。</b>見ているのは添付文書の「10.1 併用禁忌」の表だけです(併用注意・ほかの章は見ていません)。
+名前の突き合わせは機械的なので、「CYP3A4を強く阻害する薬剤」のような<b>分類での書き方は照合できません</b>。下の「💊 薬ごとの併用禁忌」の「👀 名前で照合できなかった行」も確認してください。<b>必ず最新の添付文書で確認してください。</b></p></details>
+<p class="small" id="cnt"></p>
+<div id="res"></div>
+<p class="small" id="ifmeta">{esc(note)}。元データは<a href="{TENPULIST_URL}" target="_blank" rel="noopener">PMDAの添付文書 ↗</a>の「10.1 併用禁忌」の表(自宅PCの自動更新が、改版された添付文書を毎日確認して差し替えます)。
+成分の名前は、添付文書一覧の一般名から塩・水和物などを外したもの(ワルファリンカリウム → ワルファリン)と販売名で突き合わせています。「・」でつながった配合剤の書き方(例: ボノプラザン・アモキシシリン・クラリスロマイシン)は、全部の成分を含む薬だけに当てています。</p>
+<script>{js}</script>
+"""
+
+
 def render_juutoku_page(idx: dict | None) -> str:
     """副作用名・病型・症状のことばで絞り込む → クリックでPMDAのPDF(別タブ)。
     約80件と少ないので、一覧は最初からHTMLに書いておき(臓器別に畳む)、入力で表示/非表示を切り替えるだけ"""
@@ -2117,6 +2368,7 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
     items += [(t.get("emoji") or "🧮", t["title"], f'tools/{t["file"]}', "") for t in tools]
     items.append(("🚨", JUUTOKU_TITLE, "juutoku/index.html", ""))   # 2026-12-02「使用頻度めちゃくちゃ低いから下の方で」→ 一番最後
     items.append(("📦", KYOKYU_TITLE, "kyokyu/index.html", ""))      # 2026-12-02「とりあえず一番最後で。必要なら上げていく」
+    items.append(("🚫", HEIYO_TITLE, "heiyo/index.html", ""))        # 2026-12-06 使う頻度を聞けていないので、いったん一番最後(あとで上げる)
     # タイルの色(2026-11-25 指示: パステルカラー・全部ちがう色)。色相を枚数で均等に割って1枚ずつずらす
     # (並び順に虹のように変わる。枚数が増えても同じ色にならない)。始まりの色は TILE_HUE_START、
     # 淡さ・濃さは CSS の --tile-s / --tile-l(明るい画面)と --tile-sd / --tile-ld(暗い画面)の1か所で変える
@@ -2385,6 +2637,25 @@ def build(root: Path) -> None:
     (docs / "kyokyu" / "index.html").write_text(
         layout(KYOKYU_TITLE, render_kyokyu_page(kyokyu_idx), "../", dates, None, built_at, tools, side=False), encoding="utf-8", newline="\n")
 
+    # 併用禁忌チェック(データは data/heiyo_index.json。中身は b/00.json〜 に分けて、選んだ薬のぶんだけ読む。データが無ければページだけ作る)
+    heiyo = heiyo_index.load(root)
+    heiyo_items, heiyo_files, heiyo_stats = heiyo_index.site_data(tenpu_idx, heiyo)
+    hdir = docs / "heiyo"
+    (hdir / "b").mkdir(parents=True, exist_ok=True)
+    (hdir / "index.json").write_text(
+        json.dumps({"meta": {"updated_at": str(((heiyo or {}).get("meta") or {}).get("updated_at") or "")[:10], **heiyo_stats},
+                    "cores": heiyo_index.match_keys((tenpu_idx or {}).get("items") or [])[0], "items": heiyo_items},
+                   ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8", newline="\n")
+    for k, v in heiyo_files.items():
+        (hdir / "b" / f"{k}.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    for f in (hdir / "b").glob("*.json"):
+        if f.stem not in heiyo_files:   # BUCKETS を減らしたときの古いファイル
+            f.unlink()
+    (hdir / "index.html").write_text(
+        layout(HEIYO_TITLE, render_heiyo_page(heiyo, heiyo_stats), "../", dates, None, built_at, tools, side=False),
+        encoding="utf-8", newline="\n")
+
     (docs / "toolbox").mkdir(parents=True, exist_ok=True)
     (docs / "toolbox" / "index.html").write_text(
         layout(SITE_TITLE, render_toolbox(days, tools),
@@ -2394,7 +2665,7 @@ def build(root: Path) -> None:
         encoding="utf-8", newline="\n")
     print(f"site built: {len(days)} days, {len(search_rows)} entries, {len(tools)} tools, "
           f"IF {len((if_idx or {}).get('items') or [])}, 添付文書 {len((tenpu_idx or {}).get('items') or [])}, "
-          f"識別コード {len(shiki_rows)}, 副作用 {len(fuku_items)}, 薬理作用 {len(yakuri_items)}, 透析GL {len((touseki_idx or {}).get('items') or [])}, 術前休薬 {len(chuui_items["shujutsu"])}, 造影剤 {len(chuui_items["zouei"])}, 重篤副作用マニュアル {len((juutoku_idx or {}).get("items") or [])}, 供給状況 {len((kyokyu_idx or {}).get("items") or [])} -> {docs}")
+          f"識別コード {len(shiki_rows)}, 副作用 {len(fuku_items)}, 薬理作用 {len(yakuri_items)}, 透析GL {len((touseki_idx or {}).get('items') or [])}, 術前休薬 {len(chuui_items["shujutsu"])}, 造影剤 {len(chuui_items["zouei"])}, 重篤副作用マニュアル {len((juutoku_idx or {}).get("items") or [])}, 供給状況 {len((kyokyu_idx or {}).get("items") or [])}, 併用禁忌 {heiyo_stats.get("with_ci", 0)}/{len(heiyo_items)} -> {docs}")
 
 
 if __name__ == "__main__":

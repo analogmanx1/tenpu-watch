@@ -286,6 +286,25 @@ ICONS: dict[str, list[str]] = {
         ".kkkkkkkkkkkkkk.",
         "................",
     ],
+    # 併用禁忌チェック(2026-12-06 追加): 青と白のカプセルに、赤い禁止マーク(🚫)
+    "heiyo": [
+        "......rrrr......",
+        "....rrrrrrrr....",
+        "..rrrrr..rrrrr..",
+        "..rrr......rrr..",
+        ".rrrrr......rrr.",
+        ".rrkrrrkkkkkkrr.",
+        "rrrbbrrrwwwwwrrr",
+        "rrkbbbrrrwwwwkrr",
+        "rrkbbbbrrrwwwkrr",
+        "rrrbbbbbrrrwwrrr",
+        ".rrkkkkkkrrrkrr.",
+        ".rrr......rrrrr.",
+        "..rrr......rrr..",
+        "..rrrrr..rrrrr..",
+        "....rrrrrrrr....",
+        "......rrrr......",
+    ],
     # 蓄積率計算: 方眼の板に、上がって平らになる赤い線(オレンジの点線=定常状態)
     "accumulation": [
         "................",
