@@ -627,7 +627,11 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .ckg{margin:.4rem 0 .5rem;padding-left:.7rem;border-left:4px solid var(--line)}.ckg.yes{border-left-color:var(--imp)}.ckg.part{border-left-color:var(--f2)}
 .ckv{font-weight:700}.ckv.yes{color:var(--imp)}.ckv.part{color:var(--f2)}.ckv.no{color:var(--mut)}.ckg .small mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
 .cklab{font-size:.9rem;font-weight:700;margin-top:.2rem}#cqs{display:grid;gap:.35rem}
-.ckrow{display:flex;gap:.35rem;align-items:center}.ckrow .cqi{flex:1 1 auto;min-width:0}
+.ckrow{display:flex;gap:.35rem;align-items:center;position:relative}.ckrow .cqi{flex:1 1 auto;min-width:0}
+.cksug{position:absolute;top:100%;left:0;right:2.6rem;z-index:20;margin:.15rem 0 0;padding:.2rem 0;list-style:none;background:var(--bg);border:1px solid var(--acc);border-radius:.4rem;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:min(60vh,22rem);overflow-y:auto}
+.cksug[hidden]{display:none}.cksug li{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;min-height:var(--tap,2.2rem);box-sizing:border-box;cursor:pointer}
+.cksug li.on,.cksug li:hover{background:var(--card)}.cksug .sn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.cksug .sk{flex:0 0 auto;font-size:.75rem;color:var(--mut);border:1px solid var(--line);border-radius:.6rem;padding:0 .45rem}.cksug .sc{flex:0 0 auto;font-size:.8rem;color:var(--mut)}
 .ckdel{font:inherit;flex:0 0 auto;width:2.2rem;height:2.2rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--mut);cursor:pointer}
 .ckadd{font:inherit;font-size:.92rem;justify-self:start;padding:.35rem .9rem;border:1px dashed var(--acc);border-radius:.4rem;background:var(--bg);color:var(--acc);cursor:pointer}
 .ckp{display:block;padding:.25rem 0}.sjbr .ckp a{display:inline;padding:0;margin:0}
@@ -1250,14 +1254,65 @@ FUKU_JS = r"""
   (saved.length?saved:['']).forEach(v=>addBox(v));
   document.getElementById('cqadd').addEventListener('click',()=>addBox('',true));
   // Enter で次の欄へ(最後の欄なら欄を1つ足す)。日本語の変換を決めるEnterでは動かない
+  // ---- 薬の欄の候補。販売名は「錠・mg・「会社名」」などの前まで縮めて(例: アムロジピン)、成分名と一緒に出す ----
+  const FORM=/(OD|口腔内崩壊)?(錠|カプセル|散|細粒|顆粒|注|内用|シロップ|テープ|軟膏|クリーム|ゲル|ローション|点眼|点鼻|点耳|坐剤|吸入|液|パップ|パッチ|ゼリー|エキス|キット|配合|徐放|点滴|輸液)|\d|「|\(/;
+  const SUG_MAX=8;   // 一度に出す候補の数
+  let SUG=null;
+  function sugList(){
+    if(SUG) return SUG;
+    const m=new Map();
+    const put=(t,k,i)=>{ t=(t||'').normalize('NFKC').trim(); if(t.length<2) return; const n=norm(t); let x=m.get(n); if(!x){ x={t,k:'',_n:n,s:new Set()}; m.set(n,x); } if(k) x.k=k; x.s.add(i); };
+    items.forEach((e,i)=>{
+      const n=(e.n||'').normalize('NFKC'), j=n.search(FORM), b=j>0?n.slice(0,j):n;
+      put(b.length>=2?b:n,'',i); put(e.g,'成分',i);
+    });
+    SUG=[...m.values()]; SUG.forEach(x=>{ x.n=x.s.size; delete x.s; });
+    return SUG;
+  }
+  function sugFind(v){
+    const w=v.split(/\s+/).filter(Boolean).map(norm); if(!w.length) return [];
+    const k0=w[0], out=[];
+    for(const x of sugList()){ if(!w.every(k=>x._n.includes(k))) continue; x._s=x._n.startsWith(k0)?0:1; out.push(x); }
+    out.sort((a,b)=>a._s-b._s||b.n-a.n||a.t.length-b.t.length);
+    return out.slice(0,SUG_MAX);
+  }
+  let sugBox=null, sugIn=null, sugAt=-1, sugItems=[];
+  function sugClose(){ if(sugBox) sugBox.remove(); sugBox=null; sugIn=null; sugAt=-1; sugItems=[]; }
+  function sugShow(inp){
+    const v=inp.value.normalize('NFKC').trim();
+    const list=v?sugFind(v):[];
+    if(!list.length||(list.length===1&&list[0]._n===norm(v))){ sugClose(); return; }   // 選んだ名前そのものしか無ければ出さない
+    if(sugIn!==inp){ sugClose(); sugIn=inp; sugBox=document.createElement('ul'); sugBox.className='cksug'; sugBox.setAttribute('role','listbox'); inp.closest('.ckrow').appendChild(sugBox); }
+    sugItems=list; sugAt=-1;
+    sugBox.innerHTML=list.map((x,i)=>`<li role="option" data-i="${i}"><span class="sn">${esc(x.t)}</span>${x.k?`<span class="sk">${x.k}</span>`:''}<span class="sc">${x.n.toLocaleString()}製品</span></li>`).join('');
+  }
+  function sugPick(i){
+    const x=sugItems[i], inp=sugIn; if(!x||!inp) return;
+    inp.value=x.t; sugClose(); run();
+  }
+  cqs.addEventListener('input',ev=>{ if(ev.target.classList.contains('cqi')) sugShow(ev.target); });
+  cqs.addEventListener('mousedown',ev=>{ if(ev.target.closest('.cksug')) ev.preventDefault(); });   // 候補を押しても欄から外れないように
+  cqs.addEventListener('focusout',ev=>{ const t=ev.target; if(t===sugIn) setTimeout(()=>{ if(sugIn===t&&document.activeElement!==t) sugClose(); },150); });
   cqs.addEventListener('keydown',ev=>{
+    if(sugBox&&ev.target===sugIn&&!ev.isComposing&&ev.keyCode!==229){
+      if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+        ev.preventDefault(); const n=sugItems.length;
+        sugAt=ev.key==='ArrowDown'?(sugAt+1)%n:(sugAt<=0?n-1:sugAt-1);
+        [...sugBox.children].forEach((li,i)=>li.classList.toggle('on',i===sugAt));
+        sugBox.children[sugAt].scrollIntoView({block:'nearest'}); return;
+      }
+      if(ev.key==='Escape'){ sugClose(); return; }
+      if(ev.key==='Enter'&&sugAt>=0){ ev.preventDefault(); sugPick(sugAt); return; }
+    }
     if(ev.key!=='Enter'||ev.isComposing||ev.keyCode===229||!ev.target.classList.contains('cqi')) return;
-    ev.preventDefault();
+    ev.preventDefault(); sugClose();
     const r=ev.target.closest('.ckrow'), nx=r.nextElementSibling;
     if(nx) nx.querySelector('input').focus(); else if(ev.target.value.trim()) addBox('',true); else ce.focus();
   });
   cqs.addEventListener('click',ev=>{
+    const li=ev.target.closest('.cksug li'); if(li){ sugPick(+li.dataset.i); return; }
     const b=ev.target.closest('.ckdel'); if(!b) return;
+    sugClose();
     const r=b.closest('.ckrow');
     if(cqs.children.length>1) r.remove(); else r.querySelector('input').value='';
     run();
@@ -1440,7 +1495,7 @@ def render_fukusayo_page(store: dict | None, n_items: int) -> str:
 <b>1行に複数の副作用がまとめて書いてあるとき、頻度はその行全体のもの</b>です(探した副作用だけの頻度とは限りません。並び順は目安にして、必ず添付文書で確認してください)。</p>
 <p class="small" data-for="chk" hidden>いま飲んでいる薬(一般名・販売名)と気になる副作用を入れると、薬ごとに添付文書の「副作用」の章にその言葉が<b>書いてあるか</b>を出します。
 <span class="ckv yes">✅ 記載あり</span>=書いてある行を頻度の帯つきで表示、<span class="ckv part">🔶 一部の製品に記載あり</span>=同じ成分でも製品(錠剤とテープ剤・会社など)によって書いてあったり無かったり(「どの製品に書いてある?」で確認)、<span class="ckv no">➖ 記載なし</span>=その言葉が書いていない。
-薬は1つの欄に1つずつ入れます。「＋ 薬を追加」で欄が増え(Enterでも次の欄へ)、✕でその欄を消せます(入れた薬はこの端末にだけ覚えておきます)。<b>言葉の一致で探す</b>ので、見つからないときは言葉を短くしたり別の言い方(例: 肝障害/肝機能障害)も試してください。
+薬は1つの欄に1つずつ入れます。名前を途中まで打つと候補が出て、選ぶと欄に入ります。「＋ 薬を追加」で欄が増え(Enterでも次の欄へ)、✕でその欄を消せます(入れた薬はこの端末にだけ覚えておきます)。<b>言葉の一致で探す</b>ので、見つからないときは言葉を短くしたり別の言い方(例: 肝障害/肝機能障害)も試してください。
 <b>「記載なし」は「起きない」という意味ではありません。</b>見ているのは「副作用」の章だけです(飲み合わせ・ほかの章の注意は見ていません)。必ず添付文書で確認してください。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
