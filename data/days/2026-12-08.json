@@ -1,0 +1,428 @@
+{
+ "date": "2026-12-08",
+ "updates": [
+  {
+   "brand": "アイモビーグ皮下注70mgペン",
+   "company": "製造販売元／アムジェン株式会社",
+   "reason": "更新",
+   "packins_no": "1190406G1029_2_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1190406G1029_2_04/",
+   "fetched_at": "2026-12-08 06:31:19",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/112292_1190406G1029_2_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/112292_1190406G1029_2_04",
+   "meta": {
+    "packins_no": "1190406G1029_2_04",
+    "company_id": "112292",
+    "revision": {
+     "current": {
+      "ym": "2023-02",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2022-09",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "アイモビーグ皮下注70mgペン"
+    ],
+    "generic_name": "エレヌマブ（遺伝子組換え）",
+    "therapeutic_class": "ヒト抗CGRP受容体モノクローナル抗体製剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "トラスツズマブBS点滴静注用60mg「NK」／ト...",
+   "company": "製造販売元／セルトリオン・ヘルスケア・ジャパン株式会社 / 販売／日本化薬株式会社",
+   "reason": "更新",
+   "packins_no": "4291442D1033_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291442D1033_2_02/",
+   "fetched_at": "2026-12-08 06:31:23",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/381103_4291442D1033_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/381103_4291442D1033_2_02",
+   "meta": {
+    "packins_no": "4291442D1033_2_02",
+    "company_id": "381103",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2025-04",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "トラスツズマブBS点滴静注用60mg「NK」",
+     "トラスツズマブBS点滴静注用150mg「NK」"
+    ],
+    "generic_name": "トラスツズマブ（遺伝子組換え）［トラスツズマブ後続1］製剤",
+    "therapeutic_class": "抗HER2ヒト化モノクローナル抗体　抗悪性腫瘍剤 / HER2：Human Epidermal Growth Factor Receptor Type 2\n（ヒト上皮増殖因子受容体2型、別称：c-erbB-2） / HER2：Human Epidermal Growth Factor Receptor Type 2\n（ヒト上皮増殖因子受容体2型、別称：c-erbB-2）"
+   },
+   "revised": [
+    {
+     "path": [
+      "５.効能又は効果に関連する注意",
+      "〈がん化学療法後に増悪したHER2陽性の治癒切除不能な胆道癌（標準的治療が困難な場合に限る）〉",
+      "(1)"
+     ],
+     "text": "ツカチニブと併用する際の用法及び用量は、ツカチニブの電子添文を参照すること。"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "トラスツズマブBS点滴静注用150mg「CT」",
+   "company": "製造販売元／セルトリオン・ヘルスケア・ジャパン株式会社",
+   "reason": "更新",
+   "packins_no": "42914B9D2042_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/42914B9D2042_1_02/",
+   "fetched_at": "2026-12-08 06:31:27",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/381103_42914B9D2042_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/381103_42914B9D2042_1_02",
+   "meta": {
+    "packins_no": "42914B9D2042_1_02",
+    "company_id": "381103",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "トラスツズマブBS点滴静注用150mg「CT」"
+    ],
+    "generic_name": "トラスツズマブ（遺伝子組換え）［トラスツズマブ後続1］製剤",
+    "therapeutic_class": "抗HER2ヒト化モノクローナル抗体　抗悪性腫瘍剤 / HER2：Human Epidermal Growth Factor Receptor Type 2\n（ヒト上皮増殖因子受容体2型、別称：c-erbB-2） / HER2：Human Epidermal Growth Factor Receptor Type 2\n（ヒト上皮増殖因子受容体2型、別称：c-erbB-2）"
+   },
+   "revised": [
+    {
+     "path": [
+      "５.効能又は効果に関連する注意",
+      "〈がん化学療法後に増悪したHER2陽性の治癒切除不能な胆道癌（標準的治療が困難な場合に限る）〉",
+      "(1)"
+     ],
+     "text": "ツカチニブと併用する際の用法及び用量は、ツカチニブの電子添文を参照すること。"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "42914B9D2042_1_01",
+    "prev_fetched_at": "2026-09-29 22:34:03",
+    "prev_seen_date": "2026-09-29",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第2版"
+     },
+     {
+      "kind": "added",
+      "path": "５.効能又は効果に関連する注意 > 〈がん化学療法後に増悪したHER2陽性の治癒切除不能な胆道癌（標準的治療が困難な場合に限る）〉",
+      "before": null,
+      "after": "〈がん化学療法後に増悪したHER2陽性の治癒切除不能な胆道癌（標準的治療が困難な場合に限る）〉"
+     },
+     {
+      "kind": "added",
+      "path": "５.効能又は効果に関連する注意 > 〈がん化学療法後に増悪したHER2陽性の治癒切除不能な胆道癌（標準的治療が困難な場合に限る）〉 > (1)",
+      "before": null,
+      "after": "ツカチニブと併用する際の用法及び用量は、ツカチニブの電子添文を参照すること。"
+     },
+     {
+      "kind": "changed",
+      "path": "１１.副作用 > １１.１ 重大な副作用 > Infusion reaction（頻度不明）",
+      "before": "本剤投与中又は投与開始後24時間以内に多くあらわれるInfusion reaction（症状：発熱、悪寒、悪心、嘔吐、疼痛、頭痛、咳嗽、めまい、発疹、無力症等）が約40%の患者において報告されている（HER2過剰発現が確認された転移性乳癌の承認時）。これらの症状は、通常軽度～中等度で主に本剤の初回投与時にあらわれやすい。\nまた、Infusion reactionのうち、ショック、アナフィラキシー、肺障害等の重篤な副作用（気管支痙攣、重度の血圧低下、急性呼吸促迫症候群、頻脈、顔面浮腫、眩暈、耳鳴、呼吸困難、喘息、喘鳴、血管浮腫、咽頭浮腫、呼吸不全、非心原性肺浮腫、胸水、低酸素症等）が発現し死亡に至った例が報告されている。本剤投与中にこれらの異常が認められた場合には直ちに投与を中止すること。なお、このような症状があらわれた患者において再投与の可否を判断する基準は確立していない。\n異常が認められた場合には、適切な処置（酸素吸入、β-アゴニスト・副腎皮質ホルモン剤、解熱鎮痛剤、抗ヒスタミン剤の投与等）を行うとともに症状が回復するまで患者の状態を十分に観察すること。,,",
+      "after": "本剤投与中又は投与開始後24時間以内に多くあらわれるInfusion reaction（症状：発熱、悪寒、悪心、嘔吐、疼痛、頭痛、咳嗽、めまい、発疹、無力症等）が約40%の患者において報告されている（HER2過剰発現が確認された転移性乳癌の承認時）。これらの症状は、通常軽度～中等度で主に本剤の初回投与時にあらわれやすい。\nまた、Infusion reactionのうち、ショック、アナフィラキシー、肺障害等の重篤な副作用（気管支痙攣、重度の血圧低下、急性呼吸促迫症候群、頻脈、顔面浮腫、眩暈、耳鳴、呼吸困難、喘息、喘鳴、血管性浮腫、咽頭浮腫、呼吸不全、非心原性肺浮腫、胸水、低酸素症等）が発現し死亡に至った例が報告されている。本剤投与中にこれらの異常が認められた場合には直ちに投与を中止すること。なお、このような症状があらわれた患者において再投与の可否を判断する基準は確立していない。\n異常が認められた場合には、適切な処置（酸素吸入、β-アゴニスト・副腎皮質ホルモン剤、解熱鎮痛剤、抗ヒスタミン剤の投与等）を行うとともに症状が回復するまで患者の状態を十分に観察すること。,,"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ヴァンフリタ錠17.7mg／ヴァンフリタ錠26.5m...",
+   "company": "製造販売元／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "4291060F1021_1_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291060F1021_1_08/",
+   "fetched_at": "2026-12-08 06:32:49",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430574_4291060F1021_1_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430574_4291060F1021_1_08",
+   "meta": {
+    "packins_no": "4291060F1021_1_08",
+    "company_id": "430574",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第7版"
+     },
+     "previous": {
+      "ym": "2025-06",
+      "ver": "第6版"
+     }
+    },
+    "brands": [
+     "ヴァンフリタ錠17.7mg",
+     "ヴァンフリタ錠26.5mg"
+    ],
+    "generic_name": "キザルチニブ塩酸塩錠",
+    "therapeutic_class": "抗悪性腫瘍剤/FLT3阻害剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "BCRPの基質となる薬剤"
+    },
+    {
+     "path": [
+      "ロスバスタチン、サラゾスルファピリジン"
+     ],
+     "text": "ロスバスタチン、サラゾスルファピリジン"
+    },
+    {
+     "path": [
+      "その他の薬剤",
+      "ルフィナミド"
+     ],
+     "text": "ルフィナミド"
+    },
+    {
+     "path": [],
+     "text": "社内資料：PBPKを用いたQuizartinibのBCRP阻害によるDDI予測"
+    },
+    {
+     "path": [],
+     "text": "社内資料：ルフィナミドとの薬物相互作用試験"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "セレコキシブ錠100mg「ケミファ」／セレコ...",
+   "company": "製造販売元／日本ケミファ株式会社",
+   "reason": "更新",
+   "packins_no": "1149037F1100_1_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1149037F1100_1_06/",
+   "fetched_at": "2026-12-08 06:32:54",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530213_1149037F1100_1_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530213_1149037F1100_1_06",
+   "meta": {
+    "packins_no": "1149037F1100_1_06",
+    "company_id": "530213",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "セレコキシブ錠100mg「ケミファ」",
+     "セレコキシブ錠200mg「ケミファ」"
+    ],
+    "generic_name": "セレコキシブ錠",
+    "therapeutic_class": "非ステロイド性消炎・鎮痛剤（COX-2選択的阻害剤）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "セレコキシブ錠"
+    },
+    {
+     "path": [],
+     "text": "セレコキシブ錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "セレコキシブ錠100mg「ケミファ」／セレコ...",
+   "company": "製造販売元／日本ケミファ株式会社 / 販売元／日本薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "1149037F1100_2_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1149037F1100_2_06/",
+   "fetched_at": "2026-12-08 06:32:58",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530213_1149037F1100_2_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530213_1149037F1100_2_06",
+   "meta": {
+    "packins_no": "1149037F1100_2_06",
+    "company_id": "530213",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "セレコキシブ錠100mg「ケミファ」",
+     "セレコキシブ錠200mg「ケミファ」"
+    ],
+    "generic_name": "セレコキシブ錠",
+    "therapeutic_class": "非ステロイド性消炎・鎮痛剤（COX-2選択的阻害剤）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "セレコキシブ錠"
+    },
+    {
+     "path": [],
+     "text": "セレコキシブ錠"
+    },
+    {
+     "path": [],
+     "text": "日本薬品工業株式会社　学術安全管理部\n/日本ケミファグループ　くすり相談室"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ブロナンセリン錠2mg「YD」／ブロナンセリ...",
+   "company": "製造販売元／陽進堂ホールディングス株式会社",
+   "reason": "更新",
+   "packins_no": "1179048F1060_1_15",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179048F1060_1_15/",
+   "fetched_at": "2026-12-08 06:33:01",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/830001_1179048F1060_1_15",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/830001_1179048F1060_1_15",
+   "meta": {
+    "packins_no": "1179048F1060_1_15",
+    "company_id": "830001",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第8版"
+     },
+     "previous": {
+      "ym": "2026-09",
+      "ver": "第7版"
+     }
+    },
+    "brands": [
+     "ブロナンセリン錠2mg「YD」",
+     "ブロナンセリン錠4mg「YD」",
+     "ブロナンセリン錠8mg「YD」"
+    ],
+    "generic_name": "ブロナンセリン錠",
+    "therapeutic_class": "抗精神病剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "ブロナンセリン錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "ブロナンセリン錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "ブロナンセリン錠"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "1179048F1060_1_14",
+    "prev_fetched_at": "2026-09-11 18:14:24",
+    "prev_seen_date": "2026-09-10",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第8版"
+     },
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第6版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "キ.基準名",
+      "before": null,
+      "after": "ブロナンセリン錠"
+     },
+     {
+      "kind": "added",
+      "path": "キ.基準名",
+      "before": null,
+      "after": "ブロナンセリン錠"
+     },
+     {
+      "kind": "added",
+      "path": "キ.基準名",
+      "before": null,
+      "after": "ブロナンセリン錠"
+     },
+     {
+      "kind": "changed",
+      "path": "１９.有効成分に関する理化学的知見",
+      "before": "2-(4-Ethyl-1-piperazinyl)-4-(4-fluorophenyl)-5,6,7,8,9,10-hexahydrocycloocta[b]pyridine",
+      "after": "2-(4-Ethylpiperazin-1-yl)-4-(4-fluorophenyl)-5,6,7,8,9,10-hexahydrocycloocta[b]pyridine"
+     },
+     {
+      "kind": "changed",
+      "path": "１９.有効成分に関する理化学的知見",
+      "before": "白色の結晶性の粉末である。",
+      "after": "白色の結晶又は結晶性の粉末である。"
+     },
+     {
+      "kind": "changed",
+      "path": "１９.有効成分に関する理化学的知見",
+      "before": "酢酸(100)に溶けやすく、メタノール又はエタノール(99.5)にやや溶けにくく、水にほとんど溶けない。",
+      "after": "メタノール又はエタノール(99.5)にやや溶けにくく、水にほとんど溶けない。"
+     }
+    ]
+   }
+  }
+ ],
+ "deletes": [
+  {
+   "brand": "メサラジン徐放錠250mg「日医工P」／メサラジン徐放錠500mg「日医工P」",
+   "company": "製造販売元／日医工ファーマ株式会社 / 販売元／日医工株式会社",
+   "reason": "承継のため",
+   "yj_hint": "2399009F1181_2_05"
+  },
+  {
+   "brand": "コミナティ筋注6ヵ月～4歳用3人用（旧製品：2025/2026シーズン用）",
+   "company": "製造販売元／ファイザー株式会社 / 技術提携／BIONTECH",
+   "reason": "ー",
+   "yj_hint": "631341DH1023_3_01"
+  }
+ ],
+ "created_at": "2026-12-08 06:31:19",
+ "updated_at": "2026-12-08 06:33:06",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
