@@ -33,8 +33,8 @@ import fukusayo_index  # noqa: E402  (読み書き・中身の番号の作り方
 JST = timezone(timedelta(hours=9))
 NS = pmda_watch.NS
 OUT_NAME = "heiyo_index.json"
-DATA_VERSION = 1            # 抜き出し方・記録の形式。変えたら上げる(全文書を写しから読み直す=数分)
-TEXT_MAX = 600              # 1つの欄の長さの上限(まれに表の中に長い説明があるため)
+DATA_VERSION = 2            # 抜き出し方・記録の形式。変えたら上げる(全文書を写しから読み直す=数分)
+# 欄の文字は途中で切らない(版1は600字で切っていて、ミニリンメルトの相手の薬の最後の数剤が落ち「記載なし」になっていた。2026-12-08)
 
 
 def log(msg: str) -> None:
@@ -88,12 +88,12 @@ def extract(xml_text: str) -> dict | None:
                 elif tag == "MechanismAndRiskFactors":
                     mech = _ja(part)
             if name or clin:
-                rows.append([name[:TEXT_MAX], clin[:TEXT_MAX], mech[:TEXT_MAX]])
+                rows.append([name, clin, mech])
         if not drugs:
             # 表になっていない書き方(古い記載要領の文書など)。本文をそのまま持つ
             t = _ja(sec)
             if t:
-                free.append(t[:TEXT_MAX * 3])
+                free.append(t)
     if not rows and not free:
         return None
     out: dict = {"r": rows}
