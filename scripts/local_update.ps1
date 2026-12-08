@@ -96,8 +96,17 @@ function Clear-StaleLock {
 # --- 取り込み本体 ---
 Clear-StaleLock      # 古い空のロックが残っていたら、まず片づける
 Resolve-StuckMerge   # 前回の実行が衝突で止まっていたら、まず片付ける
-$pullRc = Step "git pull" { git pull --no-rebase origin main }
-Resolve-StuckMerge   # いまのpullが衝突したら、その場で片付ける
+# 受け取り(git pull)は、失敗したら少し待ってやり直す(2026-12-09。つまずき帳#22)。
+# 別のプログラムの git fetch と同じ瞬間に重なると1回だけ失敗する。そのまま進むと古い一覧で添付文書を読むことになり、
+# あとから入った新しい一覧のぶん(12/8は65件)が、次の回まで「未取得」のまま公開されてしまう
+$PullTries = 3        # 受け取りを試す回数(最初の1回を含む)
+$PullWaitSec = 20     # やり直すまでに待つ秒数
+for ($i = 1; $i -le $PullTries; $i++) {
+  $pullRc = Step "git pull ($i/$PullTries)" { git pull --no-rebase origin main }
+  Resolve-StuckMerge   # いまのpullが衝突したら、その場で片付ける
+  if ($pullRc -eq 0) { break }
+  if ($i -lt $PullTries) { Say "git pull に失敗(exit $pullRc)。$PullWaitSec 秒待ってやり直します"; Start-Sleep -Seconds $PullWaitSec }
+}
 if ($pullRc -ne 0) { Say "!! git pull に失敗(exit $pullRc)。このあと取得は続け、push のときにもう一度取り込みを試します" }
 $rc = Step "python src/run.py (取得+識別コード差分+サイト生成)" { python src/run.py --shikibetsu }
 if ($rc -ne 0) { Say "!! run.py が異常終了 (exit $rc)。今回はコミットせず終了(次回やり直し)"; exit $rc }
