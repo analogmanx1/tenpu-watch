@@ -22,6 +22,9 @@ const row = (label, groups) => [label, '', '', groups];
 const noMatch = row('架空成分C', [[[2]]]);
 const positive = row('架空成分B', [[[1]]]);
 const groupOnly = row('架空作用群', []);
+const mixed = row('架空作用群（架空成分C等）', [[[2]]]);
+const mixedNado = row('架空成分Cなどの架空作用群', [[[2]]]);
+const mixedPositive = row('架空作用群（架空成分B等）', [[[1]]]);
 function node() {
   const children = [], parts = {};
   return { children, dataset: {}, value: '', innerHTML: '', textContent: '',
@@ -68,3 +71,8 @@ test('free text requires manual review', () => check({ ...A, h: hash }, B, { r: 
 test('missing ingredient keys prevent ruling out a match', () => check({ ...A, h: hash }, { ...B, k: [] }, { r: [noMatch] }, [0, 1, 0], '照合に使う成分を特定できない'));
 test('confirmed result wins over uncertainty in the other direction', () => check({ ...A, h: hash }, { ...B, h: null }, { r: [positive] }, [1, 0, 0], '別途確認が必要な箇所'));
 test('confirmed result wins over an unresolved class row', () => check({ ...A, h: hash }, B, { r: [positive, groupOnly] }, [1, 0, 0], '別途確認が必要な箇所'));
+const etc = '「等」「など」で相手の薬が省略された行あり';
+test('a named row ending in 等 cannot rule out other drugs of the class', () => check({ ...A, h: hash }, B, { r: [mixed] }, [0, 1, 0], etc));
+test('a named row with など cannot rule out other drugs of the class', () => check({ ...A, h: hash }, B, { r: [mixedNado, noMatch] }, [0, 1, 0], etc));
+test('an open-ended row is also caught from the second drug', () => check(A, { ...B, h: hash }, { r: [mixed] }, [0, 1, 0], etc));
+test('confirmed result wins when the matching row itself is open-ended', () => check({ ...A, h: hash }, B, { r: [mixedPositive] }, [1, 0, 0], '別途確認が必要な箇所'));

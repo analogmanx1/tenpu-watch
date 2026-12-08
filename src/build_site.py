@@ -1836,6 +1836,8 @@ HEIYO_JS = r"""
 
   // ---- 判定 ----
   const hitRow=(g,K)=>(g||[]).some(alts=>alts.some(a=>a.length&&a.every(i=>K.has(i))));
+  // 目で確かめる行: 名前で照合できない行と、名前は照合できても「β刺激薬(ベネトリン等)」のように相手が省略されている行
+  const noName=r=>!(r[3]||[]).length, etcRow=r=>!noName(r)&&/等|など/.test(r[0]);
   function mark(text,K){
     // 相手の薬の欄の中で、もう一方の薬の成分名に色を付ける(なぜ当たったかが分かるように)
     let h=br(text);
@@ -1874,7 +1876,8 @@ HEIYO_JS = r"""
         if(!d||!Array.isArray(d.r)){ issues.push({e:X, reason:'併用禁忌データを読み込めない'}); continue; }
         const rs=d.r.filter(r=>hitRow(r[3],Y._k));
         if(rs.length) found.push({X,Y,rs});
-        if(d.x||d.r.some(r=>!(r[3]||[]).length)) issues.push({e:X, reason:'自動照合できない行・本文あり'});
+        if(d.x||d.r.some(noName)) issues.push({e:X, reason:'自動照合できない行・本文あり'});
+        if(d.r.some(etcRow)) issues.push({e:X, reason:'「等」「など」で相手の薬が省略された行あり'});
         if(d.r.length&&!Y._k.size) issues.push({e:Y, reason:'照合に使う成分を特定できない'});
       }
       (found.length?pairs:issues.length?pending:nohit).push({A,B,found,issues});
@@ -1900,8 +1903,9 @@ HEIYO_JS = r"""
       if(!e.h) return t+`<p class="small">この薬の添付文書は未取得です。原文で確認してください。</p><p class="small">出典: ${pdf(e)}</p></div>`;
       const d=bodies.get(e.h);
       if(!d||!Array.isArray(d.r)) return t+`<p class="err">併用禁忌データを読み込めませんでした。原文で確認してください。</p><p class="small">出典: ${pdf(e)}</p></div>`;
-      const rs=d.r, free=rs.filter(r=>!(r[3]||[]).length);
+      const rs=d.r, free=rs.filter(noName), etc=rs.filter(etcRow);
       if(free.length||d.x) t+=`<details class="more hyfree" open><summary>👀 名前で照合できなかった行 ${free.length+(d.x?1:0)}件(目で確かめてください)</summary><p class="small">「骨髄抑制を起こす薬剤」のように分類で書かれた相手や、いまは販売されていない薬の名前など。ほかの薬が当てはまらないか確認してください。</p>${free.map(r=>rowHtml(r)).join('')}${d.x?`<div class="hyr"><div class="hyn"><span class="hylb">表になっていない記載</span>${br(d.x)}</div></div>`:''}</details>`;
+      if(etc.length) t+=`<details class="more hyfree" open><summary>👀 「等」「など」で相手の薬が省略された行 ${etc.length}件(目で確かめてください)</summary><p class="small">「β刺激薬(ベネトリン等)」のように、書かれていない薬も相手に含まれる行です。ほかの薬が当てはまらないか確認してください。</p>${etc.map(r=>rowHtml(r)).join('')}</details>`;
       t+=`<details class="more"><summary>この薬の併用禁忌をすべて見る(${rs.length}行)</summary>${rs.map(r=>rowHtml(r)).join('')}</details>`;
       return t+`<p class="small">出典: ${pdf(e)}</p></div>`;
     }).join('');
@@ -1927,8 +1931,8 @@ def render_heiyo_page(store: dict | None, stats: dict | None) -> str:
 </div>
 <details class="help" open><summary>使い方</summary><p class="small">薬の名前(一般名・販売名・会社名。スペースで区切って絞り込み)を入れると候補が出ます。<b>候補をクリック(またはEnter)で、その欄に確定</b>します。確定すると次の欄が出ます。✕でその欄を消せます(選んだ薬はこの端末にだけ覚えておきます)。
 薬が2つ以上そろうと、すべての組み合わせについて、<b>どちらかの添付文書の「併用禁忌」に、もう一方の成分の名前が書いてあるか</b>を出します。</p>
-<p class="small"><b class="hyng">「自動照合では一致なし」は「一緒に使っても安全」という意味ではありません。</b>自動照合の対象は、取得済みの添付文書の「10.1 併用禁忌」の表だけです（併用注意・ほかの章は対象外）。添付文書を読めない場合や、表に自動照合できない行・表になっていない記載がある場合は「未確認・要目視」に分けます。
-名前の突き合わせは機械的なので、「CYP3A4を強く阻害する薬剤」のような<b>分類での書き方は照合できません</b>。下の「💊 薬ごとの併用禁忌」の「👀 名前で照合できなかった行」も確認してください。<b>必ず最新の添付文書で確認してください。</b></p></details>
+<p class="small"><b class="hyng">「自動照合では一致なし」は「一緒に使っても安全」という意味ではありません。</b>自動照合の対象は、取得済みの添付文書の「10.1 併用禁忌」の表だけです（併用注意・ほかの章は対象外）。添付文書を読めない場合や、表に自動照合できない行・「等」「など」で相手の薬が省略された行・表になっていない記載がある場合は「未確認・要目視」に分けます。
+名前の突き合わせは機械的なので、「CYP3A4を強く阻害する薬剤」のような<b>分類での書き方は照合できません</b>。下の「💊 薬ごとの併用禁忌」の「👀」の行も確認してください。<b>必ず最新の添付文書で確認してください。</b></p></details>
 <p class="small" id="cnt"></p>
 <div id="res"></div>
 <p class="small" id="ifmeta">{esc(note)}。元データは<a href="{TENPULIST_URL}" target="_blank" rel="noopener">PMDAの添付文書 ↗</a>の「10.1 併用禁忌」の表(自宅PCの自動更新が、改版された添付文書を毎日確認して差し替えます)。
