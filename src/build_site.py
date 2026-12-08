@@ -1729,7 +1729,10 @@ HEIYO_JS = r"""
   const files={};
   function body(h){
     const k=String(parseInt(h.slice(0,2),16)%NB).padStart(2,'0');
-    if(!files[k]) files[k]=fetch('b/'+k+'.json').then(r=>r.json());
+    if(!files[k]) files[k]=fetch('b/'+k+'.json').then(r=>{
+      if(!r.ok) throw new Error('添付文書データの読込失敗');
+      return r.json();
+    });
     return files[k].then(d=>d[h]);
   }
 
@@ -1855,40 +1858,49 @@ HEIYO_JS = r"""
     const warn=loose?`(候補から選んでいない欄が${loose}つあります。候補をクリックして確定してください)`:'';
     if(sel.length<1){ cnt.textContent='調べたい薬の名前を入れて、出てきた候補から選んでください'+warn; res.innerHTML=''; return; }
     cnt.textContent='確認中…';
+    res.innerHTML='';
     const bodies=new Map();
     for(const e of sel){
       if(e.h&&!bodies.has(e.h)){ try{ bodies.set(e.h,await body(e.h)); }catch(err){ bodies.set(e.h,null); } }
     }
     if(s!==seq) return;
-    const pairs=[], nohit=[];
+    const pairs=[], nohit=[], pending=[];
     for(let a=0;a<sel.length;a++) for(let b=a+1;b<sel.length;b++){
-      const A=sel[a], B=sel[b], found=[];
+      const A=sel[a], B=sel[b], found=[], issues=[];
       for(const [X,Y] of [[A,B],[B,A]]){
-        const d=X.h&&bodies.get(X.h);
-        const rs=d?(d.r||[]).filter(r=>hitRow(r[3],Y._k)):[];
+        if(X.h==='') continue; // 確認済み：索引に10.1の記載なし
+        if(!X.h){ issues.push({e:X, reason:'添付文書が未取得'}); continue; }
+        const d=bodies.get(X.h);
+        if(!d||!Array.isArray(d.r)){ issues.push({e:X, reason:'併用禁忌データを読み込めない'}); continue; }
+        const rs=d.r.filter(r=>hitRow(r[3],Y._k));
         if(rs.length) found.push({X,Y,rs});
+        if(d.x||d.r.some(r=>!(r[3]||[]).length)) issues.push({e:X, reason:'自動照合できない行・本文あり'});
+        if(d.r.length&&!Y._k.size) issues.push({e:Y, reason:'照合に使う成分を特定できない'});
       }
-      (found.length?pairs:nohit).push({A,B,found});
+      (found.length?pairs:issues.length?pending:nohit).push({A,B,found,issues});
     }
     const nPair=sel.length*(sel.length-1)/2;
     cnt.innerHTML=sel.length<2
       ? '薬をもう1つ以上選ぶと、組み合わせを確認します'+esc(warn)
-      : `${sel.length}種類の薬・${nPair}通りの組み合わせを確認しました: `
-        +(pairs.length?`<b class="hyng">🚫 併用禁忌の記載あり ${pairs.length}組</b>`:'<b>🚫 併用禁忌の記載あり 0組</b>')+` ・➖ 記載なし ${nohit.length}組`+esc(warn);
+      : `${sel.length}種類の薬・${nPair}通りの組み合わせ: `
+        +(pairs.length?`<b class="hyng">🚫 併用禁忌の記載あり ${pairs.length}組</b>`:'<b>🚫 併用禁忌の記載あり 0組</b>')+` ・👀 未確認・要目視 ${pending.length}組 ・➖ 自動照合では一致なし（10.1のみ） ${nohit.length}組`+esc(warn);
+    const issueList=p=>`<ul>${p.issues.map(i=>`<li>${esc(i.e.n)}：${esc(i.reason)}（${pdf(i.e)}）</li>`).join('')}</ul>`;
     let h='';
     h+=pairs.map(p=>`<div class="hyhit"><div class="hyh">🚫 <b>${esc(p.A.n)}</b> × <b>${esc(p.B.n)}</b></div>`
       +p.found.map(f=>`<div class="hysrc">📕 <b>${esc(f.X.n)}</b> の添付文書の「併用禁忌」に、${esc(f.Y.g||f.Y.n)} の記載があります</div>`
         +f.rs.map(r=>rowHtml(r,f.Y._k)).join('')+`<p class="small">出典: ${pdf(f.X)}</p>`).join('')
+      +(p.issues.length?`<details class="more hyfree"><summary>👀 別途確認が必要な箇所</summary>${issueList(p)}</details>`:'')
       +'</div>').join('');
-    if(nohit.length) h+=`<details class="more hyno"><summary>➖ 併用禁忌の記載なし ${nohit.length}組</summary><ul>${nohit.map(p=>`<li>${esc(p.A.n)} × ${esc(p.B.n)}</li>`).join('')}</ul></details>`;
+    if(pending.length) h+=`<details class="more hyfree" open><summary>👀 未確認・要目視 ${pending.length}組</summary><ul>${pending.map(p=>`<li><b>${esc(p.A.n)} × ${esc(p.B.n)}</b>${issueList(p)}</li>`).join('')}</ul></details>`;
+    if(nohit.length) h+=`<details class="more hyno"><summary>➖ 自動照合では一致なし（10.1のみ） ${nohit.length}組</summary><ul>${nohit.map(p=>`<li>${esc(p.A.n)} × ${esc(p.B.n)}</li>`).join('')}</ul></details>`;
     // 薬ごとの併用禁忌(名前で照合できない行=分類で書かれた行などは、ここで目で確かめてもらう)
     h+='<h2 class="hy2">💊 薬ごとの併用禁忌</h2>'+sel.map(e=>{
       let t=`<div class="ckdrug"><div class="ckh">💊 ${esc(e.n)}</div><div class="small">${esc(e.g)} ｜ ${esc(co(e.c))}</div>`;
-      if(e.h===null) return t+'<p class="small">この薬の添付文書はまだ読み込めていません(毎日の自動更新で順次読み込みます)。ほかの薬の添付文書の側からは確認しています。</p></div>';
-      if(!e.h) return t+`<p class="small">添付文書に「併用禁忌」の記載はありません。</p><p class="small">出典: ${pdf(e)}</p></div>`;
+      if(e.h==='') return t+`<p class="small">取得済みのデータでは、10.1の記載は見つかっていません。</p><p class="small">出典: ${pdf(e)}</p></div>`;
+      if(!e.h) return t+`<p class="small">この薬の添付文書は未取得です。原文で確認してください。</p><p class="small">出典: ${pdf(e)}</p></div>`;
       const d=bodies.get(e.h);
-      if(!d) return t+'<p class="err">読み込めませんでした。時間をおいて開き直してください。</p></div>';
-      const rs=d.r||[], free=rs.filter(r=>!(r[3]||[]).length);
+      if(!d||!Array.isArray(d.r)) return t+`<p class="err">併用禁忌データを読み込めませんでした。原文で確認してください。</p><p class="small">出典: ${pdf(e)}</p></div>`;
+      const rs=d.r, free=rs.filter(r=>!(r[3]||[]).length);
       if(free.length||d.x) t+=`<details class="more hyfree" open><summary>👀 名前で照合できなかった行 ${free.length+(d.x?1:0)}件(目で確かめてください)</summary><p class="small">「骨髄抑制を起こす薬剤」のように分類で書かれた相手や、いまは販売されていない薬の名前など。ほかの薬が当てはまらないか確認してください。</p>${free.map(r=>rowHtml(r)).join('')}${d.x?`<div class="hyr"><div class="hyn"><span class="hylb">表になっていない記載</span>${br(d.x)}</div></div>`:''}</details>`;
       t+=`<details class="more"><summary>この薬の併用禁忌をすべて見る(${rs.length}行)</summary>${rs.map(r=>rowHtml(r)).join('')}</details>`;
       return t+`<p class="small">出典: ${pdf(e)}</p></div>`;
@@ -1915,7 +1927,7 @@ def render_heiyo_page(store: dict | None, stats: dict | None) -> str:
 </div>
 <details class="help" open><summary>使い方</summary><p class="small">薬の名前(一般名・販売名・会社名。スペースで区切って絞り込み)を入れると候補が出ます。<b>候補をクリック(またはEnter)で、その欄に確定</b>します。確定すると次の欄が出ます。✕でその欄を消せます(選んだ薬はこの端末にだけ覚えておきます)。
 薬が2つ以上そろうと、すべての組み合わせについて、<b>どちらかの添付文書の「併用禁忌」に、もう一方の成分の名前が書いてあるか</b>を出します。</p>
-<p class="small"><b class="hyng">「記載なし」は「一緒に使っても安全」という意味ではありません。</b>見ているのは添付文書の「10.1 併用禁忌」の表だけです(併用注意・ほかの章は見ていません)。
+<p class="small"><b class="hyng">「自動照合では一致なし」は「一緒に使っても安全」という意味ではありません。</b>自動照合の対象は、取得済みの添付文書の「10.1 併用禁忌」の表だけです（併用注意・ほかの章は対象外）。添付文書を読めない場合や、表に自動照合できない行・表になっていない記載がある場合は「未確認・要目視」に分けます。
 名前の突き合わせは機械的なので、「CYP3A4を強く阻害する薬剤」のような<b>分類での書き方は照合できません</b>。下の「💊 薬ごとの併用禁忌」の「👀 名前で照合できなかった行」も確認してください。<b>必ず最新の添付文書で確認してください。</b></p></details>
 <p class="small" id="cnt"></p>
 <div id="res"></div>
