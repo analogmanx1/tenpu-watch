@@ -88,7 +88,7 @@ table.br td{padding:.2rem .6rem;border-bottom:1px solid var(--line)}table.br td:
     const $=id=>document.getElementById(id);
     const ids=['mw','pb','ue','vd'];
     // 全角→半角の自動変換(入力ミス防止)
-    function norm(s){return s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[．。]/g,'.').replace(/[，、,]/g,'').replace(/\s+/g,'');}
+    function norm(s){return s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/．/g,'.').trim();}
     function read(id){
       const raw=norm($(id).value);
       if(raw==='') return {st:'empty'};
@@ -106,7 +106,7 @@ table.br td{padding:.2rem .6rem;border-bottom:1px solid var(--line)}table.br td:
       ids.forEach(id=>{
         const x=r[id];
         if(x.st==='empty'){hint(id,'');ok=false;return;}
-        if(x.st==='nan'){hint(id,'数字だけを入力してください',true);ok=false;return;}
+        if(x.st==='nan'){hint(id,'小数点は「.」を使い、カンマや数字の途中の空白は入れないでください',true);ok=false;return;}
         if((id==='mw'||id==='vd')&&x.v<=0){hint(id,'0より大きい数字を入力してください',true);ok=false;return;}
         if((id==='pb'||id==='ue')&&x.v>100){hint(id,'100%を超えています。入力を確認してください',true);ok=false;return;}
         hint(id,'');
