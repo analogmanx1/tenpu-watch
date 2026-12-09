@@ -114,6 +114,13 @@ def fmt_date(d: str) -> str:
     return f"{y}年{int(m)}月{int(dd)}日({wd})"
 
 
+def fmt_date_short(d: str) -> str:
+    """「最近の日付」の一覧用の短い形(12/9(水))。2026-12-09 指示: スマホで一覧が長くならないように"""
+    y, m, dd = d.split("-")
+    wd = WEEKDAYS[datetime(int(y), int(m), int(dd)).weekday()]
+    return f"{int(m)}/{int(dd)}({wd})"
+
+
 def nl2br(s: str) -> str:
     return esc(s).replace("\n", "<br>")
 
@@ -315,7 +322,7 @@ def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | 
            built_at: str, tools: list[dict], side: bool = True) -> str:
     """rel: このページから docs/ ルートへの相対パス('' / '../' / '../../')"""
     nav = "".join(
-        f'<li><a href="{rel}watch/days/{d}.html"{" class=\"cur\"" if d == current else ""}>{fmt_date(d)}</a></li>'
+        f'<li><a href="{rel}watch/days/{d}.html"{" class=\"cur\"" if d == current else ""} title="{fmt_date(d)}">{fmt_date_short(d)}</a></li>'
         for d in nav_days[:14]
     )
     aside = f"""<aside class="side">
@@ -681,7 +688,7 @@ details.yk>summary::after{content:" ▾"}details.yk[open]>summary::after{content
 /* ---- スマホ表示(幅 __MOBILE__px 以下。build_site.py の MOBILE_MAX)。上の基本ルールを上書きするので必ず最後に置く ---- */
 @media (max-width:__MOBILE__px){
 .wrap{flex-direction:column;padding:.7rem .8rem;gap:.8rem}
-.main{order:1}.side{flex:none;order:2;border-top:1px solid var(--line);padding-top:.6rem}   /* 「最近の日付」は本文の下へ */
+.main{order:2}.side{flex:none;order:1;border-bottom:1px solid var(--line);padding-bottom:.6rem}   /* 「最近の日付」は本文の上へ(2026-12-09 指示。更新が多い日にスクロールしなくて済むように) */
 .daylist{display:flex;flex-wrap:wrap;gap:.3rem .9rem}.daylist li a{display:inline-block;padding:.25rem 0}
 h1{font-size:1.35rem}h2{font-size:1.15rem;margin-top:1.5rem}
 .top{padding:.5rem .8rem;gap:.4rem .8rem}
