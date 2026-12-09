@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-10",
+ "updates": [
+  {
+   "brand": "ウィフガート点滴静注400mg",
+   "company": "製造販売元／アルジェニクスジャパン株式会社",
+   "reason": "更新",
+   "packins_no": "6399430A1029_1_09",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6399430A1029_1_09/",
+   "fetched_at": "2026-12-10 06:30:24",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/113014_6399430A1029_1_09",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/113014_6399430A1029_1_09",
+   "meta": {
+    "packins_no": "6399430A1029_1_09",
+    "company_id": "113014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第11版"
+     },
+     "previous": {
+      "ym": "2025-10",
+      "ver": "第10版"
+     }
+    },
+    "brands": [
+     "ウィフガート点滴静注400mg"
+    ],
+    "generic_name": "エフガルチギモド　アルファ（遺伝子組換え）点滴静注製剤\nEfgartigimod Alfa (Genetical Recombination)",
+    "therapeutic_class": "抗FcRn抗体フラグメント製剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "150-8510　東京都渋谷区渋谷二丁目21番1号"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都渋谷区渋谷二丁目21番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ヒフデュラ配合皮下注",
+   "company": "製造販売元／アルジェニクスジャパン株式会社",
+   "reason": "更新",
+   "packins_no": "6399501A1020_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6399501A1020_1_04/",
+   "fetched_at": "2026-12-10 06:30:26",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/113014_6399501A1020_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/113014_6399501A1020_1_04",
+   "meta": {
+    "packins_no": "6399501A1020_1_04",
+    "company_id": "113014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-09",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ヒフデュラ配合皮下注"
+    ],
+    "generic_name": "エフガルチギモド　アルファ（遺伝子組換え）・ボルヒアルロニダーゼ　アルファ（遺伝子組換え）皮下注製剤",
+    "therapeutic_class": "抗FcRn抗体フラグメント・ヒアルロン酸分解酵素配合製剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "150-8510　東京都渋谷区渋谷二丁目21番1号"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都渋谷区渋谷二丁目21番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ヒフデュラ配合皮下注シリンジ",
+   "company": "製造販売元／アルジェニクスジャパン株式会社",
+   "reason": "更新",
+   "packins_no": "6399501G1023_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6399501G1023_1_04/",
+   "fetched_at": "2026-12-10 06:30:28",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/113014_6399501G1023_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/113014_6399501G1023_1_04",
+   "meta": {
+    "packins_no": "6399501G1023_1_04",
+    "company_id": "113014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-02",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ヒフデュラ配合皮下注シリンジ"
+    ],
+    "generic_name": "エフガルチギモド　アルファ（遺伝子組換え）・ボルヒアルロニダーゼ　アルファ（遺伝子組換え）皮下注製剤",
+    "therapeutic_class": "抗FcRn抗体フラグメント・ヒアルロン酸分解酵素配合製剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "150-8510　東京都渋谷区渋谷二丁目21番1号"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都渋谷区渋谷二丁目21番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ビラスチン錠20mg「明治」／ビラスチンOD...",
+   "company": "製造販売元／Meiji Seika ファルマ株式会社",
+   "reason": "更新",
+   "packins_no": "4490033F1052_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490033F1052_1_02/",
+   "fetched_at": "2026-12-10 06:30:30",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780009_4490033F1052_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780009_4490033F1052_1_02",
+   "meta": {
+    "packins_no": "4490033F1052_1_02",
+    "company_id": "780009",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-03",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ビラスチン錠20mg「明治」",
+     "ビラスチンOD錠20mg「明治」"
+    ],
+    "generic_name": "ビラスチン",
+    "therapeutic_class": "アレルギー性疾患治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "ア.作成又は改訂年月"
+     ],
+     "text": "第3版"
+    }
+   ],
+   "diff": null
+  }
+ ],
+ "deletes": [
+  {
+   "brand": "フルチカゾンフランカルボン酸エステル点鼻液27.5μg「TSP」56噴霧用／フルチカゾンフランカルボン酸エステル点鼻液27.5μg「TSP」120噴霧用",
+   "company": "製造販売元／T'sファーマ株式会社 / 販売／武田薬品工業株式会社",
+   "reason": "暫定コードからYJコードへ切替えたため。",
+   "yj_hint": "13297A7Q1088_1_01"
+  }
+ ],
+ "created_at": "2026-12-10 06:30:24",
+ "updated_at": "2026-12-10 06:30:33",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
