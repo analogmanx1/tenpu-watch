@@ -39,6 +39,7 @@ details.rss{margin:.2rem 0 .8rem}details.rss>summary{cursor:pointer;color:var(--
 .rssrow{display:flex;gap:.4rem;max-width:600px}.rssrow input{flex:1;min-width:0;font-size:.85rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
 .rssrow button{font-size:.85rem;padding:.35rem .8rem;border:1px solid var(--acc);border-radius:.4rem;background:var(--acc);color:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
 .foot{margin-top:3rem;font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:.6rem}
+.foot .disc{color:var(--fg);font-weight:600}   /* 免責の文言(DISCLAIMER)は少しだけ目立たせる */
 #q{width:100%;max-width:500px;font-size:1rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
 .hit{padding:.4rem 0;border-bottom:1px solid var(--line)}
 .ifbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0}.ifbar #q{flex:1 1 280px;max-width:560px}.ifbar form{margin:0}

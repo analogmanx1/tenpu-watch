@@ -50,6 +50,10 @@ WEEK_URL = "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 TENPULIST_URL = "https://www.info.pmda.go.jp/psearch/tenpulist.jsp"  # 添付文書更新の元データサイト(PMDA)
 HOME_TITLE = "ホーム"                 # トップ(入口)ページの名前。site/home.json の title で上書き可
 SITE_TITLE = "薬剤師ツールボックス"  # 薬剤師ツールボックス(添付文書ウォッチ+ツール)の名前
+# 全ページのフッターに出す「自己責任・免責」の文言(2026-12-09 指示)。生成ページは layout()、手作りツール(tools/)は nav.js が足す。直すのはここ1か所
+DISCLAIMER = ("⚠ ご利用にあたって: ファーマビット(このサイト)の情報・計算結果は参考です。正確さ・最新さは保証できません。"
+              "必ず添付文書などの一次情報で確かめ、ご自身の判断と責任でお使いください。"
+              "このサイトを使ったことで生じた損害・不利益について、運営者は一切の責任を負いません。")
 SITE_URL = "https://analogmanx1.github.io/tenpu-watch/"   # 公開URL(RSSの中のリンクは絶対URLが要るので使う)
 FEED_DAYS = 30   # RSS(watch/feed.xml)に載せる日数。直近◯日分(中身が空の日は数えない)
 WATCH_TITLE = "添付文書更新情報"   # 2026-11-26 「添付文書ウォッチ」から改名(フォルダ名・タスク名などの中の名前は旧名のまま)
@@ -347,6 +351,7 @@ def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | 
 <main class="main">
 {body}
 <footer class="foot">
+  <p class="disc">{esc(DISCLAIMER)}</p>
   <p>個人運営の非公式サイトです。添付文書更新情報の出典: PMDA「過去1週間以内に更新された添付文書情報」および各添付文書XML。データ最終更新: {esc(built_at)}</p>
 </footer>
 </main>
@@ -551,6 +556,7 @@ details.rss{margin:.2rem 0 .8rem}details.rss>summary{cursor:pointer;color:var(--
 .rssrow{display:flex;gap:.4rem;max-width:600px}.rssrow input{flex:1;min-width:0;font-size:.85rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
 .rssrow button{font-size:.85rem;padding:.35rem .8rem;border:1px solid var(--acc);border-radius:.4rem;background:var(--acc);color:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
 .foot{margin-top:3rem;font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:.6rem}
+.foot .disc{color:var(--fg);font-weight:600}   /* 免責の文言(DISCLAIMER)は少しだけ目立たせる */
 #q{width:100%;max-width:500px;font-size:1rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
 .hit{padding:.4rem 0;border-bottom:1px solid var(--line)}
 .ifbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0}.ifbar #q{flex:1 1 280px;max-width:560px}.ifbar form{margin:0}
@@ -2488,6 +2494,9 @@ def build(root: Path) -> None:
               "if(el&&!document.querySelector('link[rel=manifest]')){"
               "var tags=" + json.dumps(head_extra("__REL__"), ensure_ascii=False) + ".split('__REL__').join(rel);"
               "document.head.insertAdjacentHTML('beforeend',tags);}"
+              # (5) 手作りページ(tools/)のフッターにも免責の文言(DISCLAIMER)を足す。生成ページは layout() が書いているので、まだ無いときだけ
+              "var ft=document.querySelector('footer.foot');if(ft&&!ft.querySelector('.disc')){"
+              "var dp=document.createElement('p');dp.className='disc';dp.textContent=" + json.dumps(DISCLAIMER, ensure_ascii=False) + ";ft.appendChild(dp);}"
               "})();\n")
     (docs / "assets" / "nav.js").write_text(nav_js, encoding="utf-8", newline="\n")
     (docs / "assets" / "hist.js").write_text(HIST_JS.strip() + "\n", encoding="utf-8", newline="\n")
