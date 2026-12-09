@@ -252,10 +252,9 @@
     function normalizeNumberText(text) {
       return text
         .replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
-        .replace(/[．。]/g, ".")
-        .replace(/[，、,]/g, "")
+        .replace(/．/g, ".")
         .replace(/[ー－―‐]/g, "-")
-        .replace(/\s+/g, "");
+        .trim(); // カンマ・数字の途中の空白は消さない(消すと 0,05 → 5 と読んでしまうため、エラーにする)
     }
 
     function readNumber(inputEl) {
@@ -293,7 +292,7 @@
       if (!r.ok) {
         if (r.reason === "empty") setError(inputEl, "入力してください");
         else if (r.reason === "negative") setError(inputEl, "0以上の数字を入力してください");
-        else setError(inputEl, "数字だけを入力してください");
+        else setError(inputEl, "小数点は「.」を使い、カンマや数字の途中の空白は入れないでください");
         return null;
       }
       if (!allowZero && r.value === 0) {
