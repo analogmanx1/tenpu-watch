@@ -1,0 +1,468 @@
+{
+ "date": "2026-12-11",
+ "updates": [
+  {
+   "brand": "アリピプラゾール錠1mg「サワイ」／アリ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1179045F1074_1_14",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179045F1074_1_14/",
+   "fetched_at": "2026-12-11 06:30:27",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_1179045F1074_1_14",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_1179045F1074_1_14",
+   "meta": {
+    "packins_no": "1179045F1074_1_14",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "アリピプラゾール錠1mg「サワイ」",
+     "アリピプラゾール錠3mg「サワイ」",
+     "アリピプラゾール錠6mg「サワイ」",
+     "アリピプラゾール錠12mg「サワイ」",
+     "アリピプラゾール錠24mg「サワイ」"
+    ],
+    "generic_name": "アリピプラゾール",
+    "therapeutic_class": "抗精神病薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ミドドリン塩酸塩錠2mg「サワイ」",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2160002F1109_1_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2160002F1109_1_05/",
+   "fetched_at": "2026-12-11 06:30:29",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_2160002F1109_1_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_2160002F1109_1_05",
+   "meta": {
+    "packins_no": "2160002F1109_1_05",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-03",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ミドドリン塩酸塩錠2mg「サワイ」"
+    ],
+    "generic_name": "ミドドリン塩酸塩",
+    "therapeutic_class": "低血圧治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "ミドドリン塩酸塩錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "タムスロシン塩酸塩OD錠0.1mg「サワイ」／...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2590008F1123_1_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2590008F1123_1_08/",
+   "fetched_at": "2026-12-11 06:30:31",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_2590008F1123_1_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_2590008F1123_1_08",
+   "meta": {
+    "packins_no": "2590008F1123_1_08",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2024-04",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-09",
+      "ver": null
+     }
+    },
+    "brands": [
+     "タムスロシン塩酸塩OD錠0.1mg「サワイ」",
+     "タムスロシン塩酸塩OD錠0.2mg「サワイ」"
+    ],
+    "generic_name": "タムスロシン塩酸塩",
+    "therapeutic_class": "前立腺肥大症に伴う排尿障害改善剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "鼻閉、浮腫、尿失禁、味覚異常、女性化乳房、持続勃起症、射精障害、術中虹彩緊張低下症候群、霧視、視力障害、ほてり、熱感、灼熱感、胸部不快感"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ソリフェナシンコハク酸塩錠2.5mg「サワイ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2590011F1052_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2590011F1052_1_04/",
+   "fetched_at": "2026-12-11 06:30:33",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_2590011F1052_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_2590011F1052_1_04",
+   "meta": {
+    "packins_no": "2590011F1052_1_04",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2025-09",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2023-12",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ソリフェナシンコハク酸塩錠2.5mg「サワイ」",
+     "ソリフェナシンコハク酸塩錠5mg「サワイ」"
+    ],
+    "generic_name": "コハク酸ソリフェナシン",
+    "therapeutic_class": "過活動膀胱治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２２.包装",
+      "〈ソリフェナシンコハク酸塩錠5mg「サワイ」〉"
+     ],
+     "text": "PTP［脱酸素剤入り］：100錠（10錠×10）\nバラ［脱酸素剤入り］：200錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ソリフェナシンコハク酸塩OD錠2.5mg「サワ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2590011F3047_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2590011F3047_1_03/",
+   "fetched_at": "2026-12-11 06:30:35",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_2590011F3047_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_2590011F3047_1_03",
+   "meta": {
+    "packins_no": "2590011F3047_1_03",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2025-10",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2021-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ソリフェナシンコハク酸塩OD錠2.5mg「サワイ」",
+     "ソリフェナシンコハク酸塩OD錠5mg「サワイ」"
+    ],
+    "generic_name": "コハク酸ソリフェナシン",
+    "therapeutic_class": "過活動膀胱治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "中川美聡他：診療と新薬, 2021；58（4）：271-287"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "TEL：0120-381-999　FAX：06-7708-8966"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "エキシデンサー皮下注100mgペン／エキシデ...",
+   "company": "製造販売元／グラクソ・スミスクライン株式会社",
+   "reason": "更新",
+   "packins_no": "2290404G1020_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2290404G1020_1_02/",
+   "fetched_at": "2026-12-11 06:30:37",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340278_2290404G1020_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340278_2290404G1020_1_02",
+   "meta": {
+    "packins_no": "2290404G1020_1_02",
+    "company_id": "340278",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-04",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "エキシデンサー皮下注100mgペン",
+     "エキシデンサー皮下注100mgシリンジ"
+    ],
+    "generic_name": "デペモキマブ（遺伝子組換え）",
+    "therapeutic_class": "ヒト化抗IL-5モノクローナル抗体"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ボルテゾミブ注射用2mg「トーワ」／ボル...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "4291412D1067_1_07",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291412D1067_1_07/",
+   "fetched_at": "2026-12-11 06:30:39",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_4291412D1067_1_07",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_4291412D1067_1_07",
+   "meta": {
+    "packins_no": "4291412D1067_1_07",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-12",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ボルテゾミブ注射用2mg「トーワ」",
+     "ボルテゾミブ注射用3mg「トーワ」"
+    ],
+    "generic_name": "注射用ボルテゾミブ",
+    "therapeutic_class": "抗悪性腫瘍剤（プロテアソーム阻害剤）"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "セフジトレン ピボキシル細粒小児用10%...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "6132015C1154_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6132015C1154_1_02/",
+   "fetched_at": "2026-12-11 06:31:33",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_6132015C1154_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_6132015C1154_1_02",
+   "meta": {
+    "packins_no": "6132015C1154_1_02",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "セフジトレン　ピボキシル細粒小児用10%「トーワ」"
+    ],
+    "generic_name": "セフジトレン　ピボキシル",
+    "therapeutic_class": "経口用セフェム系抗生物質製剤"
+   },
+   "revised": [],
+   "diff": {
+    "prev_packins_no": "6132015C1154_1_01",
+    "prev_fetched_at": "2026-12-04 06:43:54",
+    "prev_seen_date": "2026-12-04",
+    "changes": []
+   }
+  },
+  {
+   "brand": "セフジトレン ピボキシル錠100mg「トーワ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "6132015F1126_1_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6132015F1126_1_02/",
+   "fetched_at": "2026-12-11 06:32:26",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_6132015F1126_1_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_6132015F1126_1_02",
+   "meta": {
+    "packins_no": "6132015F1126_1_02",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-07",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "セフジトレン　ピボキシル錠100mg「トーワ」"
+    ],
+    "generic_name": "セフジトレン　ピボキシル",
+    "therapeutic_class": "経口用セフェム系抗生物質製剤"
+   },
+   "revised": [],
+   "diff": {
+    "prev_packins_no": "6132015F1126_1_01",
+    "prev_fetched_at": "2026-12-04 06:44:20",
+    "prev_seen_date": "2026-12-04",
+    "changes": []
+   }
+  },
+  {
+   "brand": "イオプロミド300注シリンジ50mL「BYL」／イ...",
+   "company": "製造販売元／バイエル薬品株式会社",
+   "reason": "更新",
+   "packins_no": "7219418G1053_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/7219418G1053_1_04/",
+   "fetched_at": "2026-12-11 06:32:28",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/630004_7219418G1053_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/630004_7219418G1053_1_04",
+   "meta": {
+    "packins_no": "7219418G1053_1_04",
+    "company_id": "630004",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2024-01",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "イオプロミド300注シリンジ50mL「BYL」",
+     "イオプロミド300注シリンジ80mL「BYL」",
+     "イオプロミド300注シリンジ100mL「BYL」",
+     "イオプロミド370注シリンジ50mL「BYL」",
+     "イオプロミド370注シリンジ80mL「BYL」",
+     "イオプロミド370注シリンジ100mL「BYL」"
+    ],
+    "generic_name": "イオプロミド",
+    "therapeutic_class": "非イオン性尿路・血管造影剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "薬剤投与時の注意",
+      "(6)"
+     ],
+     "text": "本剤を自動注入器にて使用する際には、注入圧力はガラス製シリンジの場合には13kg/cm2（185PSI）以下、プラスチック製シリンジの場合には21kg/cm2（300PSI）以下とすること。"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "50mL［5筒］（ガラス製、プラスチック製）"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "80mL［5筒］（ガラス製、プラスチック製）"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "100mL［5筒］（ガラス製、プラスチック製）"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "50mL［5筒］（ガラス製、プラスチック製）"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "80mL［5筒］（ガラス製、プラスチック製）"
+    },
+    {
+     "path": [
+      "〈〉"
+     ],
+     "text": "100mL［5筒］（ガラス製、プラスチック製）"
+    }
+   ],
+   "diff": null
+  }
+ ],
+ "deletes": [],
+ "created_at": "2026-12-11 06:30:27",
+ "updated_at": "2026-12-11 06:32:31",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
