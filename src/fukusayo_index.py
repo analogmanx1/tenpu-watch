@@ -11,7 +11,9 @@ data/fukusayo_index.json に溜める。
 
 添付文書の書き方(新記載要領のXML):
   重大な副作用 … <SeriousAdverseEvents> の各見出し「劇症肝炎（頻度不明）、肝機能障害、黄疸（0.1%未満）」→ カッコの頻度を前の名前に付ける
-                見出しに頻度が無いときは、説明文 → 章の前置き の順に「（頻度不明）」などを探す。無ければ「頻度の記載なし」
+                見出しに頻度が無いときは、説明文を読む(serious_rows)。説明文の中で「見出しの名前のすぐ後ろ」にカッコ書きの頻度が
+                あるときだけ、その名前の頻度にする。内訳(別の名前)ごとの頻度しか無いときは、どれか1つを見出し全体の頻度にせず、
+                帯を「内訳で最大◯%」にして説明文をそのまま添える。説明文に頻度が無ければ 章の前置き →「頻度の記載なし」
   その他の副作用 … <OtherAdverse> の表(区分の行 × 頻度の列)。効能ごとに表が分かれるとき(〈パーキンソン病〉など)は表の見出しを添える
   ※ 頻度はほとんどが「5%以上」「1～5%未満」のような帯。項目ごとのピッタリの%は一部の添付文書にしか書かれていない
 
@@ -37,8 +39,10 @@ import xml_cache  # noqa: E402  (XMLのPC内の写し)
 JST = timezone(timedelta(hours=9))
 NS = pmda_watch.NS
 OUT_NAME = "fukusayo_index.json"
-DATA_VERSION = 1            # 抜き出し方・記録の形式。変えたら上げる(全文書を写しから読み直す=数分)
+DATA_VERSION = 2            # 抜き出し方・記録の形式。変えたら上げる(全文書を写しから読み直す=数分)
+                            # 2 = 見出しに頻度が無い重大な副作用で、説明文の最初の%を見出し全体に付けるのをやめた(2026-12-12)
 NO_FREQ = "頻度の記載なし"
+BREAKDOWN = "内訳で最大"     # 見出しに頻度が無く、説明文に内訳ごとの頻度だけがある重大な副作用の帯の頭(例: 内訳で最大39.0%)
 SERIOUS = "重大な副作用"
 _FREQ = re.compile(r"[0-9０-９.．]+\s*[%％]|頻度不明")
 # 頻度の欄・見出しに付く注の印(注1）・a）・※など)。<Sup> の中身がこれなら落とす
@@ -79,7 +83,10 @@ def norm_band(s: str) -> str:
     s = re.sub(r"[〜~∼]", "～", s)
     s = re.sub(r"\s+", "", s)
     s = re.sub(r"(注\d*\)?|[a-z]\))+$", "", s)          # 頻度の欄の末尾に残った注の印
-    s = re.sub(r"^(?:いずれも|すべて|全て)", "", s)
+    s = re.sub(r"^(?:いずれも|すべて|全て|各|それぞれ)", "", s)
+    parts = re.split(r"[、,]", s)
+    if len(parts) > 1 and len(set(parts)) == 1:                # 「頻度不明、頻度不明」(単独・併用の順などで同じ値) → 1つに
+        s = parts[0]
     s = re.sub(r"(\d)%～", r"\1～", s)
     s = re.sub(r"(\d)%以上(\d)", r"\1～\2", s)
     s = re.sub(r"(\d)%以上～", r"\1～", s)
@@ -133,6 +140,162 @@ def split_serious(header: str, fallback: str) -> list[tuple[str, str]]:
     return out
 
 
+# ---- 見出しに頻度が無い重大な副作用: 説明文の頻度の読み方
+_FQ1 = (r"(?:頻度不明|\d+(?:\.\d+)?%?～\d+(?:\.\d+)?%(?:未満|以下)?|\d+(?:\.\d+)?%以上\d+(?:\.\d+)?%未満"
+        r"|\d+(?:\.\d+)?%(?:以上|未満|以下|超)?)")
+_FQ1_RE = re.compile(_FQ1)
+# カッコの中が頻度だけ(「0.1%未満」「頻度不明、2.5%」「各0.1%未満」)。「脱水症として1.9%」のように言葉が付くものは入れない
+_CLEAN = re.compile(r"^(?:各|いずれも|すべて|全て|それぞれ)?" + _FQ1 + r"(?:[、,]" + _FQ1 + r")*$")
+_HAS_FQ = re.compile(r"\d%|頻度不明")
+_PAREN_N = re.compile(r"\(([^()]*)\)")
+_INNER = r"(?:\((?![^()]*(?:\d%|頻度不明))[^()]*\))?"      # 名前と頻度の間に入る、頻度ではないカッコ(「（ぶどう膜炎等）」など)
+_LB_CH = "、,。.)」・"                                      # 名前の直前がこれなら、名前の始まりとみなす
+_LB_WORD = ("及び", "並びに", "又は", "または", "あるいは", "や", "等の", "などの", "を伴う", "に伴う", "による",
+            "重篤な", "重度の", "重大な", "重症の", "致死的な")
+_SEP = re.compile(r"[、,]|及び|並びに|又は|または")
+
+
+def _nz(s: str) -> str:
+    """突き合わせ用にそろえる(全角→半角・「〜」→「～」・空白なし)。画面に出す文字には使わない"""
+    s = unicodedata.normalize("NFKC", s or "")
+    return re.sub(r"\s+", "", re.sub(r"[〜~∼]", "～", s))
+
+
+def _top_split(header: str) -> list[str]:
+    """見出しを「、」で名前に分ける(カッコの中の「、」では分けない)"""
+    out, cur, depth = [], "", 0
+    for ch in header:
+        if ch in "（(":
+            depth += 1
+        elif ch in "）)":
+            depth = max(0, depth - 1)
+        if ch in "、，," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return [x.strip() for x in out if x.strip()]
+
+
+def _lb_ok(nd: str, i: int) -> bool:
+    """nd の i 文字目が「名前の始まり」か(「溶血性貧血」の中の「貧血」を拾わないため)"""
+    return i == 0 or nd[i - 1] in _LB_CH or nd[:i].endswith(_LB_WORD)
+
+
+def _direct(nd: str, nm: str) -> tuple[str, set[int]]:
+    """説明文(nd)の中で、名前(nm)のすぐ後ろにカッコ書きの頻度があれば (その頻度, そのカッコの位置)。
+    無い・読み切れない・2通りあるときは頻度は ''"""
+    found: set[str] = set()
+    used: set[int] = set()
+    forms = {nm}
+    m0 = re.match(r"^(.+?)\([^()]*\)$", nm)      # 「皮膚粘膜眼症候群(Stevens-Johnson症候群)」→ カッコなしの形でも探す
+    if m0:
+        forms.add(m0.group(1))
+    for f in forms:
+        if not f:
+            continue
+        for m in re.finditer(re.escape(f) + _INNER + r"\(([^()]*)\)", nd):
+            c = m.group(1)
+            if not _HAS_FQ.search(c) or not _lb_ok(nd, m.start()):
+                continue
+            found.add(norm_band(c) if _CLEAN.match(c) else "")
+            used.add(m.start(1))
+    return (found.pop() if len(found) == 1 else ""), used
+
+
+def _group_freqs(nd: str, names: set[str]) -> dict[str, tuple[set[str], set[int]]]:
+    """「A、B（いずれも頻度不明）」のように、カッコの前に並んだ言葉が全部 見出しの名前のとき、その名前たちに頻度を付ける。
+    {名前: (頻度の集まり, カッコの位置の集まり)}"""
+    out: dict[str, tuple[set[str], set[int]]] = {}
+    prev = 0
+    for m in _PAREN_N.finditer(nd):
+        c = m.group(1)
+        if not _HAS_FQ.search(c):
+            continue
+        seg = nd[prev:m.start()]
+        prev = m.end()
+        seg = seg[seg.rfind("。") + 1:]
+        toks = [t for t in _SEP.split(seg) if t]
+        if toks and _CLEAN.match(c) and all(t in names for t in toks):
+            for t in toks:
+                fs, us = out.setdefault(t, (set(), set()))
+                fs.add(norm_band(c))
+                us.add(m.start(1))
+    return out
+
+
+def _detail_quote(detail: str) -> str:
+    """説明文のうち、カッコ書きの頻度が入っている文だけをそのまま(添付文書の文のまま)つなぐ"""
+    keep = []
+    for sent in re.split(r"(?<=。)", detail or ""):
+        t = sent.strip(" ,、，　")
+        if t and _freq_in(t):
+            keep.append(t)
+    return "".join(keep)
+
+
+def serious_rows(header: str, detail: str, sec_default: str) -> list[tuple[str, str]]:
+    """重大な副作用の1項目 → [(帯, 文言), …]。
+    見出しに頻度がある → 今までどおり見出しから(split_serious)。
+    見出しに頻度が無い → 説明文を読む:
+      ①説明文の中で、見出しそのもの/見出しの名前1つずつ のすぐ後ろにカッコ書きの頻度があり、
+        それより高い頻度の内訳(見出しに無い名前)が説明文に無い → その名前の頻度(名前ごとに行を分ける)
+      ②説明文のカッコ書きの頻度が全部「頻度不明」 → 頻度不明
+      ③それ以外(内訳ごとの頻度しか無い・見出しの名前より高い内訳がある・読み切れない)
+        → 帯は「内訳で最大◯%」(並べ順・絞り込み用の目安)。文言に説明文をそのまま添える
+      ※ 説明文の最初の%を見出し全体の頻度にしない(「下垂体性甲状腺機能低下症（83.3%）、低血糖（頻度不明）」で低血糖が83.3%になっていた)
+      ※ 行に付く帯が、同じ項目の中に隠れた頻度より低くならないようにする(「錐体外路障害」に2.0%、内訳の流涎過多11.2%は見えない、を避ける)
+      説明文にカッコ書きの頻度が無い → 章の前置き(sec_default) → 無ければ「頻度の記載なし」"""
+    if _FREQ.search(header):
+        return split_serious(header, "")
+    nd = _nz(detail)
+    parens: dict[int, list[str]] = {}            # カッコの位置 → その中の頻度
+    for m in _PAREN_N.finditer(nd):
+        if _HAS_FQ.search(m.group(1)):
+            parens[m.start(1)] = _FQ1_RE.findall(m.group(1))
+    exprs = [e for es in parens.values() for e in es]
+    if not exprs:
+        return split_serious(header, sec_default)
+    if all(e == "頻度不明" for e in exprs):
+        return [("頻度不明", header)]
+
+    def covers(bands: list[str], used: set[int]) -> bool:
+        """見出しの名前に付けた頻度(bands)が、付かなかった頻度(内訳)のどれよりも低くないか"""
+        low = min(band_key(b) for b in bands)
+        rest = [e for pos, es in parens.items() if pos not in used for e in es]
+        return all(band_key(norm_band(e)) <= low for e in rest)
+
+    whole, used = _direct(nd, _nz(header))
+    if whole and covers([whole], used):
+        return [(whole, header)]
+    names = _top_split(header)
+    nn = [_nz(n) for n in names]
+    grp = _group_freqs(nd, set(nn))
+    got: list[str] = []
+    used = set()
+    for n in nn:
+        fs, us = grp.get(n) or (set(), set())
+        fs, us = set(fs), set(us)
+        d, du = _direct(nd, n)
+        if d:
+            fs.add(d)
+        us |= du
+        used |= us
+        got.append(fs.pop() if len(fs) == 1 else "")
+    if all(got) and covers(got, used):
+        out: list[tuple[str, str]] = []
+        for band, name in zip(got, names):          # 同じ頻度が続く名前は、見出しと同じ「A、B」の形にまとめる
+            if out and out[-1][0] == band:
+                out[-1] = (band, out[-1][1] + "、" + name)
+            else:
+                out.append((band, name))
+        return out
+    top = max((norm_band(e) for e in exprs if e != "頻度不明"), key=band_key)
+    quote = _detail_quote(detail)
+    return [(BREAKDOWN + top, f"{header}〔説明文: {quote}〕" if quote else header)]
+
+
 def extract(xml_text: str) -> dict | None:
     """1文書の副作用 → {"r": [[帯, 区分, 副作用の文言, 表の見出し], …], "x": 表になっていない本文(あれば)}。
     重大な副作用は 区分="重大な副作用"。副作用の章が無い文書は None"""
@@ -154,8 +317,7 @@ def extract(xml_text: str) -> dict | None:
             if not header:
                 continue
             detail = " ".join(_text(d) for d in item.findall(NS + "Detail"))
-            fb = "" if _FREQ.search(header) else (_freq_in(detail) or sec_default)
-            for band, name in split_serious(header, fb):
+            for band, name in serious_rows(header, detail, sec_default):
                 rows.append([band, SERIOUS, name, ""])
     for ev in ae.iter(NS + "OtherAdverseEvent"):
         label = " ".join(_text(x) for x in ev.findall(NS + "Instructions"))
