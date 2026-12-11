@@ -459,10 +459,89 @@
     }
    ],
    "diff": null
+  },
+  {
+   "brand": "炭酸ランタン顆粒分包250mg「フソー」／炭...",
+   "company": "製造販売元／扶桑薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2190029D1076_1_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2190029D1076_1_05/",
+   "fetched_at": "2026-12-11 17:30:40",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670156_2190029D1076_1_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670156_2190029D1076_1_05",
+   "meta": {
+    "packins_no": "2190029D1076_1_05",
+    "company_id": "670156",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "炭酸ランタン顆粒分包250mg「フソー」",
+     "炭酸ランタン顆粒分包500mg「フソー」"
+    ],
+    "generic_name": "炭酸ランタン水和物顆粒剤",
+    "therapeutic_class": "高リン血症治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２２.包装",
+      "〈炭酸ランタン顆粒分包250mg「フソー」〉"
+     ],
+     "text": "〈炭酸ランタン顆粒分包250mg「フソー」〉"
+    },
+    {
+     "path": [
+      "２２.包装",
+      "〈炭酸ランタン顆粒分包500mg「フソー」〉"
+     ],
+     "text": "〈炭酸ランタン顆粒分包500mg「フソー」〉"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2190029D1076_1_04",
+    "prev_fetched_at": "2026-10-01 17:50:25",
+    "prev_seen_date": "2026-10-01",
+    "changes": [
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第2版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第4版"
+     },
+     {
+      "kind": "changed",
+      "path": "２２.包装 > 〈炭酸ランタン顆粒分包250mg「フソー」〉",
+      "before": "（アルミニウム袋）　120包［3包×40］\n600包［3包×200］",
+      "after": "（アルミニウム袋）　120包［3包×40］"
+     },
+     {
+      "kind": "changed",
+      "path": "２２.包装 > 〈炭酸ランタン顆粒分包500mg「フソー」〉",
+      "before": "（アルミニウム袋）　120包［3包×40］\n600包［3包×200］",
+      "after": "（アルミニウム袋）　120包［3包×40］"
+     }
+    ]
+   }
   }
  ],
  "deletes": [],
  "created_at": "2026-12-11 06:30:27",
- "updated_at": "2026-12-11 06:32:31",
+ "updated_at": "2026-12-11 17:30:42",
  "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 }
