@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-12",
+ "updates": [],
+ "deletes": [
+  {
+   "brand": "ビラノア錠20mg",
+   "company": "製造販売元／大鵬薬品工業株式会社 / 販売元／Meiji Seika ファルマ株式会社 / 提携先／FAES FARMA",
+   "reason": "－",
+   "yj_hint": "4490033F1028_2_07"
+  },
+  {
+   "brand": "ビラノアOD錠20mg",
+   "company": "製造販売元／大鵬薬品工業株式会社 / 販売元／Meiji Seika ファルマ株式会社 / 提携先／FAES FARMA",
+   "reason": "－",
+   "yj_hint": "4490033F2024_2_04"
+  }
+ ],
+ "created_at": "2026-12-12 06:30:23",
+ "updated_at": "2026-12-12 06:30:23",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}

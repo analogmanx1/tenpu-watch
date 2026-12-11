@@ -6,7 +6,14 @@
   <atom:link href="https://analogmanx1.github.io/tenpu-watch/watch/feed.xml" rel="self" type="application/rss+xml"/>
   <description>PMDAに掲載された医療用医薬品の添付文書の更新を、1日ごとにまとめてお知らせします(個人運営の非公式サイト。出典: PMDA)。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 11 Dec 2026 17:30:42 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 06:30:23 +0900</lastBuildDate>
+  <item>
+    <title>12/12 の添付文書更新(削除2)</title>
+    <link>https://analogmanx1.github.io/tenpu-watch/watch/days/2026-12-12.html</link>
+    <guid isPermaLink="true">https://analogmanx1.github.io/tenpu-watch/watch/days/2026-12-12.html</guid>
+    <pubDate>Sat, 12 Dec 2026 06:30:23 +0900</pubDate>
+    <description>&lt;p&gt;2026年12月12日(土) の更新: 削除2&lt;/p&gt;&lt;p&gt;削除: ビラノア錠20mg、ビラノアOD錠20mg&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://analogmanx1.github.io/tenpu-watch/watch/days/2026-12-12.html&quot;&gt;この日の改訂箇所・差分を見る&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>12/11 の添付文書更新(更新11・⚠重要1)</title>
     <link>https://analogmanx1.github.io/tenpu-watch/watch/days/2026-12-11.html</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://analogmanx1.github.io/tenpu-watch/watch/days/2026-11-05.html</guid>
     <pubDate>Thu, 05 Nov 2026 19:12:40 +0900</pubDate>
     <description>&lt;p&gt;2026年11月5日(木) の更新: 更新7・削除2・⚠重要4&lt;/p&gt;&lt;ul&gt;&lt;li&gt;⚠ ファモチジンOD錠10mg「ケミファ」 / ファモチジンOD錠20mg「ケミファ」(更新) — 製造販売元／シオノケミカル株式会社 / 販売元／日本ケミファ株式会社&lt;/li&gt;&lt;li&gt;⚠ ファモチジンOD錠10mg「ケミファ」 / ファモチジンOD錠20mg「ケミファ」(更新) — 製造販売元／シオノケミカル株式会社 / 販売元／日本薬品工業株式会社&lt;/li&gt;&lt;li&gt;⚠ ジェノトロピンTC注用5.3mg / ジェノトロピンTC注用12mg(更新) — 製造販売元／ファイザー株式会社&lt;/li&gt;&lt;li&gt;⚠ ジェノトロピンゴークイック注用5.3mg / ジェノトロピンゴークイック注用12mg(更新) — 製造販売元／ファイザー株式会社&lt;/li&gt;&lt;li&gt;ハイキュービア10%皮下注セット5g/50mL / ハイキュービア10%皮下注セット10g/100mL / ハイキュービア10%皮下注セット20g/200mL(更新) — 製造販売（輸入）元／武田薬品工業株式会社&lt;/li&gt;&lt;li&gt;ロスバスタチン錠2.5mg「DSEP」 / ロスバスタチン錠5mg「DSEP」 / ロスバスタチンOD錠2.5mg「DSEP」 / ロスバスタチンOD錠5mg「DSEP」(更新) — 製造販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社&lt;/li&gt;&lt;li&gt;アーテン錠（2mg） / アーテン散1%(更新) — 製造販売元／ファイザー株式会社&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;削除: プロイメンド点滴静注用150mg、ビマトプロスト点眼液0.03％「わかもと」&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://analogmanx1.github.io/tenpu-watch/watch/days/2026-11-05.html&quot;&gt;この日の改訂箇所・差分を見る&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>11/4 の添付文書更新(更新31・削除1・⚠重要22)</title>
-    <link>https://analogmanx1.github.io/tenpu-watch/watch/days/2026-11-04.html</link>
-    <guid isPermaLink="true">https://analogmanx1.github.io/tenpu-watch/watch/days/2026-11-04.html</guid>
-    <pubDate>Wed, 04 Nov 2026 19:42:10 +0900</pubDate>
-    <description>&lt;p&gt;2026年11月4日(水) の更新: 更新31・削除1・⚠重要22&lt;/p&gt;&lt;ul&gt;&lt;li&gt;⚠ イマチニブ錠100mg「オーハラ」(更新) — 製造販売元／大原薬品工業株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「サワイ」 / イマチニブ錠200mg「サワイ」(更新) — 製造販売元／沢井製薬株式会社&lt;/li&gt;&lt;li&gt;⚠ プレガバリンOD錠25mg「KMP」 / プレガバリンOD錠75mg「KMP」 / プレガバリンOD錠150mg「KMP」(更新) — 製造販売元／共創未来ファーマ株式会社&lt;/li&gt;&lt;li&gt;⚠ プレガバリンOD錠25mg「KMP」 / プレガバリンOD錠75mg「KMP」 / プレガバリンOD錠150mg「KMP」(更新) — 製造販売元／共創未来ファーマ株式会社 / 販売元／株式会社三和化学研究所&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「KMP」(更新) — 製造販売元／共創未来ファーマ株式会社&lt;/li&gt;&lt;li&gt;⚠ サーティカン錠0.25mg / サーティカン錠0.5mg / サーティカン錠0.75mg(更新) — 製造販売／ノバルティスファーマ株式会社&lt;/li&gt;&lt;li&gt;⚠ グリベック錠100mg(更新) — 製造販売／ノバルティスファーマ株式会社&lt;/li&gt;&lt;li&gt;⚠ アフィニトール錠2.5mg / アフィニトール錠5mg(更新) — 製造販売／ノバルティスファーマ株式会社&lt;/li&gt;&lt;li&gt;⚠ アフィニトール分散錠2mg / アフィニトール分散錠3mg(更新) — 製造販売／ノバルティス ファーマ株式会社&lt;/li&gt;&lt;li&gt;⚠ クロモグリク酸Na点眼液2%「センジュ」(更新) — 製造販売元／千寿製薬株式会社 / 販売／武田薬品工業株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「ヤクルト」 / イマチニブ錠200mg「ヤクルト」(更新) — 製造販売元／高田製薬株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「タカタ」(更新) — 製造販売元／高田製薬株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「トーワ」 / イマチニブ錠200mg「トーワ」(更新) — 製造販売元／東和薬品株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「NK」(更新) — 製造販売元／日本化薬株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「ケミファ」(更新) — 製造販売元／日本ケミファ株式会社&lt;/li&gt;&lt;li&gt;⚠ ゾルミトリプタンOD錠2.5mg「JG」(更新) — 製造販売元／日本ジェネリック株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「JG」(更新) — 製造販売元／日本ジェネリック株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「NIG」(更新) — 製造販売元／日医工岐阜工場株式会社 / 販売元／日医工株式会社&lt;/li&gt;&lt;li&gt;⚠ ブリリンタ錠60mg / ブリリンタ錠90mg(更新) — 製造販売元／アストラゼネカ株式会社&lt;/li&gt;&lt;li&gt;⚠ ディアコミットドライシロップ分包250mg / ディアコミットドライシロップ分包500mg / ディアコミットカプセル250mg(更新) — 製造販売元／Meiji Seika ファルマ株式会社&lt;/li&gt;&lt;li&gt;⚠ イマチニブ錠100mg「明治」 / イマチニブ錠200mg「明治」(更新) — 製造販売元／Meiji Seika ファルマ株式会社&lt;/li&gt;&lt;li&gt;⚠ タシグナカプセル50mg / タシグナカプセル150mg / タシグナカプセル200mg(更新) — 製造販売／ノバルティスファーマ株式会社&lt;/li&gt;&lt;li&gt;オノンカプセル112.5mg(更新) — 製造販売／小野薬品工業株式会社&lt;/li&gt;&lt;li&gt;オキシブプロカイン塩酸塩ミニムス点眼液0.4%「センジュ」(更新) — 製造販売元／千寿製薬株式会社 / 販売／武田薬品工業株式会社&lt;/li&gt;&lt;li&gt;ヒアルロン酸Na点眼液0.1％「センジュ」 / ヒアルロン酸Na点眼液0.3％「センジュ」(更新) — 製造販売元／千寿製薬株式会社 / 販売／武⽥薬品⼯業株式会社&lt;/li&gt;&lt;li&gt;イマチニブ錠100mg「DSEP」(更新) — 製造販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社&lt;/li&gt;&lt;li&gt;ピコスルファートナトリウム内用液0.75%「JG」(更新) — 製造販売元／長生堂製薬株式会社 / 販売元／日本ジェネリック株式会社&lt;/li&gt;&lt;li&gt;パーキネス錠2(更新) — 製造販売元／東和薬品株式会社&lt;/li&gt;&lt;li&gt;イマチニブ錠100mg「ニプロ」 / イマチニブ錠200mg「ニプロ」(更新) — 製造販売元／ニプロ株式会社&lt;/li&gt;&lt;li&gt;アフリベルセプトBS硝子体内注射液40mg/mL「NIT」(更新) — 製造販売元（輸入）／富士製薬工業株式会社 / 販売元／日東メディック株式会社&lt;/li&gt;&lt;li&gt;アフリベルセプトBS硝子体内注射用キット40mg/mL「NIT」(更新) — 製造販売元（輸入）／富士製薬工業株式会社 / 販売元／日東メディック株式会社&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;削除: リセドロン酸Na錠17.5mg「サンド」&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://analogmanx1.github.io/tenpu-watch/watch/days/2026-11-04.html&quot;&gt;この日の改訂箇所・差分を見る&lt;/a&gt;&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
