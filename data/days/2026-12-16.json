@@ -1,0 +1,315 @@
+{
+ "date": "2026-12-16",
+ "updates": [
+  {
+   "brand": "プレガバリンOD錠25mg「日医工」／プレガ...",
+   "company": "製造販売元／日医工株式会社",
+   "reason": "更新",
+   "packins_no": "1190017F1193_2_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1190017F1193_2_06/",
+   "fetched_at": "2026-12-16 06:30:43",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530169_1190017F1193_2_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530169_1190017F1193_2_06",
+   "meta": {
+    "packins_no": "1190017F1193_2_06",
+    "company_id": "530169",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "プレガバリンOD錠25mg「日医工」",
+     "プレガバリンOD錠75mg「日医工」",
+     "プレガバリンOD錠150mg「日医工」"
+    ],
+    "generic_name": "プレガバリン",
+    "therapeutic_class": "疼痛治療剤（神経障害性疼痛・線維筋痛症）"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [
+      "１９.有効成分に関する理化学的知見"
+     ],
+     "text": "白色の結晶性の粉末である。\n水にやや溶けにくく、エタノール（99.5）に溶けにくい。"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "1190017F1193_2_05",
+    "prev_fetched_at": "2026-10-27 18:40:21",
+    "prev_seen_date": "2026-10-27",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第3版"
+     },
+     {
+      "kind": "removed",
+      "path": "ア.作成又は改訂年月",
+      "before": "第1版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "キ.基準名",
+      "before": null,
+      "after": "プレガバリン口腔内崩壊錠"
+     },
+     {
+      "kind": "added",
+      "path": "キ.基準名",
+      "before": null,
+      "after": "プレガバリン口腔内崩壊錠"
+     },
+     {
+      "kind": "added",
+      "path": "キ.基準名",
+      "before": null,
+      "after": "プレガバリン口腔内崩壊錠"
+     },
+     {
+      "kind": "changed",
+      "path": "１９.有効成分に関する理化学的知見",
+      "before": "白色の粉末である。\n水にやや溶けにくく、エタノール（99.5）に溶けにくく、メタノールに極めて溶けにくい。",
+      "after": "白色の結晶性の粉末である。\n水にやや溶けにくく、エタノール（99.5）に溶けにくい。"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ゾラデックス3.6mgデポ",
+   "company": "製造販売元／日本化薬株式会社",
+   "reason": "新規",
+   "packins_no": "2499406G1025_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2499406G1025_2_01/",
+   "fetched_at": "2026-12-16 06:30:46",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530191_2499406G1025_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530191_2499406G1025_2_01",
+   "meta": {
+    "packins_no": "2499406G1025_2_01",
+    "company_id": "530191",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-03",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "ゾラデックス3.6mgデポ"
+    ],
+    "generic_name": "ゴセレリン酢酸塩デポ",
+    "therapeutic_class": "LH-RHアゴニスト"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "筋・骨格系"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "筋・骨格系"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "日本化薬株式会社　医薬品情報センター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒100-0005 東京都千代田区丸の内二丁目1番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "TEL. 0120-505-282"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "日本化薬株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都千代田区丸の内二丁目1番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ゾラデックスLA10.8mgデポ",
+   "company": "製造販売元／日本化薬株式会社",
+   "reason": "新規",
+   "packins_no": "2499406G3028_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2499406G3028_2_01/",
+   "fetched_at": "2026-12-16 06:30:48",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530191_2499406G3028_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530191_2499406G3028_2_01",
+   "meta": {
+    "packins_no": "2499406G3028_2_01",
+    "company_id": "530191",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-04",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ゾラデックスLA10.8mgデポ"
+    ],
+    "generic_name": "ゴセレリン酢酸塩デポ",
+    "therapeutic_class": "LH-RHアゴニスト"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "筋・骨格系"
+    },
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "筋・骨格系"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "日本化薬株式会社　医薬品情報センター"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒100-0005 東京都千代田区丸の内二丁目1番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "TEL. 0120-505-282"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "日本化薬株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都千代田区丸の内二丁目1番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ゾラデックス1.8mgデポ",
+   "company": "製造販売元／アストラゼネカ株式会社 / 販売元／キッセイ薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2499406G2021_1_16",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2499406G2021_1_16/",
+   "fetched_at": "2026-12-16 06:30:51",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670227_2499406G2021_1_16",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670227_2499406G2021_1_16",
+   "meta": {
+    "packins_no": "2499406G2021_1_16",
+    "company_id": "670227",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2025-11",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ゾラデックス1.8mgデポ"
+    ],
+    "generic_name": "ゴセレリン酢酸塩デポ",
+    "therapeutic_class": "GnRHアゴニスト"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "骨塩量の低下、骨折"
+    }
+   ],
+   "diff": null
+  }
+ ],
+ "deletes": [
+  {
+   "brand": "アシテアダニ舌下錠100単位（IR）／アシテアダニ舌下錠300単位（IR）",
+   "company": "製造販売元（輸入）／塩野義製薬株式会社 / 提携／STALLERGENES GREER",
+   "reason": "承継のため",
+   "yj_hint": "4490030F1024_1_14"
+  }
+ ],
+ "created_at": "2026-12-16 06:30:43",
+ "updated_at": "2026-12-16 06:30:53",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
