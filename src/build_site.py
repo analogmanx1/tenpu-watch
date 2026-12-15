@@ -70,6 +70,7 @@ JUUTOKU_TITLE = "重篤副作用マニュアル"   # 2026-12-02 追加。メニ�
 JUUTOKU_FULL = "重篤副作用疾患別対応マニュアル"   # PMDA・厚労省の正式名
 KYOKYU_TITLE = "供給状況検索"   # 2026-12-02 追加。厚労省「医療用医薬品供給状況」を薬の名前で探す+DSJPへのリンク
 HEIYO_TITLE = "併用禁忌チェック"   # 2026-12-06 追加。選んだ薬の組み合わせに、添付文書の「10.1 併用禁忌」の記載があるかを出す
+SONOTA_TITLE = "その他"   # 2026-12-16 追加。たまに使う表などをしまっておくページ(中身は docs/tools/ の、tool-group が sonota のHTML)
 KYOKYU_MAX = 300   # 供給状況検索: 一度に表示する件数の上限(多いときは「もう少し絞って」と出す)
 MOBILE_MAX = 800   # この幅(px)以下を「スマホ表示」にする(CSSの @media と nav.js の両方に入る。1か所で変えられる)
 YAKKA_OPEN_MAX = 3   # 添付文書検索の薬価: 規格がこの数までなら最初から表示、多いと「薬価(◯規格)を表示 ▾」で畳む
@@ -266,18 +267,27 @@ def scan_tools(docs: Path) -> list[dict]:
         # 並び順(2026-11-26 ビソノ換算表で追加): <meta name="tool-order" content="900"> のように書くと、
         # 数字の小さい順に並ぶ(書かなければ100=ファイル名順)。使用頻度の低いツールは大きい数字で下へ
         m4 = re.search(r'<meta\s+name="tool-order"\s+content="(\d+)"', txt, flags=re.S | re.I)
+        # しまう場所(2026-12-16 追加): <meta name="tool-group" content="sonota"> と書くと、メニューとトップのタイルには
+        # 出さず、「その他」のページ(docs/sonota/)の中に並べる。書かなければ今までどおりメニューとタイルに出る
+        m5 = re.search(r'<meta\s+name="tool-group"\s+content="(.*?)"', txt, flags=re.S | re.I)
         out.append({"file": f.name, "title": title, "desc": desc,
                     "emoji": html.unescape(m3.group(1)).strip() if m3 else "",
-                    "order": int(m4.group(1)) if m4 else 100})
+                    "order": int(m4.group(1)) if m4 else 100,
+                    "group": m5.group(1).strip() if m5 else ""})
     out.sort(key=lambda t: (t["order"], t["file"]))
     return out
+
+
+def main_tools(tools: list[dict]) -> list[dict]:
+    """メニューとトップのタイルに直接出すツール(「その他」にしまったものを除く)"""
+    return [t for t in tools if t.get("group") != "sonota"]
 
 
 def top_nav(rel: str, tools: list[dict]) -> str:
     """rel: docs/ ルートへの相対パス。全ページ共通のヘッダー。
     「💊 薬剤師ツールボックス ▾」をクリックすると中の機能がプルダウンで出る(機能が増えても横に伸びない)。
     メニューの外をクリックすると閉じる(assets/nav.js)"""
-    tool_links = "".join(f'<a class="sub" href="{rel}tools/{t["file"]}">{esc(t["title"])}</a>' for t in tools) \
+    tool_links = "".join(f'<a class="sub" href="{rel}tools/{t["file"]}">{esc(t["title"])}</a>' for t in main_tools(tools)) \
         or '<span class="sub small">(準備中)</span>'
     toolbox_menu = f"""<details class="menu"><summary>💊 {SITE_TITLE} ▾</summary><div class="dd">
       <a class="head" href="{rel}toolbox/index.html">💊 {SITE_TITLE} トップ</a>
@@ -297,6 +307,7 @@ def top_nav(rel: str, tools: list[dict]) -> str:
       <a class="head" href="{rel}juutoku/index.html">🚨 {JUUTOKU_TITLE}</a>
       <a class="head" href="{rel}kyokyu/index.html">📦 {KYOKYU_TITLE}</a>
       <a class="head" href="{rel}heiyo/index.html">🚫 {HEIYO_TITLE}</a>
+      <a class="head" href="{rel}sonota/index.html">🗂️ {SONOTA_TITLE}</a>
     </div></details>"""
     return f"""<header class="top">
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
@@ -2397,10 +2408,11 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
     ]
     for pg in CHUUI_PAGES.values():
         items.append((pg["emoji"], pg.get("tile") or pg["title"], f'{pg["dir"]}/index.html', ""))
-    items += [(t.get("emoji") or "🧮", t["title"], f'tools/{t["file"]}', "") for t in tools]
+    items += [(t.get("emoji") or "🧮", t["title"], f'tools/{t["file"]}', "") for t in main_tools(tools)]
     items.append(("🚨", JUUTOKU_TITLE, "juutoku/index.html", ""))   # 2026-12-02「使用頻度めちゃくちゃ低いから下の方で」→ 一番最後
     items.append(("📦", KYOKYU_TITLE, "kyokyu/index.html", ""))      # 2026-12-02「とりあえず一番最後で。必要なら上げていく」
     items.append(("🚫", HEIYO_TITLE, "heiyo/index.html", ""))        # 2026-12-06 使う頻度を聞けていないので、いったん一番最後(あとで上げる)
+    items.append(("🗂️", SONOTA_TITLE, "sonota/index.html", ""))      # 2026-12-16「たまーに使う表とかを格納する」→ いつも一番最後
     # タイルの色(2026-11-25 指示: パステルカラー・全部ちがう色)。色相を枚数で均等に割って1枚ずつずらす
     # (並び順に虹のように変わる。枚数が増えても同じ色にならない)。始まりの色は TILE_HUE_START、
     # 淡さ・濃さは CSS の --tile-s / --tile-l(明るい画面)と --tile-sd / --tile-ld(暗い画面)の1か所で変える
@@ -2418,6 +2430,16 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
         f'<a class="tile" style="--h:{round(TILE_HUE_START + i * 360 / n) % 360}" href="{rel}{esc(href)}">'
         f'<span class="ico" aria-hidden="true">{_ico(href, ico)}</span>'
         f'<span class="nm">{esc(name)}</span>{b}</a>' for i, (ico, name, href, b) in enumerate(items)) + "</div>"
+
+
+def render_sonota_page(tools: list[dict]) -> str:
+    """「その他」のページ(2026-12-16 依頼: たまに使う表などをしまっておく場所)。
+    docs/tools/ のHTMLのうち <meta name="tool-group" content="sonota"> と書いたものを、名前+一言説明のカードで並べる"""
+    cards = "".join(
+        f'<a class="card" href="../tools/{esc(t["file"])}"><b>{esc(t["emoji"] or "📋")} {esc(t["title"])}</b>'
+        f'<span class="small">{esc(t["desc"])}</span></a>' for t in tools if t.get("group") == "sonota")
+    return (f'<h1>🗂️ {SONOTA_TITLE}</h1>\n<p class="small">たまに使う表などの置き場所です。</p>\n'
+            + (f'<div class="cards">{cards}</div>' if cards else "<p>まだ何も入っていません(準備中)。</p>"))
 
 
 def render_home(cfg: dict, days: list[dict], tools: list[dict]) -> str:
@@ -2614,6 +2636,12 @@ def build(root: Path) -> None:
                                    encoding="utf-8", newline="\n")
     (fdir / "index.html").write_text(
         layout(FUKU_TITLE, render_fukusayo_page(fuku, len(fuku_items)), "../", dates, None, built_at, tools, side=False),
+        encoding="utf-8", newline="\n")
+
+    # その他(たまに使う表などの置き場所。中身は docs/tools/ の、tool-group が sonota のHTML)
+    (docs / "sonota").mkdir(parents=True, exist_ok=True)
+    (docs / "sonota" / "index.html").write_text(
+        layout(SONOTA_TITLE, render_sonota_page(tools), "../", dates, None, built_at, tools, side=False),
         encoding="utf-8", newline="\n")
 
     # 薬理作用検索(副作用検索と同じ形。中身は b/00.json〜 に分けて、開いたときに読む。データが無ければページだけ作る)

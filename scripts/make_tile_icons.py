@@ -305,6 +305,25 @@ ICONS: dict[str, list[str]] = {
         "....rrrrrrrr....",
         "......rrrr......",
     ],
+    # その他(2026-12-16 追加): 3段の引き出し棚(🗂)。1段ずつ色ちがい・取っ手は黄色
+    "sonota": [
+        "................",
+        "..kkkkkkkkkkkk..",
+        "..knnnnnnnnnnk..",
+        "..kkkkkkkkkkkk..",
+        "..kcccccccccck..",
+        "..kccckyykccck..",
+        "..kcccccccccck..",
+        "..kkkkkkkkkkkk..",
+        "..kppppppppppk..",
+        "..kpppkyykpppk..",
+        "..kppppppppppk..",
+        "..kkkkkkkkkkkk..",
+        "..kggggggggggk..",
+        "..kgggkyykgggk..",
+        "..kkkkkkkkkkkk..",
+        "...kk......kk...",
+    ],
     # 蓄積率計算: 方眼の板に、上がって平らになる赤い線(オレンジの点線=定常状態)
     "accumulation": [
         "................",
