@@ -263,6 +263,191 @@
     }
    ],
    "diff": null
+  },
+  {
+   "brand": "アシテアダニ舌下錠100単位（IR）／アシテ...",
+   "company": "製造販売元（輸入）／セオリアファーマ株式会社 / 販売元／武田薬品工業株式会社 / 提携／STALLERGENES GREER",
+   "reason": "更新",
+   "packins_no": "4490030F1024_2_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4490030F1024_2_02/",
+   "fetched_at": "2026-12-15 17:30:22",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/380999_4490030F1024_2_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/380999_4490030F1024_2_02",
+   "meta": {
+    "packins_no": "4490030F1024_2_02",
+    "company_id": "380999",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2022-06",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アシテアダニ舌下錠100単位（IR）",
+     "アシテアダニ舌下錠300単位（IR）"
+    ],
+    "generic_name": "アレルゲンエキス",
+    "therapeutic_class": "減感作療法薬（アレルゲン免疫療法薬）"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "セオリアファーマ株式会社　メディカルインフォメーション室"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒103-0022 東京都中央区日本橋室町三丁目3番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "TEL 0120-72-1136\nFAX 03-3243-1137"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "製造販売元（輸入）"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "セオリアファーマ株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都中央区日本橋室町三丁目3番1号"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "販売元"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "武田薬品工業株式会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "大阪市中央区道修町四丁目1番1号"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "提携"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "STALLERGENES　GREER"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "4490030F1024_2_01",
+    "prev_fetched_at": "2026-12-15 06:30:24",
+    "prev_seen_date": "2026-12-15",
+    "changes": []
+   }
+  },
+  {
+   "brand": "ビカルタミド錠80mg「NK」／ビカルタミドOD...",
+   "company": "製造販売元／日本化薬株式会社",
+   "reason": "更新",
+   "packins_no": "4291009F2043_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291009F2043_1_04/",
+   "fetched_at": "2026-12-15 17:30:24",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530191_4291009F2043_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530191_4291009F2043_1_04",
+   "meta": {
+    "packins_no": "4291009F2043_1_04",
+    "company_id": "530191",
+    "revision": {
+     "current": {
+      "ym": "2023-09",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "ビカルタミド錠80mg「NK」",
+     "ビカルタミドOD錠80mg「NK」"
+    ],
+    "generic_name": "ビカルタミド",
+    "therapeutic_class": "前立腺癌治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "ビカルタミド錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アナストロゾール錠1mg「NK」",
+   "company": "製造販売元／日本化薬株式会社",
+   "reason": "更新",
+   "packins_no": "4291010F1090_1_12",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291010F1090_1_12/",
+   "fetched_at": "2026-12-15 17:30:26",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530191_4291010F1090_1_12",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530191_4291010F1090_1_12",
+   "meta": {
+    "packins_no": "4291010F1090_1_12",
+    "company_id": "530191",
+    "revision": {
+     "current": {
+      "ym": "2026-03",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-09",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アナストロゾール錠1mg「NK」"
+    ],
+    "generic_name": "アナストロゾール",
+    "therapeutic_class": "アロマターゼ阻害剤 / 閉経後乳癌治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "筋・骨格系"
+    }
+   ],
+   "diff": null
   }
  ],
  "deletes": [
@@ -274,6 +459,6 @@
   }
  ],
  "created_at": "2026-12-15 06:30:24",
- "updated_at": "2026-12-15 06:30:35",
+ "updated_at": "2026-12-15 17:30:28",
  "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 }
