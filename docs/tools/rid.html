@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- ▼ title と description が、一覧に自動で載ります -->
+<title>乳汁移行率（RID）計算 | 薬剤師ツールボックス</title>
+<meta name="description" content="母乳中の濃度（または血中濃度×M/P比）と、お母さんの1日量・体重から、相対的乳児投与量（RID）を計算">
+<meta name="tile-emoji" content="🍼">
+<!-- 「その他」のページの中に入れる。この行を消すとトップのタイルとメニューに出る -->
+<meta name="tool-group" content="sonota">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* 乳汁移行率(RID)計算機(2026-12-16 依頼)。見た目は蓄積率計算と同じ型。
+   サイト共通CSSと干渉しないよう .ridapp の中に閉じ込める。色はサイト共通の変数でダークモードにも追従 */
+.ridapp{max-width:520px;margin:.8rem 0 1rem;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.45;border:1px solid var(--line);border-radius:12px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ridapp p{margin:0}
+.ridapp button{margin:0}
+.ridapp .rmain{padding:16px 16px 6px}
+
+/* ===== 入力欄 ===== */
+.ridapp .field{margin-bottom:14px}
+.ridapp .field label{display:block;font-weight:bold;font-size:14px;margin:0 0 6px}
+.ridapp .req{font-size:10.5px;color:#fff;background:#e65100;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.ridapp .input-row{display:flex;align-items:stretch;gap:6px}
+.ridapp .input-row input{flex:1;min-width:0;max-width:none;width:auto;font-size:22px;padding:12px;border:2px solid var(--line);border-radius:10px;font-family:inherit;background:var(--bg);color:var(--fg)}
+.ridapp .input-row input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(42,98,184,.18)}
+
+/* 時間/日 切り替え */
+.ridapp .unit-toggle{display:flex;border:2px solid var(--acc);border-radius:10px;overflow:hidden}
+.ridapp .unit-btn{width:56px;border:none;background:var(--bg);color:var(--acc);font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
+.ridapp .unit-btn.active{background:var(--acc);color:var(--bg)}
+
+/* 投与間隔のかんたん入力チップ */
+.ridapp .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.ridapp .chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;font-size:13px;padding:5px 11px;cursor:pointer;font-family:inherit}
+.ridapp .chip:active{transform:translateY(1px)}
+
+/* エラー表示 */
+.ridapp .error-msg{display:none;color:#c62828;font-size:13px;font-weight:bold;margin-top:5px}
+.ridapp .field.invalid input{border-color:#c62828}
+.ridapp .field.invalid .error-msg{display:block}
+
+/* ボタン */
+.ridapp .btn-row{display:flex;gap:10px;margin:16px 0 12px}
+.ridapp .primary-btn{flex:2.5;background:var(--acc);color:var(--bg);font-size:20px;font-weight:bold;border:none;border-radius:12px;padding:16px 0;cursor:pointer;font-family:inherit}
+.ridapp .primary-btn:active{transform:translateY(1px)}
+.ridapp .secondary-btn{flex:1;background:var(--bg);color:var(--mut);font-size:15px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-family:inherit;min-height:52px}
+
+/* 注意ボックス */
+.ridapp .warning-box{background:#fff8e1;border:2px solid #f9a825;border-radius:10px;padding:11px 13px;font-size:14px;font-weight:bold;color:#8d6e00;margin-bottom:12px;white-space:pre-line}
+@media (prefers-color-scheme:dark){.ridapp .warning-box{background:#332a10;color:#ffd54f}}
+
+/* ===== 結果 ===== */
+.ridapp .result-box{border-radius:12px;padding:14px 15px 16px;text-align:center;margin-bottom:12px;background:var(--card);border:3px solid var(--acc)}
+.ridapp .result-label{font-size:14px;font-weight:bold;color:var(--acc)}
+.ridapp .result-value{margin-top:2px}
+.ridapp .result-number{font-size:46px;font-weight:bold;letter-spacing:1px;color:var(--fg)}
+.ridapp .result-unit{font-size:28px;font-weight:bold;margin-left:8px;color:var(--acc)}
+.ridapp .result-read{font-size:14px;font-weight:bold;margin-top:6px}
+.ridapp .result-detail{font-size:13px;color:var(--mut);margin-top:10px;text-align:left;white-space:pre-line;background:var(--bg);border-radius:8px;padding:9px 11px}
+
+/* 定常状態の目安 */
+.ridapp .ss-box{border-radius:12px;padding:12px 15px 14px;margin-bottom:12px;background:var(--card);border:1px solid var(--line)}
+.ridapp .ss-box .ss-title{font-size:13.5px;font-weight:bold;color:var(--mut)}
+.ridapp .ss-box .ss-value{font-size:19px;font-weight:bold;margin-top:3px}
+.ridapp .ss-box .ss-note{font-size:12.5px;color:var(--mut);margin-top:5px}
+
+.ridapp .rfoot{padding:10px 16px 14px;font-size:11px;color:var(--mut);border-top:1px solid var(--line)}
+.ridapp .rfoot .caution{color:#c62828;font-weight:bold;margin-top:4px;font-size:12px}
+@media (prefers-color-scheme:dark){.ridapp .rfoot .caution{color:#ff8a70}}
+
+/* 結果がずれるケースの注意書き(普段は畳んでおいて、タップで開く) */
+.ridapp .limits{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.ridapp .limits summary{padding:9px 11px;font-size:12px;font-weight:bold;color:#8d6e00;cursor:pointer}
+.ridapp .limits summary:hover{text-decoration:underline}
+@media (prefers-color-scheme:dark){.ridapp .limits summary{color:#ffd54f}}
+.ridapp .limits .limits-body{padding:0 11px 9px}
+.ridapp .limits ul{margin:0;padding-left:1.2em}
+.ridapp .limits li{margin:0;padding:5px 0;font-size:11px;line-height:1.6;border-top:1px solid var(--line)}
+.ridapp .limits li:first-child{border-top:none}
+.ridapp .limits b{color:var(--fg);display:block}
+
+/* ここから RID 計算だけの見た目 */
+.ridapp [hidden]{display:none!important}
+.ridapp .unit-btn{width:auto;min-width:58px;padding:0 8px}
+.ridapp .fix-unit{align-self:center;font-size:15px;font-weight:bold;color:var(--mut);min-width:3.2em}
+.ridapp .mode{display:flex;border:2px solid var(--acc);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.ridapp .mode button{flex:1;border:none;background:var(--bg);color:var(--acc);font-size:14px;font-weight:bold;padding:11px 4px;cursor:pointer;font-family:inherit;line-height:1.35}
+.ridapp .mode button.active{background:var(--acc);color:var(--bg)}
+.ridapp .hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+.ridapp .opt{font-size:10.5px;color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.ridapp .bands{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.ridapp .band{border:1px solid var(--line);border-radius:8px;padding:5px 2px;font-size:12px;line-height:1.4;color:var(--mut);background:var(--bg)}
+.ridapp .band b{display:block;font-size:13px}
+.ridapp .band.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:bold}
+.ridapp .band.on.over{background:#c62828;border-color:#c62828;color:#fff}
+.ridapp .links{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ridapp .links a{font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<!-- 共通ヘッダー(自動差し込み。触らなくてOK) -->
+<div id="site-nav" data-rel="../"></div>
+<div class="wrap">
+<main class="main">
+  <h1>🍼 乳汁移行率（RID）の計算</h1>
+  <p class="small">RID（相対的乳児投与量）＝ 赤ちゃんが母乳から1日に受け取る量が、お母さんの1日量の何％か（どちらも体重1kgあたり）。</p>
+
+  <div class="ridapp" id="ridapp">
+  <div class="rmain">
+    <div class="mode" id="mode">
+      <button type="button" class="active" data-mode="milk">母乳中の濃度<br>から計算</button>
+      <button type="button" data-mode="mp">血中濃度×M/P比<br>から計算</button>
+    </div>
+
+    <div class="field" id="field-conc">
+      <label for="conc"><span id="conc-label">① 母乳中の濃度（平均）</span><span class="req">必須</span></label>
+      <div class="input-row">
+        <input id="conc" inputmode="decimal" autocomplete="off" placeholder="例：16.8">
+        <div class="unit-toggle" id="conc-unit">
+          <button type="button" class="unit-btn active" data-f="1" data-u="ng/mL">ng/mL</button>
+          <button type="button" class="unit-btn" data-f="1000" data-u="μg/mL">μg/mL</button>
+        </div>
+      </div>
+      <p class="hint">ng/mL ＝ μg/L、μg/mL ＝ mg/L。最高濃度（Cmax）を入れると、RIDは高めに出ます。</p>
+      <p class="error-msg"></p>
+    </div>
+
+    <div class="field" id="field-mp" hidden>
+      <label for="mp">M/P比（母乳中濃度÷血中濃度）<span class="req">必須</span></label>
+      <div class="input-row"><input id="mp" inputmode="decimal" autocomplete="off" placeholder="例：0.95"></div>
+      <p class="error-msg"></p>
+    </div>
+
+    <div class="field">
+      <label for="dose">② お母さんの1日量<span class="req">必須</span></label>
+      <div class="input-row">
+        <input id="dose" inputmode="decimal" autocomplete="off" placeholder="例：10（1日の合計）">
+        <div class="unit-toggle" id="dose-unit">
+          <button type="button" class="unit-btn active" data-f="1000" data-u="mg">mg</button>
+          <button type="button" class="unit-btn" data-f="1" data-u="μg">μg</button>
+        </div>
+      </div>
+      <p class="error-msg"></p>
+    </div>
+
+    <div class="field">
+      <label for="bw">③ お母さんの体重<span class="req">必須</span></label>
+      <div class="input-row"><input id="bw" inputmode="decimal" autocomplete="off" placeholder="例：55"><span class="fix-unit">kg</span></div>
+      <p class="error-msg"></p>
+    </div>
+
+    <div class="field">
+      <label for="intake">④ 赤ちゃんの哺乳量<span class="opt">ふつうは150のまま</span></label>
+      <div class="input-row"><input id="intake" inputmode="decimal" autocomplete="off" value="150"><span class="fix-unit">mL/kg/日</span></div>
+      <p class="error-msg"></p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="calc-btn" class="primary-btn">計算する</button>
+      <button type="button" id="clear-btn" class="secondary-btn">クリア</button>
+    </div>
+
+    <div class="warning-box" id="warning-box" hidden></div>
+
+    <div class="result-box" id="result-box" hidden>
+      <p class="result-label">RID（相対的乳児投与量）</p>
+      <p class="result-value"><span class="result-number" id="result-number">–</span><span class="result-unit">%</span></p>
+      <p class="result-read" id="result-read"></p>
+      <div class="bands" id="bands">
+        <div class="band"><b>2%未満</b>ごく少ない</div>
+        <div class="band"><b>2〜5%</b>少ない</div>
+        <div class="band"><b>5〜10%</b>中くらい</div>
+        <div class="band"><b>10%超</b>多い</div>
+      </div>
+      <p class="result-detail" id="result-detail"></p>
+    </div>
+  </div>
+
+  <div class="rfoot">
+    <p>RID(%) ＝ 母乳中の平均濃度 × 哺乳量(150 mL/kg/日) ÷ お母さんの1日量(体重1kgあたり) × 100</p>
+
+    <details class="limits">
+      <summary>⚠ RIDだけで決められないケース（タップで開く）</summary>
+      <div class="limits-body">
+      <ul>
+        <li><b>10%は「経験的な目安」で、安全の保証ではない</b>どの薬にも使える「安全なRID」の線は無いとされる。より慎重に5%を目安にする考え方もある</li>
+        <li><b>抗がん剤・放射性医薬品など毒性の強い薬</b>RIDの値に関係なく、授乳は原則避けるとされる</li>
+        <li><b>赤ちゃんの月齢・状態</b>早産児・病気で薬の消失が遅い子は、RIDが低くても副作用が出ることがある。報告された副作用の多くは生後2か月まで</li>
+        <li><b>お母さんの量が多い・薬の消失が遅い</b>赤ちゃんが受け取る量は、RIDの数字から思うより多くなる</li>
+        <li><b>濃度の測り方</b>トラフ付近だけの濃度だと低く、ピーク付近だけだと高く出る。定常状態（半減期の5倍以上たってから）の平均濃度を使う</li>
+        <li><b>活性代謝物のある薬</b>代謝物のぶんも足して考える。未変化体だけだと低く出る</li>
+        <li><b>毎日は使わない薬（週1回・月1回など）</b>この計算機は毎日使う薬向け。そのまま入れると正しく出ない</li>
+        <li><b>混合栄養・離乳が進んだ子</b>母乳の量が少ないぶん、実際に受け取る量は計算より少なくなる</li>
+        <li><b>過敏症</b>RIDの大きさに関係なく起こりうる</li>
+      </ul>
+      </div>
+    </details>
+
+    <details class="limits">
+      <summary>📖 出典（調べた日: 2026年12月16日）</summary>
+      <div class="limits-body">
+      <div class="links">
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12450841/" target="_blank" rel="noopener">目安の区分・限界: Spigset O. Using Relative Infant Dose to Assess Drug Exposure in Breastfed Infants. Basic Clin Pharmacol Toxicol. 2025;137(4):e70116 ↗</a>
+        <a href="https://cdn.clinicaltrials.gov/large-docs/51/NCT06021951/SAP_001.pdf" target="_blank" rel="noopener">計算式・哺乳量150 mL/kg/日: ClinicalTrials.gov NCT06021951 統計解析計画書（PDF）↗</a>
+        <a href="https://municipal-hospital.ichinomiya.aichi.jp/data/media/yakuzaikyoku/DRUG_INFORMATION/DI_News/dinews2023.12.pdf" target="_blank" rel="noopener">M/P比・RIDの日本語の解説（10%以下の目安）: 一宮市立市民病院 DIニュース 2023年12月（PDF）↗</a>
+      </div>
+      </div>
+    </details>
+
+    <p class="caution">※ 計算結果は参考値です。授乳の可否はRIDだけで決めず、必ず専門の資料も確認してください。</p>
+  </div>
+  </div><!-- /.ridapp -->
+
+  <script>
+  // RID(%) = (母乳中濃度[ng/mL=μg/L] × 哺乳量[mL/kg/日] ÷ 1000) ÷ (母の1日量[μg] ÷ 母の体重[kg]) × 100
+  (function () {
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const app = $("ridapp");
+    const ids = ["conc", "mp", "dose", "bw", "intake"];
+    let mode = "milk"; // milk=母乳中の濃度から / mp=血中濃度×M/P比から
+
+    // 全角→半角(入力ミス防止)。カンマや途中の空白は消さずにエラーにする(0,05 を 5 と読まないため)
+    function normalize(t) {
+      return t.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+        .replace(/．/g, ".").replace(/[ー－―‐]/g, "-").trim();
+    }
+    function setError(el, msg) {
+      const f = el.closest(".field");
+      f.classList.add("invalid");
+      f.querySelector(".error-msg").textContent = msg;
+    }
+    function clearError(el) { el.closest(".field").classList.remove("invalid"); }
+    function read(id) {
+      const el = $(id), raw = normalize(el.value);
+      let msg = "";
+      if (raw === "") msg = "入力してください";
+      else if (!/^-?\d*\.?\d+$/.test(raw)) msg = "小数点は「.」を使い、カンマや数字の途中の空白は入れないでください";
+      else if (!(parseFloat(raw) > 0) || !isFinite(parseFloat(raw))) msg = "0より大きい数字を入力してください";
+      if (msg) { setError(el, msg); return null; }
+      clearError(el);
+      return parseFloat(raw);
+    }
+    function unit(id) { return app.querySelector("#" + id + " .unit-btn.active").dataset; }
+    function hide() { $("result-box").hidden = true; $("warning-box").hidden = true; }
+
+    // 1以上は小数2桁まで、1未満は有効数字2〜3桁(指数表記なし)
+    function fmt(v, sig) {
+      const d = v >= 1 ? 2 : Math.min(10, (sig || 2) - 1 - Math.floor(Math.log10(v)));
+      const s = v.toFixed(d);
+      return s.indexOf(".") >= 0 ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+    }
+
+    function calculate() {
+      hide();
+      const need = mode === "mp" ? ids : ids.filter((k) => k !== "mp");
+      const v = {};
+      need.forEach((k) => { v[k] = read(k); });
+      const bad = need.find((k) => v[k] === null);
+      if (bad) { $(bad).focus(); $(bad).scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+
+      const cu = unit("conc-unit"), du = unit("dose-unit");
+      const conc = v.conc * Number(cu.f);                       // ng/mL (=μg/L)
+      const milk = mode === "mp" ? conc * v.mp : conc;          // 母乳中の濃度 ng/mL
+      const infant = milk * v.intake / 1000;                    // 赤ちゃん μg/kg/日
+      const mother = v.dose * Number(du.f) / v.bw;              // お母さん μg/kg/日
+      const rid = Number((infant / mother * 100).toPrecision(12)); // 計算誤差で境目(10%など)をまたがないように
+
+      const warn = [];
+      if (rid > 100) warn.push("⚠ RIDが100%を超えています。濃度や1日量の単位（ng/mL と μg/mL、mg と μg）の選び間違いがないか確認してください。");
+      if (v.bw < 30 || v.bw > 150) warn.push("⚠ お母さんの体重が " + fmt(v.bw) + " kg になっています。入力ミスがないか確認してください。");
+      if (v.intake < 50 || v.intake > 250) warn.push("⚠ 哺乳量が " + fmt(v.intake) + " mL/kg/日 になっています。標準は150です。");
+
+      $("result-number").textContent = fmt(rid);
+      const band = rid < 2 ? 0 : rid < 5 ? 1 : rid <= 10 ? 2 : 3;
+      app.querySelectorAll("#bands .band").forEach((b, i) => {
+        b.classList.toggle("on", i === band);
+        b.classList.toggle("over", i === band && band === 3);
+      });
+      $("result-read").textContent = band === 3
+        ? "→ 一般的な目安の10%を超えています"
+        : "→ 一般的な目安の10%以下です（安全の保証ではありません）";
+      $("result-detail").textContent = "計算の内訳\n" +
+        (mode === "mp" ? "・母乳中の濃度 ＝ 血中濃度 " + fmt(v.conc, 3) + " " + cu.u + " × M/P比 " + fmt(v.mp, 3) + " ＝ " + fmt(milk, 3) + " ng/mL\n" : "") +
+        "・赤ちゃんが受け取る量 ＝ " + fmt(milk, 3) + " ng/mL × " + fmt(v.intake) + " mL/kg/日 ＝ " + fmt(infant, 3) + " μg/kg/日\n" +
+        "・お母さんの量 ＝ " + fmt(v.dose, 3) + " " + du.u + "/日 ÷ " + fmt(v.bw) + " kg ＝ " + fmt(mother, 3) + " μg/kg/日\n" +
+        "・RID ＝ " + fmt(infant, 3) + " ÷ " + fmt(mother, 3) + " × 100 ＝ " + fmt(rid) + "%";
+      if (warn.length) { $("warning-box").textContent = warn.join("\n"); $("warning-box").hidden = false; }
+      $("result-box").hidden = false;
+      $("result-box").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    app.querySelectorAll("#mode button").forEach((b) => b.addEventListener("click", () => {
+      if (mode === b.dataset.mode) return;
+      mode = b.dataset.mode;
+      app.querySelectorAll("#mode button").forEach((x) => x.classList.toggle("active", x === b));
+      $("field-mp").hidden = mode !== "mp";
+      $("conc-label").textContent = mode === "mp" ? "① お母さんの血中濃度（平均）" : "① 母乳中の濃度（平均）";
+      $("conc").value = ""; // 母乳の濃度と血中濃度の取り違えを防ぐ
+      $("mp").value = "";
+      clearError($("conc")); clearError($("mp"));
+      hide();
+    }));
+    ["conc-unit", "dose-unit"].forEach((id) => app.querySelectorAll("#" + id + " .unit-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        app.querySelectorAll("#" + id + " .unit-btn").forEach((x) => x.classList.toggle("active", x === b));
+        hide();
+      })));
+    $("calc-btn").addEventListener("click", calculate);
+    $("clear-btn").addEventListener("click", () => {
+      ids.forEach((k) => { $(k).value = k === "intake" ? "150" : ""; clearError($(k)); });
+      hide();
+    });
+    ids.forEach((k) => {
+      $(k).addEventListener("input", () => { clearError($(k)); hide(); });
+      $(k).addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { $(k).blur(); calculate(); } });
+    });
+  })();
+  </script>
+
+  <footer class="foot"><p>個人用ツール。計算結果は参考値です。必ずダブルチェックしてから使ってください。</p></footer>
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
