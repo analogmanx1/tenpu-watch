@@ -53,7 +53,8 @@
   </form>
 </div>
 <details class="help" open><summary>使い方</summary><p class="small">薬剤名(一般名・販売名)や企業名を入れると候補が出ます。<b>候補をクリックすると添付文書(PDF)が新しいタブで開きます</b>。
-スペース区切りで絞り込み(例: <code>アリピプラゾール 大塚</code>)。ひらがな/全角半角の違いは気にしなくてOK。候補の下に<b>規格ごとの薬価</b>も出ます。</p></details>
+スペース区切りで絞り込み(例: <code>アリピプラゾール 大塚</code>)。ひらがな/全角半角の違いは気にしなくてOK。候補の下に<b>規格ごとの薬価</b>も出ます。
+先発名で探すと、その下に<b>一般名が同じ薬</b>(後発品など)も並びます。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
 <div id="res"></div>
@@ -62,7 +63,7 @@
 <script src="../assets/hist.js"></script>
 <script>
 (async function(){
-  const PDFB="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/", PACKB="https://www.info.pmda.go.jp/go/pack/", DB="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/GeneralList/", YOPEN=3;
+  const PDFB="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/", PACKB="https://www.info.pmda.go.jp/go/pack/", DB="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/GeneralList/", YOPEN=3, DMIN=3, DMAX=8;
   const q=document.getElementById('q'), res=document.getElementById('res'), cnt=document.getElementById('cnt');
   const form=document.getElementById('pmdaForm'), pn=document.getElementById('pmdaName');
   form.addEventListener('submit',e=>{ if(!q.value.trim()){e.preventDefault();q.focus();return;} pn.value=q.value.trim(); });
@@ -73,7 +74,7 @@
   const items=data.items||[], cats=(data.meta||{}).categories||{};
   // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
   const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
-  items.forEach(e=>{ e._g=norm(e.g); e._n=norm(e.n); e._c=norm(e.c); e._h=e._g+' '+e._n+' '+e._c; });
+  items.forEach(e=>{ e._g=norm(e.g); e._n=norm(e.n); e._c=norm(e.c); e._h=e._g+' '+e._n+' '+e._c; e._k=e._g.replace(/水和物/g,''); });   // _k=成分の見分け用(「ダサチニブ」と「ダサチニブ水和物」を同じ成分とみなす)
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const pdf=u=>PDFB+u;
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
@@ -86,6 +87,19 @@
     const tb='<table class="yk">'+p.map(r=>`<tr><td>${esc(r[0])}</td><td>${ykOne(r)}</td></tr>`).join('')+'</table>';
     return p.length<=YOPEN?`<div class="yk">💴 薬価</div>${tb}`:`<details class="yk"><summary>💴 薬価(${p.length}規格)を表示</summary>${tb}</details>`;
   }
+  // 先発名で探したとき(名前の頭が一致・一般名には無い言葉・「会社名」の付かない製品)に、一般名が同じ薬を成分ごとに集める。
+  // 2つ目以降の言葉(OD・25mg など)は、集めた薬にも同じように効かせる。同じ剤形の仲間(e.d が同じ)を先に並べる
+  function dousei(hits,kw){
+    const k0=kw[0]; if(k0.length<DMIN) return [];
+    const src=hits.filter(e=>e._n.startsWith(k0)&&!e._g.includes(k0)&&!e.n.includes('「'));
+    const gs=[...new Set(src.map(e=>e._k))]; if(!gs.length||gs.length>DMAX) return [];
+    const seen=new Set(hits), ds=new Set(src.map(e=>e.d));
+    return gs.map(g=>{
+      const li=items.filter(e=>e._k===g&&!seen.has(e)&&kw.slice(1).every(k=>e._h.includes(k)));
+      li.sort((a,b)=>(ds.has(b.d)-ds.has(a.d))||a.n.localeCompare(b.n,'ja'));
+      return {g:src.find(e=>e._k===g).g, li};
+    }).filter(x=>x.li.length);
+  }
   function run(){
     const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}件。薬剤名を入力してください`; res.innerHTML=''; if(hist)hist.show(); return; }
@@ -94,9 +108,10 @@
     let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
     hits.forEach(e=>{ e._s=(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._g.includes(k0)||e._n.includes(k0))?1:2; });
     hits.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||a.n.localeCompare(b.n,'ja'));
+    const same=dousei(hits,kw), sameN=same.reduce((a,x)=>a+x.li.length,0);
     const total=hits.length; hits=hits.slice(0,200);
-    cnt.textContent=`${total.toLocaleString()}件`+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
-    res.innerHTML=hits.map(e=>{
+    cnt.textContent=`${total.toLocaleString()}件`+(sameN?` + 一般名が同じ薬 ${sameN.toLocaleString()}件`:'')+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
+    const card=e=>{
       const f=e.f||[]; const first=f[0]||{};
       const date=first.t?` <span class="small">(${esc(first.t)} 更新)</span>`:'';
       const htmlLink=first.u?` <a class="small" href="${esc(packHtml(first.u))}" target="_blank" rel="noopener">HTML版 ↗</a>`:'';
@@ -104,7 +119,8 @@
       const cat=cats[e.e]?` ｜ ${esc(cats[e.e])}`:'';
       const detail=e.d?` <a class="small" href="${esc(DB+e.d)}" target="_blank" rel="noopener">PMDA詳細 ↗</a>`:'';
       return `<div class="hit"><a class="ifa" href="${esc(pdf(first.u||''))}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)}</a>${date}<br><span class="small">${esc(e.g)} ｜ ${esc(e.c)}${cat}</span>${htmlLink}${detail}${multi}${yakka(e)}</div>`;
-    }).join('');
+    };
+    res.innerHTML=hits.map(card).join('')+same.map(x=>`<h2 class="dousei">一般名が同じ薬<span>${esc(x.g)} ｜ ${x.li.length}件</span></h2>`+x.li.map(card).join('')).join('');
   }
   q.addEventListener('input',run);
   if(location.hash){ q.value=decodeURIComponent(location.hash.slice(1)); }
