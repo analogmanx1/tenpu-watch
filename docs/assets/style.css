@@ -169,7 +169,7 @@ table.yrt td{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:to
 .hyr mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
 .hylb{display:inline-block;font-size:.78rem;font-weight:700;color:var(--mut);margin-right:.5rem}
 .hyn{font-weight:600}.hy2{font-size:1.05rem;margin-top:1.3rem}.hyfree>summary{font-weight:700}
-/* ---- 添付文書検索: 先発名で探したときの「一般名が同じ薬」の見出し ---- */
+/* ---- 添付文書検索・IF検索: 先発名で探したときの「一般名が同じ薬」の見出し ---- */
 h2.dousei{margin:22px 0 4px;padding:8px 12px;font-size:1.05rem;border:0;border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
 h2.dousei span{display:block;font-size:.88rem;font-weight:normal}
 /* ---- 添付文書検索の薬価(規格が YAKKA_OPEN_MAX 個までは表、多いと畳む) ---- */

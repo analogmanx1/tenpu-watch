@@ -73,7 +73,7 @@ HEIYO_TITLE = "併用禁忌チェック"   # 2026-12-06 追加。選んだ薬の
 SONOTA_TITLE = "その他"   # 2026-12-16 追加。たまに使う表などをしまっておくページ(中身は docs/tools/ の、tool-group が sonota のHTML)
 KYOKYU_MAX = 300   # 供給状況検索: 一度に表示する件数の上限(多いときは「もう少し絞って」と出す)
 MOBILE_MAX = 800   # この幅(px)以下を「スマホ表示」にする(CSSの @media と nav.js の両方に入る。1か所で変えられる)
-DOUSEI_MIN = 3       # 添付文書検索: 先発名をこの文字数以上打ったら「一般名が同じ薬」(後発品など)も下に出す
+DOUSEI_MIN = 3       # 添付文書検索・IF検索: 先発名をこの文字数以上打ったら「一般名が同じ薬」(後発品など)も下に出す
 DOUSEI_MAX = 8       # 同上: 当てはまる成分がこの数より多い言葉(「ツムラ」など)では出さない
 YAKKA_OPEN_MAX = 3   # 添付文書検索の薬価: 規格がこの数までなら最初から表示、多いと「薬価(◯規格)を表示 ▾」で畳む
 IF_PDF_BASE ="https://www.info.pmda.go.jp/go/interview/"                 # if_index.py の IF_BASE と同じ
@@ -699,7 +699,7 @@ table.yrt td{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:to
 .hyr mark{background:var(--hl);color:inherit;padding:0 .1rem;border-radius:.2rem}
 .hylb{display:inline-block;font-size:.78rem;font-weight:700;color:var(--mut);margin-right:.5rem}
 .hyn{font-weight:600}.hy2{font-size:1.05rem;margin-top:1.3rem}.hyfree>summary{font-weight:700}
-/* ---- 添付文書検索: 先発名で探したときの「一般名が同じ薬」の見出し ---- */
+/* ---- 添付文書検索・IF検索: 先発名で探したときの「一般名が同じ薬」の見出し ---- */
 h2.dousei{margin:22px 0 4px;padding:8px 12px;font-size:1.05rem;border:0;border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
 h2.dousei span{display:block;font-size:.88rem;font-weight:normal}
 /* ---- 添付文書検索の薬価(規格が YAKKA_OPEN_MAX 個までは表、多いと畳む) ---- */
@@ -825,6 +825,27 @@ def if_summary(idx: dict | None, flag: str = "--if-index") -> str:
     return f"一覧データ: {str(m.get('fetched_at') or '')[:10]} 時点・{m.get('count', len(idx.get('items') or [])):,}件"
 
 
+# 「一般名が同じ薬」の共通部品(添付文書検索・IF検索の両ページの <script> に差し込む。items と esc を使うので、その後ろに置く)
+DOUSEI_JS = """  // 先発名で探したとき(名前の頭が一致・一般名には無い言葉・「会社名」の付かない製品)に、一般名が同じ薬を成分ごとに集める。
+  // 2つ目以降の言葉(OD・25mg など)は、集めた薬にも同じように効かせる。同じ剤形の仲間(e.d が同じ)を先に並べる
+  const DMIN=__DMIN__, DMAX=__DMAX__;
+  items.forEach(e=>{ e._k=e._g.replace(/水和物/g,''); });   // _k=成分の見分け用(「ダサチニブ」と「ダサチニブ水和物」を同じ成分とみなす)
+  function dousei(hits,kw){
+    const k0=kw[0]; if(k0.length<DMIN) return [];
+    const src=hits.filter(e=>e._n.startsWith(k0)&&!e._g.includes(k0)&&!e.n.includes('「'));
+    const gs=[...new Set(src.map(e=>e._k))]; if(!gs.length||gs.length>DMAX) return [];
+    const seen=new Set(hits), ds=new Set(src.map(e=>e.d));
+    return gs.map(g=>{
+      const li=items.filter(e=>e._k===g&&!seen.has(e)&&kw.slice(1).every(k=>e._h.includes(k)));
+      li.sort((a,b)=>(ds.has(b.d)-ds.has(a.d))||a.n.localeCompare(b.n,'ja'));
+      return {g:src.find(e=>e._k===g).g, li};
+    }).filter(x=>x.li.length);
+  }
+  const douseiCnt=same=>{ const n=same.reduce((a,x)=>a+x.li.length,0); return n?` + 一般名が同じ薬 ${n.toLocaleString()}件`:''; };
+  const douseiHtml=(same,card)=>same.map(x=>`<h2 class="dousei">一般名が同じ薬<span>${esc(x.g)} ｜ ${x.li.length}件</span></h2>`+x.li.map(card).join('')).join('');
+""".replace("__DMIN__", str(DOUSEI_MIN)).replace("__DMAX__", str(DOUSEI_MAX))
+
+
 def render_if_page(idx: dict | None) -> str:
     """薬剤名を打つ → 候補が即出る → クリックでIF(PDF)。保険で「PMDAで最新を検索」フォーム(別タブ)も付ける"""
     hidden = "".join(
@@ -842,7 +863,8 @@ def render_if_page(idx: dict | None) -> str:
   </form>
 </div>
 <details class="help" open><summary>使い方</summary><p class="small">薬剤名(一般名・販売名)や企業名を入れると候補が出ます。<b>候補をクリックするとインタビューフォーム(PDF)が新しいタブで開きます</b>。
-スペース区切りで絞り込み(例: <code>アリピプラゾール 明治</code>)。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
+スペース区切りで絞り込み(例: <code>アリピプラゾール 明治</code>)。ひらがな/全角半角の違いは気にしなくてOK。
+先発名で探すと、その下に<b>一般名が同じ薬</b>(後発品など)も並びます。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
 <div id="res"></div>
@@ -864,7 +886,7 @@ def render_if_page(idx: dict | None) -> str:
   items.forEach(e=>{{ e._g=norm(e.g); e._n=norm(e.n); e._c=norm(e.c); e._h=e._g+' '+e._n+' '+e._c; }});
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
   const pdf=u=>u.startsWith('http')?u:IFB+u+'.pdf';
-  function run(){{
+{DOUSEI_JS}  function run(){{
     const kw=q.value.normalize('NFKC').trim().split(/\\s+/).filter(Boolean).map(norm);
     if(!kw.length){{ cnt.textContent=`全${{items.length.toLocaleString()}}件。薬剤名を入力してください`; res.innerHTML=''; if(hist)hist.show(); return; }}
     if(hist)hist.hide();
@@ -872,15 +894,17 @@ def render_if_page(idx: dict | None) -> str:
     let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
     hits.forEach(e=>{{ e._s=(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._g.includes(k0)||e._n.includes(k0))?1:2; }});
     hits.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||a.n.localeCompare(b.n,'ja'));
+    const same=dousei(hits,kw);
     const total=hits.length; hits=hits.slice(0,200);
-    cnt.textContent=`${{total.toLocaleString()}}件`+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
-    res.innerHTML=hits.map(e=>{{
+    cnt.textContent=`${{total.toLocaleString()}}件`+douseiCnt(same)+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
+    const card=e=>{{
       const f=e.f||[]; const first=f[0]||{{}};
       const multi=f.length>1?'<div class="small ifmulti">IFが複数あります: '+f.map(x=>`<a href="${{esc(pdf(x.u))}}" data-hl="${{esc(e.n+' '+(x.t||'IF'))}}" target="_blank" rel="noopener">📘 ${{esc(x.t||'IF')}}</a>`).join(' ／ ')+'</div>':'';
       const cat=cats[e.e]?` ｜ ${{esc(cats[e.e])}}`:'';
       const detail=e.d?` <a class="small" href="${{esc(DB+e.d)}}" target="_blank" rel="noopener">PMDA詳細 ↗</a>`:'';
       return `<div class="hit"><a class="ifa" href="${{esc(pdf(first.u||''))}}" data-hl="${{esc(e.n)}}" target="_blank" rel="noopener">📘 ${{esc(e.n)}}</a><br><span class="small">${{esc(e.g)}} ｜ ${{esc(e.c)}}${{cat}}</span>${{detail}}${{multi}}</div>`;
-    }}).join('');
+    }};
+    res.innerHTML=hits.map(card).join('')+douseiHtml(same,card);
   }}
   q.addEventListener('input',run);
   if(location.hash){{ q.value=decodeURIComponent(location.hash.slice(1)); }}
@@ -926,7 +950,7 @@ def render_tenpu_page(idx: dict | None, yakka: dict | None = None, ystats: dict 
 <script src="../assets/hist.js"></script>
 <script>
 (async function(){{
-  const PDFB={json.dumps(TENPU_PDF_BASE)}, PACKB={json.dumps(PACK_HTML_BASE)}, DB={json.dumps(IF_DETAIL_BASE)}, YOPEN={YAKKA_OPEN_MAX}, DMIN={DOUSEI_MIN}, DMAX={DOUSEI_MAX};
+  const PDFB={json.dumps(TENPU_PDF_BASE)}, PACKB={json.dumps(PACK_HTML_BASE)}, DB={json.dumps(IF_DETAIL_BASE)}, YOPEN={YAKKA_OPEN_MAX};
   const q=document.getElementById('q'), res=document.getElementById('res'), cnt=document.getElementById('cnt');
   const form=document.getElementById('pmdaForm'), pn=document.getElementById('pmdaName');
   form.addEventListener('submit',e=>{{ if(!q.value.trim()){{e.preventDefault();q.focus();return;}} pn.value=q.value.trim(); }});
@@ -937,7 +961,7 @@ def render_tenpu_page(idx: dict | None, yakka: dict | None = None, ystats: dict 
   const items=data.items||[], cats=(data.meta||{{}}).categories||{{}};
   // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
   const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\\u3041-\\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\\s+/g,'');
-  items.forEach(e=>{{ e._g=norm(e.g); e._n=norm(e.n); e._c=norm(e.c); e._h=e._g+' '+e._n+' '+e._c; e._k=e._g.replace(/水和物/g,''); }});   // _k=成分の見分け用(「ダサチニブ」と「ダサチニブ水和物」を同じ成分とみなす)
+  items.forEach(e=>{{ e._g=norm(e.g); e._n=norm(e.n); e._c=norm(e.c); e._h=e._g+' '+e._n+' '+e._c; }});
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
   const pdf=u=>PDFB+u;
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
@@ -950,20 +974,7 @@ def render_tenpu_page(idx: dict | None, yakka: dict | None = None, ystats: dict 
     const tb='<table class="yk">'+p.map(r=>`<tr><td>${{esc(r[0])}}</td><td>${{ykOne(r)}}</td></tr>`).join('')+'</table>';
     return p.length<=YOPEN?`<div class="yk">💴 薬価</div>${{tb}}`:`<details class="yk"><summary>💴 薬価(${{p.length}}規格)を表示</summary>${{tb}}</details>`;
   }}
-  // 先発名で探したとき(名前の頭が一致・一般名には無い言葉・「会社名」の付かない製品)に、一般名が同じ薬を成分ごとに集める。
-  // 2つ目以降の言葉(OD・25mg など)は、集めた薬にも同じように効かせる。同じ剤形の仲間(e.d が同じ)を先に並べる
-  function dousei(hits,kw){{
-    const k0=kw[0]; if(k0.length<DMIN) return [];
-    const src=hits.filter(e=>e._n.startsWith(k0)&&!e._g.includes(k0)&&!e.n.includes('「'));
-    const gs=[...new Set(src.map(e=>e._k))]; if(!gs.length||gs.length>DMAX) return [];
-    const seen=new Set(hits), ds=new Set(src.map(e=>e.d));
-    return gs.map(g=>{{
-      const li=items.filter(e=>e._k===g&&!seen.has(e)&&kw.slice(1).every(k=>e._h.includes(k)));
-      li.sort((a,b)=>(ds.has(b.d)-ds.has(a.d))||a.n.localeCompare(b.n,'ja'));
-      return {{g:src.find(e=>e._k===g).g, li}};
-    }}).filter(x=>x.li.length);
-  }}
-  function run(){{
+{DOUSEI_JS}  function run(){{
     const kw=q.value.normalize('NFKC').trim().split(/\\s+/).filter(Boolean).map(norm);
     if(!kw.length){{ cnt.textContent=`全${{items.length.toLocaleString()}}件。薬剤名を入力してください`; res.innerHTML=''; if(hist)hist.show(); return; }}
     if(hist)hist.hide();
@@ -971,9 +982,9 @@ def render_tenpu_page(idx: dict | None, yakka: dict | None = None, ystats: dict 
     let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
     hits.forEach(e=>{{ e._s=(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._g.includes(k0)||e._n.includes(k0))?1:2; }});
     hits.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||a.n.localeCompare(b.n,'ja'));
-    const same=dousei(hits,kw), sameN=same.reduce((a,x)=>a+x.li.length,0);
+    const same=dousei(hits,kw);
     const total=hits.length; hits=hits.slice(0,200);
-    cnt.textContent=`${{total.toLocaleString()}}件`+(sameN?` + 一般名が同じ薬 ${{sameN.toLocaleString()}}件`:'')+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
+    cnt.textContent=`${{total.toLocaleString()}}件`+douseiCnt(same)+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
     const card=e=>{{
       const f=e.f||[]; const first=f[0]||{{}};
       const date=first.t?` <span class="small">(${{esc(first.t)}} 更新)</span>`:'';
@@ -983,7 +994,7 @@ def render_tenpu_page(idx: dict | None, yakka: dict | None = None, ystats: dict 
       const detail=e.d?` <a class="small" href="${{esc(DB+e.d)}}" target="_blank" rel="noopener">PMDA詳細 ↗</a>`:'';
       return `<div class="hit"><a class="ifa" href="${{esc(pdf(first.u||''))}}" data-hl="${{esc(e.n)}}" target="_blank" rel="noopener">📕 ${{esc(e.n)}}</a>${{date}}<br><span class="small">${{esc(e.g)}} ｜ ${{esc(e.c)}}${{cat}}</span>${{htmlLink}}${{detail}}${{multi}}${{yakka(e)}}</div>`;
     }};
-    res.innerHTML=hits.map(card).join('')+same.map(x=>`<h2 class="dousei">一般名が同じ薬<span>${{esc(x.g)}} ｜ ${{x.li.length}}件</span></h2>`+x.li.map(card).join('')).join('');
+    res.innerHTML=hits.map(card).join('')+douseiHtml(same,card);
   }}
   q.addEventListener('input',run);
   if(location.hash){{ q.value=decodeURIComponent(location.hash.slice(1)); }}
