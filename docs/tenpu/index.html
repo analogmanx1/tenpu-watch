@@ -72,8 +72,16 @@
   let data;
   try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
   const items=data.items||[], cats=(data.meta||{}).categories||{};
-  // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   items.forEach(e=>{ e._g=norm(e.g); e._n=norm(e.n); e._c=norm(e.c); e._h=e._g+' '+e._n+' '+e._c; });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const pdf=u=>PDFB+u;
@@ -105,7 +113,7 @@
   const douseiCnt=same=>{ const n=same.reduce((a,x)=>a+x.li.length,0); return n?` + 一般名が同じ薬 ${n.toLocaleString()}件`:''; };
   const douseiHtml=(same,card)=>same.map(x=>`<h2 class="dousei">一般名が同じ薬<span>${esc(x.g)} ｜ ${x.li.length}件</span></h2>`+x.li.map(card).join('')).join('');
   function run(){
-    const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    const kw=findWords(q.value,w=>items.some(e=>w.every(k=>e._h.includes(k))));
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}件。薬剤名を入力してください`; res.innerHTML=''; if(hist)hist.show(); return; }
     if(hist)hist.hide();
     const k0=kw[0];

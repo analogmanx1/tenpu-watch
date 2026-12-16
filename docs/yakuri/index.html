@@ -67,8 +67,16 @@
   let data;
   try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
   const items=data.items||[];
-  // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   items.forEach(e=>{ e._g=norm(e.g); e._n=norm(e.n); e._h=e._g+' '+e._n+' '+norm(e.c); });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
@@ -95,7 +103,7 @@
     const foot=[oneG?tops[0].g:'',oneC?tops[0].c:''].filter(Boolean).map(esc).join(' ｜ ');
     return tops.map(e=>`<div class="fkt"><a class="fkopen" href="#">${icon} ${esc(e.n)}</a>${sub(e)?` <span class="small">${sub(e)}</span>`:''}</div>`).join('')+(foot?`<span class="small">${foot}</span>`:'');
   }
-  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の「ほかに同じ記載の製品」の中)</p>`:'';
+  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の畳んである所の中)</p>`:'';
   const pdfLinks=es=>es.map(e=>`<span class="fksrc"><a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a></span>`).join('');
 
   // 中身(18. 薬効薬理の見出し・本文・表)は b/00.json〜 に分けてあり、開いたときにそのファイルだけ読む
@@ -157,7 +165,7 @@
     if(a&&hist&&a.dataset.hl) hist.addOpen(a.dataset.hl,a.href);
   });
   function run(){
-    const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    const kw=findWords(q.value,w=>items.some(e=>w.every(k=>e._h.includes(k))));
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}製品。薬剤名を入力してください`; res.innerHTML=''; groups=[]; if(hist)hist.show(); return; }
     if(hist)hist.hide();
     const k0=kw[0];
@@ -166,15 +174,15 @@
     hits.sort((a,b)=>a._s-b._s||a.n.localeCompare(b.n,'ja'));
     // 薬効薬理の記載がまったく同じ製品(後発品どうしなど)は1つにまとめる。IFのある製品を代表にする
     const m=new Map();
-    hits.forEach(e=>{ if(!m.has(e.h)) m.set(e.h,{h:e.h,list:[]}); m.get(e.h).list.push(e); });
+    hits.forEach(e=>{ const k=e.h||'-'+(e._g||e._n); if(!m.has(k)) m.set(k,{h:e.h,list:[]}); m.get(k).list.push(e); });   // 章が無い製品(h=空)は成分ごとに分ける
     groups=[...m.values()];
     groups.forEach(g=>{ g._s=Math.min(...g.list.map(e=>e._s)); g.list.sort((a,b)=>a._s-b._s||(b.i?1:0)-(a.i?1:0)); g.g=g.list[0].g; });
-    groups.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||b.list.length-a.list.length||a.list[0].n.localeCompare(b.list[0].n,'ja'));
-    const total=groups.length; groups=groups.slice(0,100);
-    cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${total.toLocaleString()}通り`+(total>100?'(先頭100通りを表示。もう少し絞ってください)':'')+'。薬の名前をクリックすると薬理作用が出ます';
+    groups.sort((a,b)=>a._s-b._s||(a.h?0:1)-(b.h?0:1)||a.g.localeCompare(b.g,'ja')||b.list.length-a.list.length||a.list[0].n.localeCompare(b.list[0].n,'ja'));
+    const total=groups.length, none=groups.filter(g=>!g.h).length; groups=groups.slice(0,100);
+    cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${(total-none).toLocaleString()}通り`+(none?`・「薬効薬理」の章なし${none.toLocaleString()}成分`:'')+(total>100?'(先頭100個を表示。もう少し絞ってください)':'')+(total?'。薬の名前をクリックすると薬理作用が出ます':'');
     res.innerHTML=groups.map((g,i)=>{
       const sp=g.sp=splitSame(g.list), n=sp.rest.length;
-      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`+(x.i?`<a href="${esc(ifPdf(x.i))}" data-hl="${esc(x.n)}" target="_blank" rel="noopener"><span class="small">📘 IF ↗</span></a>`:'')).join('')}</div></details>`:'';
+      const same=n?namesHtml(sp)+`<details class="more"><summary>${g.h?'ほかに同じ記載の製品':'ほかに章が無い同じ成分の製品'} ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`+(x.i?`<a href="${esc(ifPdf(x.i))}" data-hl="${esc(x.n)}" target="_blank" rel="noopener"><span class="small">📘 IF ↗</span></a>`:'')).join('')}</div></details>`:'';
       return `<div class="hit" data-i="${i}">${headHtml(g,'🧬')}${same}<div class="fkbody" hidden></div></div>`;
     }).join('');
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く

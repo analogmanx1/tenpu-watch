@@ -84,7 +84,16 @@ DSJP(一般社団法人asTas)は別の団体のサイトです。DSJPの利用�
   const tt=(k,i)=>((T[k]||[])[i])||'';
   // 出荷対応の名前 → 色(通常出荷=s1・限定出荷=s2・供給停止=s5)
   const stc=s=>/停止/.test(s)?'s5':/限定/.test(s)?'s2':'s1';
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   items.forEach(e=>{ e._n=norm(e[5]); e._g=norm(e[2]); e._st=stc(tt('ship',e[10]));
     e._h=e._n+' '+e._g+' '+norm(e[3])+' '+norm(tt('maker',e[6]))+' '+norm(tt('yakko',e[1])); });
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -107,20 +116,20 @@ DSJP(一般社団法人asTas)は別の団体のサイトです。DSJPの利用�
   function run(){
     const w=q.value.normalize('NFKC').trim();
     dsjp.href=w?DSJP+encodeURIComponent(w):DSJPTOP; dsjp.textContent=w?`DSJPで「${w.length>12?w.slice(0,12)+'…':w}」を検索 ↗`:'DSJPで検索 ↗';
-    const kw=w.split(/\s+/).filter(Boolean).map(norm);
+    const kw=findWords(w,w=>items.some(e=>w.every(k=>e._h.includes(k))));
     if(!kw.length&&mode!=='new'){
       cnt.textContent=`全${items.length.toLocaleString()}品目(${tally(items)})。薬の名前を入力してください`;
       res.innerHTML=''; if(hist)hist.show(); return; }
     if(hist)hist.hide();
-    let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));
-    if(mode==='bad') hits=hits.filter(e=>e._st!=='s1');
-    if(mode==='new') hits=hits.filter(e=>e[19]);
+    const all=items.filter(e=>kw.every(k=>e._h.includes(k)));
+    let hits=mode==='bad'?all.filter(e=>e._st!=='s1'):mode==='new'?all.filter(e=>e[19]):all;
     const k0=kw[0]||'';
     hits.forEach(e=>{ e._sc=!k0?0:(e._n.startsWith(k0)||e._g.startsWith(k0))?0:(e._n.includes(k0)||e._g.includes(k0))?1:2; });
     hits.sort((a,b)=>a._sc-b._sc||a[2].localeCompare(b[2],'ja')||a[3].localeCompare(b[3],'ja',{numeric:true})||a[5].localeCompare(b[5],'ja'));
-    const total=hits.length; hits=hits.slice(0,MAX);
-    cnt.textContent=total?`${total.toLocaleString()}品目(${tally(items.filter(e=>kw.every(k=>e._h.includes(k))&&(mode!=='new'||e[19])))})`
-      +(total>MAX?`(先頭${MAX}件を表示。もう少し絞ってください)`:''):'見つかりませんでした(DSJPや厚労省の一覧でも探せます)';
+    const total=hits.length, hits0=hits; hits=hits.slice(0,MAX);
+    cnt.textContent=total?`${total.toLocaleString()}品目(${tally(hits0)})`+(total>MAX?`(先頭${MAX}件を表示。もう少し絞ってください)`:'')
+      :!all.length?'見つかりませんでした(DSJPや厚労省の一覧でも探せます)'
+      :mode==='bad'?`限定出荷・供給停止の品目はありません(通常出荷 ${all.length.toLocaleString()}品目)`:`今回の更新(NEW)の品目はありません(全部で ${all.length.toLocaleString()}品目)`;
     res.innerHTML=hits.map(card).join('');
   }
   q.addEventListener('input',run);

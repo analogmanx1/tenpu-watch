@@ -56,13 +56,22 @@
 (async function(){
   const data = await (await fetch('search.json')).json();
   const q=document.getElementById('q'), res=document.getElementById('res'), cnt=document.getElementById('cnt');
-  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase();
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
+  data.forEach(e=>{ e._h=[e.t,e.g,e.c,e.p].map(norm).join(' '); });
   function run(){
-    const kw=norm(q.value).trim().split(/\s+/).filter(Boolean);
-    let hits=data;
-    if(kw.length){hits=data.filter(e=>{const h=norm(e.t+' '+e.g+' '+e.c+' '+e.p);return kw.every(k=>h.includes(k));});}
-    hits=hits.slice(0,300);
-    cnt.textContent=kw.length?`${hits.length}件(最大300件表示)`:`全${data.length}件`;
+    const kw=findWords(q.value,w=>data.some(e=>w.every(k=>e._h.includes(k))));
+    let hits=kw.length?data.filter(e=>kw.every(k=>e._h.includes(k))):data;
+    const total=hits.length; hits=hits.slice(0,300);
+    cnt.textContent=(kw.length?'':'全')+`${total.toLocaleString()}件`+(total>300?'(新しい順に先頭300件を表示)':'');
     res.innerHTML=hits.map(e=>`<div class="hit"><a href="days/${esc(e.d)}.html#${esc(e.k)}">${esc(e.d)}</a> <span class="badge ${e.r==='更新'?'upd':e.r==='新規'?'new':'oth'}">${esc(e.r)}</span> <b>${esc(e.t)}</b>${e.i?' <span class="impmark">⚠</span>':''}<br><span class="small">${esc(e.g)} ｜ ${esc(e.c)}${e.p?' ｜ 改訂: '+esc(e.p):''}</span></div>`).join('');
   }
   function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}

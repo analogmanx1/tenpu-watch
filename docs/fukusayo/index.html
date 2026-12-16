@@ -91,8 +91,16 @@
   let data;
   try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
   const items=data.items||[];
-  // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   items.forEach(e=>{ e._g=norm(e.g); e._n=norm(e.n); e._h=e._g+' '+e._n+' '+norm(e.c); });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
@@ -118,7 +126,7 @@
     const foot=[oneG?tops[0].g:'',oneC?tops[0].c:''].filter(Boolean).map(esc).join(' ｜ ');
     return tops.map(e=>`<div class="fkt"><a class="fkopen" href="#">${icon} ${esc(e.n)}</a>${sub(e)?` <span class="small">${sub(e)}</span>`:''}</div>`).join('')+(foot?`<span class="small">${foot}</span>`:'');
   }
-  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の「ほかに同じ記載の製品」の中)</p>`:'';
+  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の畳んである所の中)</p>`:'';
   const pdfLinks=es=>es.map(e=>`<span class="fksrc"><a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a></span>`).join('');
 
   // 中身(帯ごとの副作用)は b/00.json〜 に分けてあり、開いたときにそのファイルだけ読む
@@ -165,9 +173,11 @@
   const hist2=window.searchHistory?window.searchHistory({key:'tenpu-watch:fukusayo-ae',box:document.getElementById('hist2'),rerun:w=>{q.value=w;run();}}):null;
   const aeser=document.getElementById('aeser'), aemin=document.getElementById('aemin');
   let mode='drug', rev=null, revP=null, aeG=[], aeKw=[];
+  // 添付文書は「Stevens-Johnson症候群」と英語で書くので、カタカナ(スティーブンス・ジョンソン)と略語(SJS)でも当たるようにする
+  const aeNorm=t=>{ const n=norm(t); return /stevens/.test(n)?n+' '+norm('スティーブンス・ジョンソン症候群')+' sjs':n; };
   function loadRev(){
     if(!revP) revP=fetch('rev.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{
-      d._n=d.r.map(r=>norm(r[2]));
+      d._n=d.r.map(r=>aeNorm(r[2]));
       d.byH={}; items.forEach(e=>{ if(e.h&&d.h[e.h]) (d.byH[e.h]=d.byH[e.h]||[]).push(e); });
       rev=d; return d;
     }).catch(e=>{ revP=null; throw e; });
@@ -182,7 +192,8 @@
     if(/[ァ-ヶ]/.test(c)) return `[${c}${String.fromCharCode(c.charCodeAt(0)-0x60)}]`;
     return reEsc(c);
   }
-  function kwRe(){ try{ return new RegExp('('+aeKw.map(w=>[...w].map(charPat).join('\\s*')).join('|')+')','gi'); }catch(e){ return null; } }
+  const SKIP="[\\s\\-\u2010-\u2015\u2212・'\u2018\u2019]";
+  function kwRe(){ try{ return new RegExp('('+aeKw.map(w=>[...w].filter(c=>norm(c)).map(charPat).join(SKIP+'*')).filter(Boolean).join('|')+')','gi'); }catch(e){ return null; } }
   // cut>0 のときは、探した言葉のまわりだけ短く見せる(一覧用。全文は開いたときに出す)
   function hl(text,cut){
     let t=(text||'').normalize('NFKC');
@@ -206,7 +217,7 @@
       try{ await loadRev(); }catch(e){ cnt.textContent='副作用の一覧を読み込めませんでした。時間をおいて開き直してください'; return; }
       if(mode!=='ae'||q.value.normalize('NFKC').trim()!==raw) return;   // 読み込み中に入力が変わったら、そちらの検索に任せる
     }
-    aeKw=kw; const nk=kw.map(norm);
+    aeKw=kw; const nk=toWords(kw);
     const serOnly=aeser.checked, minp=+aemin.value;
     const ok=new Uint8Array(rev.r.length);
     rev.r.forEach((r,i)=>{ if(serOnly&&!r[1])return; if(minp>0&&rev.f[r[0]][4]<minp)return; const t=rev._n[i]; if(nk.every(k=>t.includes(k))) ok[i]=1; });
@@ -281,14 +292,17 @@
     const m=new Map();
     const put=(t,k,i)=>{ t=(t||'').normalize('NFKC').trim(); if(t.length<2) return; const n=norm(t); let x=m.get(n); if(!x){ x={t,k:'',_n:n,s:new Set()}; m.set(n,x); } if(k) x.k=k; x.s.add(i); };
     items.forEach((e,i)=>{
-      const n=(e.n||'').normalize('NFKC'), j=n.search(FORM), b=j>0?n.slice(0,j):n;
-      put(b.length>=2?b:n,'',i); put(e.g,'成分',i);
+      (e.n||'').split('／').forEach((x,xi)=>{   // 1枚の添付文書に複数の名前(例: クラリス錠／クラリスドライシロップ)があるときは全部
+        const n=x.normalize('NFKC').trim(); if(xi&&/^[\d.,]*\s*(mg|μg|g|mL|%|単位)/i.test(n)) return;   // 「／0.5mL」のような規格だけの続きは除く
+        const j=n.search(FORM), b=j>0?n.slice(0,j):n; put(b.length>=2?b:n,'',i);
+      });
+      put(e.g,'成分',i);
     });
     SUG=[...m.values()]; SUG.forEach(x=>{ x.n=x.s.size; delete x.s; });
     return SUG;
   }
   function sugFind(v){
-    const w=v.split(/\s+/).filter(Boolean).map(norm); if(!w.length) return [];
+    const w=words(v); if(!w.length) return [];
     const k0=w[0], out=[];
     for(const x of sugList()){ if(!w.every(k=>x._n.includes(k))) continue; x._s=x._n.startsWith(k0)?0:1; out.push(x); }
     out.sort((a,b)=>a._s-b._s||b.n-a.n||a.t.length-b.t.length);
@@ -340,7 +354,7 @@
   // 表になっていない本文(x)がある薬だけ、中身ファイルを読んで本文からも探す
   async function xHit(h,nk){
     if(rev.x&&!rev._x.has(h)) return '';
-    try{ const d=await body(h); const x=d&&d.x; return x&&nk.every(k=>norm(x).includes(k))?x:''; }catch(e){ return ''; }
+    try{ const d=await body(h); const x=d&&d.x; return x&&nk.every(k=>aeNorm(x).includes(k))?x:''; }catch(e){ return ''; }
   }
   async function judge(x,nk){
     x.ds=[...x.ds.values()];
@@ -355,7 +369,7 @@
     x.n=x.ds.reduce((s,v)=>s+v.list.length,0);
   }
   async function chkDrug(d,nk){
-    const w=d.split(/\s+/).filter(Boolean).map(norm), k0=w[0];
+    const w=findWords(d,w=>items.some(e=>w.every(k=>e._h.includes(k)))), k0=w[0];
     const G=new Map();
     items.forEach(e=>{
       if(!w.every(k=>e._h.includes(k))) return;
@@ -402,12 +416,12 @@
     }
     if(rev.x&&!rev._x) rev._x=new Set(rev.x);
     // 「アムロジピン メトホルミン」のように空白で並べて何も当たらないときは、空白でも区切り直す
-    const drugs=[];
+    const drugs=[], any=z=>items.some(e=>z.every(k=>e._h.includes(k)));
     chunks.forEach(c=>{
       const w=c.split(/\s+/).filter(Boolean);
-      if(w.length>1&&!items.some(e=>w.every(k=>e._h.includes(norm(k))))) drugs.push(...w); else drugs.push(c);
+      if(w.length>1&&!any(findWords(c,any))) drugs.push(...w); else drugs.push(c);
     });
-    const nk=kw.map(norm);
+    const nk=toWords(kw);
     cnt.textContent='確認中…';
     const out=[];
     for(const d of drugs){ out.push(await chkDrug(d,nk)); if(seq!==ckSeq) return; }
@@ -444,7 +458,7 @@
   function run(){
     if(mode==='ae') return aeRun();
     if(mode==='chk') return chkRun();
-    const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    const kw=findWords(q.value,w=>items.some(e=>w.every(k=>e._h.includes(k))));
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}製品。薬剤名を入力してください`; res.innerHTML=''; groups=[]; if(hist)hist.show(); return; }
     if(hist)hist.hide();
     const k0=kw[0];
@@ -453,15 +467,15 @@
     hits.sort((a,b)=>a._s-b._s||a.n.localeCompare(b.n,'ja'));
     // 副作用の記載がまったく同じ製品(後発品どうしなど)は1つにまとめる
     const m=new Map();
-    hits.forEach(e=>{ if(!m.has(e.h)) m.set(e.h,{h:e.h,list:[]}); m.get(e.h).list.push(e); });
+    hits.forEach(e=>{ const k=e.h||'-'+(e._g||e._n); if(!m.has(k)) m.set(k,{h:e.h,list:[]}); m.get(k).list.push(e); });   // 章が無い製品(h=空)は成分ごとに分ける
     groups=[...m.values()];
     groups.forEach(g=>{ g._s=Math.min(...g.list.map(e=>e._s)); g.g=g.list[0].g; });
-    groups.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||b.list.length-a.list.length||a.list[0].n.localeCompare(b.list[0].n,'ja'));
-    const total=groups.length; groups=groups.slice(0,100);
-    cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${total.toLocaleString()}通り`+(total>100?'(先頭100通りを表示。もう少し絞ってください)':'')+'。薬の名前をクリックすると副作用が出ます';
+    groups.sort((a,b)=>a._s-b._s||(a.h?0:1)-(b.h?0:1)||a.g.localeCompare(b.g,'ja')||b.list.length-a.list.length||a.list[0].n.localeCompare(b.list[0].n,'ja'));
+    const total=groups.length, none=groups.filter(g=>!g.h).length; groups=groups.slice(0,100);
+    cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${(total-none).toLocaleString()}通り`+(none?`・「副作用」の章なし${none.toLocaleString()}成分`:'')+(total>100?'(先頭100個を表示。もう少し絞ってください)':'')+(total?'。薬の名前をクリックすると副作用が出ます':'');
     res.innerHTML=groups.map((g,i)=>{
       const sp=g.sp=splitSame(g.list), n=sp.rest.length;
-      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`).join('')}</div></details>`:'';
+      const same=n?namesHtml(sp)+`<details class="more"><summary>${g.h?'ほかに同じ記載の製品':'ほかに章が無い同じ成分の製品'} ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`).join('')}</div></details>`:'';
       return `<div class="hit" data-i="${i}">${headHtml(g,'📊')}${same}<div class="fkbody" hidden></div></div>`;
     }).join('');
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く

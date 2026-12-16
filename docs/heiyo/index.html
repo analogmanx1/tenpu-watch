@@ -62,7 +62,16 @@
   const PDFB="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/", PACKB="https://www.info.pmda.go.jp/go/pack/", NB=32, SK='tenpu-watch:heiyo:mine', SUGMAX=30;
   const box=document.getElementById('hqs'), cnt=document.getElementById('cnt'), res=document.getElementById('res');
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   const br=s=>esc(s).replace(/\n/g,'<br>');
   const co=c=>(c||'').split(' / ')[0].replace(/^[^／]*／/,'');   // 会社名は最初の1社だけ(「製造販売元／」などは外す)
   const pdf=e=>`<a href="${esc(PDFB+e.u)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(PACKB+e.u.substring(e.u.indexOf('_')+1)+'/')}" target="_blank" rel="noopener">HTML版 ↗</a>`;
@@ -114,7 +123,7 @@
   function closeSug(row){ const s=row.querySelector('.hysug'); s.hidden=true; s.innerHTML=''; row._hits=[]; row._act=-1; }
   function suggest(row){
     const i=row.querySelector('input'), s=row.querySelector('.hysug');
-    const kw=i.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    const kw=findWords(i.value,w=>items.some(e=>w.every(k=>e._h.includes(k))));
     if(!kw.length){ closeSug(row); return; }
     const k0=kw[0];
     let hits=items.filter(e=>kw.every(k=>e._h.includes(k)));

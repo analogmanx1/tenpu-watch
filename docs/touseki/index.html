@@ -70,8 +70,16 @@
   let data;
   try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
   const items=data.items||[], rows=(data.meta||{}).rows||{};
-  // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   items.forEach(e=>{ e._s=(e.s||[]).map(norm); e._g=(e.g||[]).map(norm); e._h=norm(e.n)+' '+e._g.join(' '); });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // 入力の先頭文字 → 白鷺病院の索引ページ(ひらがな→カタカナ、濁点・半濁点と小書きは基本の字に直す)
@@ -83,7 +91,12 @@
     return KANA[c]||'';
   }
   function run(){
-    const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    const any=w=>items.some(e=>w.every(k=>e._h.includes(k)));
+    let kw=findWords(q.value,any), cut='';
+    if(kw.length&&!any(kw)){   // この一覧には規格(500mg など)が載っていないので、規格を入れて当たらないときは規格を外して探す
+      const all=toWords(cutNum(q.value)), z=all.filter(w=>!/^\d[\d.,]*(mg|g|ml|%|μg)?$/.test(w));
+      if(z.length&&z.length<all.length&&any(z)){ kw=z; cut='(この一覧には規格が載っていないので、規格を外して探しました)'; }
+    }
     const rk=rowKey(q.value);
     rowlink.href=rk?IDXB+rk+'.html':IDXT; rowlink.textContent=rk?`白鷺病院の索引(${rows[rk]||rk})を開く ↗`:'白鷺病院の索引を開く ↗';
     if(!kw.length){ cnt.textContent=`全${items.length.toLocaleString()}件。薬剤名を入力してください`; res.innerHTML=''; if(hist)hist.show(); return; }
@@ -93,7 +106,7 @@
     hits.forEach(e=>{ e._sc=(e._s.some(s=>s.startsWith(k0))||e._g.some(g=>g.startsWith(k0)))?0:e._s.some(s=>s.includes(k0))?1:2; });
     hits.sort((a,b)=>a._sc-b._sc||a.n.localeCompare(b.n,'ja'));
     const total=hits.length; hits=hits.slice(0,200);
-    cnt.textContent=`${total.toLocaleString()}件`+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
+    cnt.textContent=`${total.toLocaleString()}件`+cut+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');
     res.innerHTML=hits.map(e=>{
       const gen=(e.g||[]).length?`一般名: ${esc(e.g.join('，'))} ｜ `:'';
       const rl=(e.r||[]).map(k=>`<a href="${esc(IDXB+k+'.html')}" target="_blank" rel="noopener">${esc(rows[k]||k)} ↗</a>`).join(' ');

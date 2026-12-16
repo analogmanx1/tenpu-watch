@@ -54,7 +54,7 @@
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
 <div id="res"></div>
-<p class="small" id="ifmeta">収録: 錠剤・カプセルなど 4,103件(2026-12-16 時点・うち外形図つき 3,390件)。識別コードと外形図は各添付文書(電子添文)の「製剤の性状」欄から自動で抜き出したものです。
+<p class="small" id="ifmeta">収録: 錠剤・カプセルなど 4,360件(2026-12-16 時点・うち外形図つき 3,602件)。識別コードと外形図は各添付文書(電子添文)の「製剤の性状」欄から自動で抜き出したものです。
 外形図は添付文書の図をそのまま表示しているので、実物の色・大きさとは違って見えることがあります。
 識別コードが図でしか載っていない製品は「コードは画像のみ」と表示し(コードの図は赤枠)、薬剤名で検索できます。
 刻印の書かれていない製品・欄の書き方が特殊な製品は出てこないことがあります。<b>最終確認は必ず添付文書本文と現物で行ってください。</b></p>
@@ -70,21 +70,31 @@
   let data;
   try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
   const items=data.items||[], cats=(data.meta||{}).categories||{};
-  // 名前用: ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
   // コード用: 大文字化 + スペース・ハイフン・長音・記号を除く(「DK 505」「dk-505」「ＤＫ５０５」「ACAｰ100」を同じに。両側同じ規則なので長音入りコードもヒットする)
   const normCode=s=>(s||'').normalize('NFKC').toUpperCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s\-‐‑‒–—―−ー・.．,，、。()（）\[\]［］「」:：;；'"~〜_]/g,'');
-  items.forEach(e=>{ e._k=(e.k||[]).map(x=>normCode(x.c)); e._h=norm(e.g+' '+e.n+' '+e.c); });
+  items.forEach(e=>{ e._k=(e.k||[]).map(x=>normCode(x.c)); e._g=norm(e.g); e._n=norm(e.n); e._h=e._g+' '+e._n+' '+norm(e.c); });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';
   function run(){
-    const raw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean);
+    let raw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean);
     if(!raw.length){ cnt.textContent=`識別コードつきの薬 ${items.length.toLocaleString()}件から探せます。刻印の記号を入力してください`; res.innerHTML=''; if(hist)hist.show(); return; }
     if(hist)hist.hide();
-    const kws=raw.map(w=>({c:normCode(w),n:norm(w)}));
-    let hits=items.filter(e=>kws.every(w=>(w.c&&e._k.some(k=>k.includes(w.c)))||(w.n&&e._h.includes(w.n))));
-    const c0=kws[0].c;
-    hits.forEach(e=>{ e._s=c0?(e._k.some(k=>k===c0)?0:e._k.some(k=>k.startsWith(c0))?1:e._k.some(k=>k.includes(c0))?2:3):3; });
+    const find=r=>{ const kws=r.map(w=>({c:normCode(w),n:toWords([w])[0]||''})); return [kws,items.filter(e=>kws.every(w=>(w.c&&e._k.some(k=>k.includes(w.c)))||(w.n&&e._h.includes(w.n))))]; };
+    let [kws,hits]=find(raw);
+    if(!hits.length){ const z=cutNum(q.value); if(z.length>raw.length){ const r=find(z); if(r[1].length) [kws,hits]=r; } }   // 「アムロジピン10mg」など、続けて打って当たらないとき
+    const c0=kws[0].c, n0=kws[0].n;
+    // 並び順: 刻印が一致 → 刻印の頭 → 刻印の一部 → 名前の頭 → 名前の一部 → 会社名
+    hits.forEach(e=>{ e._s=c0&&e._k.some(k=>k===c0)?0:c0&&e._k.some(k=>k.startsWith(c0))?1:c0&&e._k.some(k=>k.includes(c0))?2:!n0?5:(e._n.startsWith(n0)||e._g.startsWith(n0))?3:(e._n.includes(n0)||e._g.includes(n0))?4:5; });
     hits.sort((a,b)=>a._s-b._s||a.g.localeCompare(b.g,'ja')||a.n.localeCompare(b.n,'ja'));
     const total=hits.length; hits=hits.slice(0,200);
     cnt.textContent=`${total.toLocaleString()}件`+(total>200?'(先頭200件を表示。もう少し絞ってください)':'');

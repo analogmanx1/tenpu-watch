@@ -68,9 +68,17 @@
   let data;
   try{ data=await (await fetch('index.json')).json(); }catch(e){ cnt.textContent='一覧データを読み込めませんでした'; return; }
   const items=data.items||[];
-  // ひらがな→カタカナ、全角→半角(NFKC)、小文字化、空白除去 でゆるく一致させる
-  const norm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,'');
-  items.forEach(e=>{ e._g=norm(e.g); e._h=e._g+' '+norm(e.c)+' '+(e.b||[]).map(b=>norm(b.n)).join(' ')+' '+(e.h||[]).map(h=>norm(h.ch+(h.t||'')+(h.b||'')+(h.p||''))).join(' '); });
+  // 言葉をそろえる: 全角→半角(NFKC)・小文字・ひらがな→カタカナ・ヴァ行→バ行。空白、ハイフンのなかま、「・」、アポストロフィは無いものとして比べる
+  const norm=s=>(s||'').toString().normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
+    .replace(/ヴ([ァィェォ]?)/g,(m,c)=>({'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'}[c]||'ブ')).replace(/[\s\-‐-―−・'‘’′®™]/g,'');
+  // 入力 → 言葉の並び。打っている途中の「リンヴ」は「リン」で探す(次の小さい字で バビベボ のどれになるか決まるため)
+  const toWords=a=>a.map(w=>norm(w.replace(/(.)[ヴゔ]$/,'$1'))).filter(Boolean);
+  const words=s=>toWords((s||'').normalize('NFKC').trim().split(/\s+/));
+  // 「カロナール500」「アムロジピン10mg」のように続けて打つと、製品名(カロナール錠500)とは続きが合わない。数字の前後で区切り直した言葉を返す
+  const cutNum=s=>(s||'').normalize('NFKC').trim().split(/\s+/).flatMap(w=>w.match(/\d[\d.,]*(?:[a-zμµ%]+)?|[^\d]+/gi)||[]);
+  // ok(言葉の並び)=1件でも当たるか。そのままで1件も当たらないときだけ、区切り直して探す
+  const findWords=(s,ok)=>{ const w=words(s); if(!w.length||ok(w)) return w; const z=toWords(cutNum(s)); return z.length>w.length&&ok(z)?z:w; };
+  items.forEach(e=>{ e._g=norm(e.g); e._b=(e.b||[]).map(b=>norm(b.n)); e._h=e._g+' '+norm(e.c)+' '+e._b.join(' ')+' '+(e.h||[]).map(h=>norm(h.ch+(h.t||'')+(h.b||'')+(h.p||''))).join(' '); });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const on=new Set(ON);   // 最初に表示する区分(それ以外は畳んでおく)
   const ks=TIERS.map((_,k)=>k);
@@ -88,10 +96,10 @@
     return `<div class="sjh k${h.k}"><span class="small">${esc(h.ch)}${path}</span><br>${t}${body}${src}</div>`;
   }
   function run(){
-    const kw=q.value.normalize('NFKC').trim().split(/\s+/).filter(Boolean).map(norm);
+    const kw=findWords(q.value,w=>items.some(e=>w.every(k=>e._h.includes(k))));
     let all=kw.length?items.filter(e=>kw.every(k=>e._h.includes(k))):items.slice();
     let hits=all.filter(e=>on.has(e.k));
-    if(kw.length){ const k0=kw[0]; hits.forEach(e=>{ e._sc=e._g.startsWith(k0)?0:e._g.includes(k0)?1:2; }); }
+    if(kw.length){ const k0=kw[0]; hits.forEach(e=>{ e._sc=(e._g.startsWith(k0)||e._b.some(b=>b.startsWith(k0)))?0:(e._g.includes(k0)||e._b.some(b=>b.includes(k0)))?1:2; }); }   // 薬の名前で当たったものを、文中に出てくるだけの薬より先に
     const byName=(a,b)=>a.g.localeCompare(b.g,'ja');
     hits.sort((a,b)=>(kw.length?a._sc-b._sc:0)||(sortSel.value==='name'?byName(a,b):(a.y.localeCompare(b.y)||byName(a,b))));
     const hidden=ks.filter(k=>!on.has(k)).map(k=>[k,all.filter(e=>e.k===k).length]).filter(x=>x[1]);
