@@ -2445,6 +2445,11 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
     items.append(("📦", KYOKYU_TITLE, "kyokyu/index.html", ""))      # 2026-12-02「とりあえず一番最後で。必要なら上げていく」
     items.append(("🚫", HEIYO_TITLE, "heiyo/index.html", ""))        # 2026-12-06 使う頻度を聞けていないので、いったん一番最後(あとで上げる)
     items.append(("🗂️", SONOTA_TITLE, "sonota/index.html", ""))      # 2026-12-16「たまーに使う表とかを格納する」→ いつも一番最後
+    return tiles_html(rel, items)
+
+
+def tiles_html(rel: str, items: list[tuple]) -> str:
+    """(絵文字, 名前, リンク先, バッジ) の一覧をタイルに並べる。トップ(feature_tiles)と「その他」(render_sonota_page)で共通"""
     # タイルの色(2026-11-25 指示: パステルカラー・全部ちがう色)。色相を枚数で均等に割って1枚ずつずらす
     # (並び順に虹のように変わる。枚数が増えても同じ色にならない)。始まりの色は TILE_HUE_START、
     # 淡さ・濃さは CSS の --tile-s / --tile-l(明るい画面)と --tile-sd / --tile-ld(暗い画面)の1か所で変える
@@ -2466,12 +2471,11 @@ def feature_tiles(rel: str, days: list[dict], tools: list[dict]) -> str:
 
 def render_sonota_page(tools: list[dict]) -> str:
     """「その他」のページ(2026-12-16 依頼: たまに使う表などをしまっておく場所)。
-    docs/tools/ のHTMLのうち <meta name="tool-group" content="sonota"> と書いたものを、名前+一言説明のカードで並べる"""
-    cards = "".join(
-        f'<a class="card" href="../tools/{esc(t["file"])}"><b>{esc(t["emoji"] or "📋")} {esc(t["title"])}</b>'
-        f'<span class="small">{esc(t["desc"])}</span></a>' for t in tools if t.get("group") == "sonota")
+    docs/tools/ のHTMLのうち <meta name="tool-group" content="sonota"> と書いたものを、トップと同じタイルで並べる
+    (同日の指示「機能が増えたときに見づらくなりそうなのでパネルに」。説明文は出さず、入った先のページで見せる)"""
+    items = [(t["emoji"] or "📋", t["title"], f'tools/{t["file"]}', "") for t in tools if t.get("group") == "sonota"]
     return (f'<h1>🗂️ {SONOTA_TITLE}</h1>\n<p class="small">たまに使う表などの置き場所です。</p>\n'
-            + (f'<div class="cards">{cards}</div>' if cards else "<p>まだ何も入っていません(準備中)。</p>"))
+            + (tiles_html("../", items) if items else "<p>まだ何も入っていません(準備中)。</p>"))
 
 
 def render_home(cfg: dict, days: list[dict], tools: list[dict]) -> str:

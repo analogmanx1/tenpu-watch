@@ -115,6 +115,25 @@ ICONS: dict[str, list[str]] = {
         ".....kwwwwwwwwwk",
         "......kkkkkkkkk.",
     ],
+    # 乳汁移行率(RID)計算: 哺乳瓶(オレンジの乳首・ピンクのふた・目盛りとミルク)
+    "rid": [
+        ".......kk.......",
+        "......kook......",
+        "......kook......",
+        ".....kooook.....",
+        "....kkkkkkkk....",
+        "....kppppppk....",
+        "....kppppppk....",
+        "....kkkkkkkk....",
+        "....kcccccck....",
+        "....kccccbbk....",
+        "....kwwwwwwk....",
+        "....kwwwwbbk....",
+        "....kwwwwwwk....",
+        "....kwwwwbbk....",
+        "....kwwwwwwk....",
+        ".....kkkkkk.....",
+    ],
     # 添付文書検索: 赤い本(表紙に白いラベル)
     "tenpu": [
         "................",
