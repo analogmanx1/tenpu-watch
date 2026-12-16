@@ -106,7 +106,7 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 :root{--f3:#b8321a;--f2:#c46a12;--f1:#2a62b8;--f0:#888}
 @media (prefers-color-scheme:dark){:root{--f3:#ff8a70;--f2:#f0a650;--f1:#7fb0ff;--f0:#999}}
 .fkopen{font-weight:600;font-size:1.02rem;text-decoration:none;cursor:pointer}.fkopen:hover{text-decoration:underline}
-.fkbody{margin:.4rem 0 .2rem}
+.fkbody{margin:.4rem 0 .2rem}.fksrc{display:block;margin:.1rem 0}.yrlinks .fksrc a{display:inline;padding:0}
 .fkband{margin:.45rem 0;padding:.1rem 0 .1rem .7rem;border-left:4px solid var(--f0)}
 .fkband>.fkf{font-weight:700;color:var(--f0);font-size:1rem}.fkband>summary.fkf{list-style:none}.fkband>summary.fkf::-webkit-details-marker{display:none}
 .fkband>summary.fkf::after{content:" ▾";font-weight:400}.fkband[open]>summary.fkf::after{content:" ▴"}

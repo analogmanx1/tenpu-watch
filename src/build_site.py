@@ -636,7 +636,7 @@ h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 :root{--f3:#b8321a;--f2:#c46a12;--f1:#2a62b8;--f0:#888}
 @media (prefers-color-scheme:dark){:root{--f3:#ff8a70;--f2:#f0a650;--f1:#7fb0ff;--f0:#999}}
 .fkopen{font-weight:600;font-size:1.02rem;text-decoration:none;cursor:pointer}.fkopen:hover{text-decoration:underline}
-.fkbody{margin:.4rem 0 .2rem}
+.fkbody{margin:.4rem 0 .2rem}.fksrc{display:block;margin:.1rem 0}.yrlinks .fksrc a{display:inline;padding:0}
 .fkband{margin:.45rem 0;padding:.1rem 0 .1rem .7rem;border-left:4px solid var(--f0)}
 .fkband>.fkf{font-weight:700;color:var(--f0);font-size:1rem}.fkband>summary.fkf{list-style:none}.fkband>summary.fkf::-webkit-details-marker{display:none}
 .fkband>summary.fkf::after{content:" ▾";font-weight:400}.fkband[open]>summary.fkf::after{content:" ▴"}
@@ -1152,6 +1152,36 @@ def render_shikibetsu_page(shiki: dict | None, n_rows: int, n_img_rows: int = 0)
 """
 
 
+# ---------------------------------------------------------------- 記載が同じ製品のまとめ方(副作用検索・薬理作用検索で共通)
+# 記載がまったく同じ製品は1つにまとめるが、名前の種類がちがうもの(顆粒とゼリー・錠とOD錠・先発と後発など)は畳まずに見出しとして全部出す。
+# 畳むのは、会社や規格だけがちがう製品(2026-12-16: 「リーバクト」で顆粒が畳まれて見えなかった)
+SAME_JS = r"""
+  const KIND_MAX=6;   // 見出しとして並べる名前の種類の上限。超えた分は「ほかの名前」として文字で出す
+  // 販売名から会社名・規格を落とした名前(例: アムロジピンOD錠2.5mg「サワイ」→ アムロジピンOD錠)
+  // 1枚の添付文書に「錠／OD錠」のように複数の名前があるときは全部見る
+  const kindsOf=n=>[...new Set((n||'').split('／').map(p=>{ const t=p.normalize('NFKC').replace('改訂指示反映確認中','').trim(); return t.replace(/「[^」]*」|\([^)]*\)/g,'').replace(/\d[\d.,]*\s*(mg|μg|µg|g|mL|%|番|万?単位|万?国際単位)/gi,'').replace(/\s+/g,'')||t; }))];
+  // list → tops(種類ごとの代表)/rest(畳む製品)/names(見出しに出しきれなかった種類の名前)
+  function splitSame(list){
+    const seen=new Set(), tops=[], rest=[], names=[];
+    list.forEach(e=>{
+      const ks=kindsOf(e.n).filter(k=>!seen.has(k));   // まだ出ていない名前
+      ks.forEach(k=>seen.add(k));
+      if(ks.length&&tops.length<KIND_MAX){ tops.push(e); return; }
+      names.push(...ks); rest.push(e);
+    });
+    return {tops,rest,names};
+  }
+  function headHtml(g,icon){
+    const {tops}=g.sp, oneC=new Set(tops.map(e=>e.c)).size===1, oneG=new Set(tops.map(e=>e.g)).size===1;
+    const sub=e=>[oneG?'':e.g,oneC?'':e.c].filter(Boolean).map(esc).join(' ｜ ');
+    const foot=[oneG?tops[0].g:'',oneC?tops[0].c:''].filter(Boolean).map(esc).join(' ｜ ');
+    return tops.map(e=>`<div class="fkt"><a class="fkopen" href="#">${icon} ${esc(e.n)}</a>${sub(e)?` <span class="small">${sub(e)}</span>`:''}</div>`).join('')+(foot?`<span class="small">${foot}</span>`:'');
+  }
+  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の「ほかに同じ記載の製品」の中)</p>`:'';
+  const pdfLinks=es=>es.map(e=>`<span class="fksrc"><a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a></span>`).join('');
+"""
+
+
 # ---------------------------------------------------------------- 副作用検索
 FUKU_FOLD = ["頻度不明", fukusayo_index.NO_FREQ]   # 最初は畳んでおく帯(数が多くなりがちなので。クリックで開く)
 
@@ -1180,6 +1210,7 @@ FUKU_JS = r"""
   items.forEach(e=>{ e._g=norm(e.g); e._n=norm(e.n); e._h=e._g+' '+e._n+' '+norm(e.c); });
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
+__SAME__
   // 中身(帯ごとの副作用)は b/00.json〜 に分けてあり、開いたときにそのファイルだけ読む
   const files={};
   function body(h){
@@ -1201,8 +1232,7 @@ FUKU_JS = r"""
     const g=groups[+div.dataset.i], box=div.querySelector('.fkbody');
     if(box.dataset.done){ box.hidden=!box.hidden; return; }
     box.dataset.done='1'; box.hidden=false;
-    const rep=g.list[0];
-    const src=`<p class="small">出典: <a href="${esc(PDFB+rep.u)}" data-hl="${esc(rep.n)}" target="_blank" rel="noopener">📕 ${esc(rep.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(rep.u))}" target="_blank" rel="noopener">HTML版 ↗</a></p>`;
+    const src=`<p class="small">出典: ${pdfLinks(g.sp.tops)}</p>`;
     if(!g.h){ box.innerHTML='<p>この添付文書には「副作用」の章がありません。</p>'+src; return; }
     box.innerHTML='<p class="small">読み込み中…</p>';
     let d;
@@ -1307,11 +1337,11 @@ FUKU_JS = r"""
     if(box.dataset.done){ box.hidden=!box.hidden; return; }
     box.dataset.done='1'; box.hidden=false;
     box.innerHTML=x.ds.map((d,j)=>{
-      const e=d.list[0], n=d.list.length;
-      const head=x.ds.length>1?`<div class="fkdh">記載${j+1}(製品${n}件)</div>`:'';
-      const same=n>1?`<details class="more"><summary>ほかに同じ記載の製品 ${n-1}件</summary><div class="sjbr">${d.list.slice(1).map(y=>`<a href="${esc(PDFB+y.u)}" data-hl="${esc(y.n)}" target="_blank" rel="noopener">${esc(y.n)} <span class="small">${esc(y.c)}</span> ↗</a>`).join('')}</div></details>`:'';
+      const sp=splitSame(d.list), n=sp.rest.length;
+      const head=x.ds.length>1?`<div class="fkdh">記載${j+1}(製品${d.list.length}件)</div>`:'';
+      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(y=>`<a href="${esc(PDFB+y.u)}" data-hl="${esc(y.n)}" target="_blank" rel="noopener">${esc(y.n)} <span class="small">${esc(y.c)}</span> ↗</a>`).join('')}</div></details>`:'';
       return `<div class="fkdesc">${head}<ul class="fkrows">${d.ids.map(rowHtml).join('')}</ul>`
-        +`<p class="small">出典: <a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a> ${esc(e.c)}</p>${same}</div>`;
+        +`<p class="small">出典: ${pdfLinks(sp.tops)}</p>${same}</div>`;
     }).join('');
   }
   // ---- 飲んでる薬で確かめる(薬×副作用)。薬は読点・改行で区切って何種類でも。rev.json を使う ----
@@ -1520,9 +1550,9 @@ FUKU_JS = r"""
     const total=groups.length; groups=groups.slice(0,100);
     cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${total.toLocaleString()}通り`+(total>100?'(先頭100通りを表示。もう少し絞ってください)':'')+'。薬の名前をクリックすると副作用が出ます';
     res.innerHTML=groups.map((g,i)=>{
-      const e=g.list[0], n=g.list.length;
-      const same=n>1?`<details class="more"><summary>ほかに同じ記載の製品 ${n-1}件</summary><div class="sjbr">${g.list.slice(1).map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`).join('')}</div></details>`:'';
-      return `<div class="hit" data-i="${i}"><a class="fkopen" href="#">📊 ${esc(e.n)}</a><br><span class="small">${esc(e.g)} ｜ ${esc(e.c)}</span>${same}<div class="fkbody" hidden></div></div>`;
+      const sp=g.sp=splitSame(g.list), n=sp.rest.length;
+      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`).join('')}</div></details>`:'';
+      return `<div class="hit" data-i="${i}">${headHtml(g,'📊')}${same}<div class="fkbody" hidden></div></div>`;
     }).join('');
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く
   }
@@ -1543,7 +1573,7 @@ def render_fukusayo_page(store: dict | None, n_items: int) -> str:
     """副作用検索。薬剤名を打つ → 候補(記載が同じ製品はまとめる) → クリックで副作用を頻度の高い順に表示。
     中身は docs/fukusayo/b/*.json に分けてあり、開いたときに読む(全部を最初に読むと重いため)"""
     note = fukusayo_summary(store, n_items)
-    js = (FUKU_JS.replace("__PDFB__", json.dumps(TENPU_PDF_BASE)).replace("__PACKB__", json.dumps(PACK_HTML_BASE))
+    js = (FUKU_JS.replace("__SAME__", SAME_JS).replace("__PDFB__", json.dumps(TENPU_PDF_BASE)).replace("__PACKB__", json.dumps(PACK_HTML_BASE))
           .replace("__NB__", str(fukusayo_index.BUCKETS)).replace("__FOLD__", json.dumps(FUKU_FOLD, ensure_ascii=False))
           .replace("__SER__", json.dumps(fukusayo_index.SERIOUS, ensure_ascii=False)))
     return f"""
@@ -1567,7 +1597,7 @@ def render_fukusayo_page(store: dict | None, n_items: int) -> str:
 <details class="help" open><summary>使い方</summary><p class="small" data-for="drug">薬剤名(一般名・販売名)を入れて候補をクリックすると、添付文書の「副作用」に書いてある項目を<b>頻度(%)の高い順</b>に並べて出します。
 <span class="fkser">⚠ 重大</span>=重大な副作用、灰色の枠=臓器などの区分(肝臓・消化器など)。「頻度不明」は数が多いので畳んであります(クリックで表示)。
 <b>「内訳で最大◯%」</b>=重大な副作用の見出しに頻度が無く、説明文に内訳ごとの頻度だけが書いてある項目です(〔説明文: 〕の中は添付文書の文のまま。◯%は内訳でいちばん高い頻度で、その副作用全体の頻度ではありません)。
-副作用の書き方がまったく同じ製品(後発品どうしなど)は1つにまとめて「ほかに同じ記載の製品 ◯件」と出します。ひらがな/全角半角の違いは気にしなくてOK。</p>
+副作用の書き方がまったく同じ製品は1つにまとめます。顆粒とゼリーのように名前がちがうものは並べて出し、会社や規格だけがちがう製品は「ほかに同じ記載の製品 ◯件」に畳みます。ひらがな/全角半角の違いは気にしなくてOK。</p>
 <p class="small" data-for="ae" hidden>副作用の名前(例: 間質性肺炎)を入れると、添付文書の「副作用」にその言葉が書いてある薬を<b>成分(一般名)ごと</b>に、<b>頻度の高い順</b>に並べます。
 成分名をクリックすると、書いてある行(探した言葉に色)と製品が出ます。同じ成分でも会社によって書き方・頻度の帯が違うことがあり、そのときは「記載1・記載2…」と分けて出します。
 <b>言葉の一致で探す</b>ので、「間質性肺炎」と「間質性肺疾患」は別の言葉として扱います。見つからないときは、言葉を短くしたり別の言い方も試してください。スペースで区切るとAND検索です。
@@ -1617,6 +1647,7 @@ YAKURI_JS = r"""
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
   const ifPdf=u=>u.startsWith('http')?u:IFB+u+'.pdf';
+__SAME__
   // 中身(18. 薬効薬理の見出し・本文・表)は b/00.json〜 に分けてあり、開いたときにそのファイルだけ読む
   const files={};
   function body(h){
@@ -1652,7 +1683,7 @@ YAKURI_JS = r"""
   }
   function links(g){
     const rep=g.list[0], withIf=g.list.find(e=>e.i);
-    let h=`<div class="yrlinks">出典: <a href="${esc(PDFB+rep.u)}" data-hl="${esc(rep.n)}" target="_blank" rel="noopener">📕 ${esc(rep.n)} の添付文書(PDF) ↗</a><a href="${esc(packHtml(rep.u))}" target="_blank" rel="noopener">HTML版 ↗</a><br>`;
+    let h=`<div class="yrlinks">出典: ${pdfLinks(g.sp.tops)}`;
     h+=withIf
       ? `もっと詳しく(試験の中身など): <a href="${esc(ifPdf(withIf.i))}" data-hl="${esc(withIf.n)}" target="_blank" rel="noopener">📘 ${esc(withIf.n)} のIF(PDF) ↗</a><span class="small">「Ⅵ. 薬効薬理に関する項目」の章</span>`
       : `<span class="small">この製品のIFはPMDAに載っていません。</span><a href="../if/index.html#${encodeURIComponent(rep.g)}">📘 同じ成分のIFを探す →</a>`;
@@ -1692,9 +1723,9 @@ YAKURI_JS = r"""
     const total=groups.length; groups=groups.slice(0,100);
     cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${total.toLocaleString()}通り`+(total>100?'(先頭100通りを表示。もう少し絞ってください)':'')+'。薬の名前をクリックすると薬理作用が出ます';
     res.innerHTML=groups.map((g,i)=>{
-      const e=g.list[0], n=g.list.length;
-      const same=n>1?`<details class="more"><summary>ほかに同じ記載の製品 ${n-1}件</summary><div class="sjbr">${g.list.slice(1).map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`+(x.i?`<a href="${esc(ifPdf(x.i))}" data-hl="${esc(x.n)}" target="_blank" rel="noopener"><span class="small">📘 IF ↗</span></a>`:'')).join('')}</div></details>`:'';
-      return `<div class="hit" data-i="${i}"><a class="fkopen" href="#">🧬 ${esc(e.n)}</a><br><span class="small">${esc(e.g)} ｜ ${esc(e.c)}</span>${same}<div class="fkbody" hidden></div></div>`;
+      const sp=g.sp=splitSame(g.list), n=sp.rest.length;
+      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`+(x.i?`<a href="${esc(ifPdf(x.i))}" data-hl="${esc(x.n)}" target="_blank" rel="noopener"><span class="small">📘 IF ↗</span></a>`:'')).join('')}</div></details>`:'';
+      return `<div class="hit" data-i="${i}">${headHtml(g,'🧬')}${same}<div class="fkbody" hidden></div></div>`;
     }).join('');
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く
   }
@@ -1710,7 +1741,7 @@ def render_yakuri_page(store: dict | None, n_items: int, n_if: int) -> str:
     中身は docs/yakuri/b/*.json に分けてあり、開いたときに読む(全部を最初に読むと重いため)。
     IFの本文は載せない(製薬企業の著作物で、PMDAが無断の転載をお断りしているため。2026-10-25 決定)"""
     note = yakuri_summary(store, n_items, n_if)
-    js = (YAKURI_JS.replace("__PDFB__", json.dumps(TENPU_PDF_BASE)).replace("__PACKB__", json.dumps(PACK_HTML_BASE))
+    js = (YAKURI_JS.replace("__SAME__", SAME_JS).replace("__PDFB__", json.dumps(TENPU_PDF_BASE)).replace("__PACKB__", json.dumps(PACK_HTML_BASE))
           .replace("__IFB__", json.dumps(IF_PDF_BASE)).replace("__NB__", str(yakuri_index.BUCKETS))
           .replace("__OPEN__", str(YAKURI_OPEN_CHARS)))
     return f"""
@@ -1721,7 +1752,7 @@ def render_yakuri_page(store: dict | None, n_items: int, n_if: int) -> str:
 </div>
 <details class="help" open><summary>使い方</summary><p class="small">薬剤名(一般名・販売名)を入れて候補をクリックすると、添付文書の「<b>18. 薬効薬理</b>」(作用機序=どうやって効くのか・薬理作用)を出します。
 長い薬は「作用機序」と最初の項目だけ開いて、ほかの項目は畳んであります(クリックで表示)。もっと詳しく知りたいときは、下の「📘 IF(PDF)」から<b>インタビューフォームの「Ⅵ. 薬効薬理に関する項目」</b>を開いてください。
-書き方がまったく同じ製品(後発品どうしなど)は1つにまとめて「ほかに同じ記載の製品 ◯件」と出します。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
+書き方がまったく同じ製品は1つにまとめます。錠とOD錠のように名前がちがうものは並べて出し、会社や規格だけがちがう製品は「ほかに同じ記載の製品 ◯件」に畳みます。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
 <div id="res"></div>

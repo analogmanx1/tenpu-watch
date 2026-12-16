@@ -50,7 +50,7 @@
 </div>
 <details class="help" open><summary>使い方</summary><p class="small">薬剤名(一般名・販売名)を入れて候補をクリックすると、添付文書の「<b>18. 薬効薬理</b>」(作用機序=どうやって効くのか・薬理作用)を出します。
 長い薬は「作用機序」と最初の項目だけ開いて、ほかの項目は畳んであります(クリックで表示)。もっと詳しく知りたいときは、下の「📘 IF(PDF)」から<b>インタビューフォームの「Ⅵ. 薬効薬理に関する項目」</b>を開いてください。
-書き方がまったく同じ製品(後発品どうしなど)は1つにまとめて「ほかに同じ記載の製品 ◯件」と出します。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
+書き方がまったく同じ製品は1つにまとめます。錠とOD錠のように名前がちがうものは並べて出し、会社や規格だけがちがう製品は「ほかに同じ記載の製品 ◯件」に畳みます。ひらがな/全角半角の違いは気にしなくてOK。</p></details>
 <p class="small" id="cnt"></p>
 <div id="hist"></div>
 <div id="res"></div>
@@ -73,6 +73,31 @@
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
   const ifPdf=u=>u.startsWith('http')?u:IFB+u+'.pdf';
+
+  const KIND_MAX=6;   // 見出しとして並べる名前の種類の上限。超えた分は「ほかの名前」として文字で出す
+  // 販売名から会社名・規格を落とした名前(例: アムロジピンOD錠2.5mg「サワイ」→ アムロジピンOD錠)
+  // 1枚の添付文書に「錠／OD錠」のように複数の名前があるときは全部見る
+  const kindsOf=n=>[...new Set((n||'').split('／').map(p=>{ const t=p.normalize('NFKC').replace('改訂指示反映確認中','').trim(); return t.replace(/「[^」]*」|\([^)]*\)/g,'').replace(/\d[\d.,]*\s*(mg|μg|µg|g|mL|%|番|万?単位|万?国際単位)/gi,'').replace(/\s+/g,'')||t; }))];
+  // list → tops(種類ごとの代表)/rest(畳む製品)/names(見出しに出しきれなかった種類の名前)
+  function splitSame(list){
+    const seen=new Set(), tops=[], rest=[], names=[];
+    list.forEach(e=>{
+      const ks=kindsOf(e.n).filter(k=>!seen.has(k));   // まだ出ていない名前
+      ks.forEach(k=>seen.add(k));
+      if(ks.length&&tops.length<KIND_MAX){ tops.push(e); return; }
+      names.push(...ks); rest.push(e);
+    });
+    return {tops,rest,names};
+  }
+  function headHtml(g,icon){
+    const {tops}=g.sp, oneC=new Set(tops.map(e=>e.c)).size===1, oneG=new Set(tops.map(e=>e.g)).size===1;
+    const sub=e=>[oneG?'':e.g,oneC?'':e.c].filter(Boolean).map(esc).join(' ｜ ');
+    const foot=[oneG?tops[0].g:'',oneC?tops[0].c:''].filter(Boolean).map(esc).join(' ｜ ');
+    return tops.map(e=>`<div class="fkt"><a class="fkopen" href="#">${icon} ${esc(e.n)}</a>${sub(e)?` <span class="small">${sub(e)}</span>`:''}</div>`).join('')+(foot?`<span class="small">${foot}</span>`:'');
+  }
+  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の「ほかに同じ記載の製品」の中)</p>`:'';
+  const pdfLinks=es=>es.map(e=>`<span class="fksrc"><a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a></span>`).join('');
+
   // 中身(18. 薬効薬理の見出し・本文・表)は b/00.json〜 に分けてあり、開いたときにそのファイルだけ読む
   const files={};
   function body(h){
@@ -108,7 +133,7 @@
   }
   function links(g){
     const rep=g.list[0], withIf=g.list.find(e=>e.i);
-    let h=`<div class="yrlinks">出典: <a href="${esc(PDFB+rep.u)}" data-hl="${esc(rep.n)}" target="_blank" rel="noopener">📕 ${esc(rep.n)} の添付文書(PDF) ↗</a><a href="${esc(packHtml(rep.u))}" target="_blank" rel="noopener">HTML版 ↗</a><br>`;
+    let h=`<div class="yrlinks">出典: ${pdfLinks(g.sp.tops)}`;
     h+=withIf
       ? `もっと詳しく(試験の中身など): <a href="${esc(ifPdf(withIf.i))}" data-hl="${esc(withIf.n)}" target="_blank" rel="noopener">📘 ${esc(withIf.n)} のIF(PDF) ↗</a><span class="small">「Ⅵ. 薬効薬理に関する項目」の章</span>`
       : `<span class="small">この製品のIFはPMDAに載っていません。</span><a href="../if/index.html#${encodeURIComponent(rep.g)}">📘 同じ成分のIFを探す →</a>`;
@@ -148,9 +173,9 @@
     const total=groups.length; groups=groups.slice(0,100);
     cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${total.toLocaleString()}通り`+(total>100?'(先頭100通りを表示。もう少し絞ってください)':'')+'。薬の名前をクリックすると薬理作用が出ます';
     res.innerHTML=groups.map((g,i)=>{
-      const e=g.list[0], n=g.list.length;
-      const same=n>1?`<details class="more"><summary>ほかに同じ記載の製品 ${n-1}件</summary><div class="sjbr">${g.list.slice(1).map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`+(x.i?`<a href="${esc(ifPdf(x.i))}" data-hl="${esc(x.n)}" target="_blank" rel="noopener"><span class="small">📘 IF ↗</span></a>`:'')).join('')}</div></details>`:'';
-      return `<div class="hit" data-i="${i}"><a class="fkopen" href="#">🧬 ${esc(e.n)}</a><br><span class="small">${esc(e.g)} ｜ ${esc(e.c)}</span>${same}<div class="fkbody" hidden></div></div>`;
+      const sp=g.sp=splitSame(g.list), n=sp.rest.length;
+      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`+(x.i?`<a href="${esc(ifPdf(x.i))}" data-hl="${esc(x.n)}" target="_blank" rel="noopener"><span class="small">📘 IF ↗</span></a>`:'')).join('')}</div></details>`:'';
+      return `<div class="hit" data-i="${i}">${headHtml(g,'🧬')}${same}<div class="fkbody" hidden></div></div>`;
     }).join('');
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く
   }
