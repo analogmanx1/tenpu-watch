@@ -285,10 +285,12 @@ def main_tools(tools: list[dict]) -> list[dict]:
     return [t for t in tools if t.get("group") != "sonota"]
 
 
-def top_nav(rel: str, tools: list[dict]) -> str:
+def top_nav(rel: str, tools: list[dict], up: str = "index.html") -> str:
     """rel: docs/ ルートへの相対パス。全ページ共通のヘッダー。
     「💊 薬剤師ツールボックス ▾」をクリックすると中の機能がプルダウンで出る(機能が増えても横に伸びない)。
-    メニューの外をクリックすると閉じる(assets/nav.js)"""
+    メニューの外をクリックすると閉じる(assets/nav.js)。
+    トップ以外のページには「← ひとつもどる」「トップ(パネル一覧)」の段も付ける(2026-12-17 依頼。ヘッダーごと上に残るので、下まで見ていても押せる)。
+    up: 前のページが無いとき(ブックマークや検索から直接来たとき)に「ひとつもどる」で行く先(docs/ ルートから)"""
     tool_links = "".join(f'<a class="sub" href="{rel}tools/{t["file"]}">{esc(t["title"])}</a>' for t in main_tools(tools)) \
         or '<span class="sub small">(準備中)</span>'
     toolbox_menu = f"""<details class="menu"><summary>💊 {SITE_TITLE} ▾</summary><div class="dd">
@@ -311,11 +313,16 @@ def top_nav(rel: str, tools: list[dict]) -> str:
       <a class="head" href="{rel}heiyo/index.html">🚫 {HEIYO_TITLE}</a>
       <a class="head" href="{rel}sonota/index.html">🗂️ {SONOTA_TITLE}</a>
     </div></details>"""
+    backbar = f"""
+  <div class="backbar">
+    <a class="bk" id="goback" href="{rel}{up}"><span aria-hidden="true">←</span> ひとつもどる</a>
+    <a class="bk" href="{rel}index.html"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> トップ(パネル一覧)</a>
+  </div>""" if rel else ""
     return f"""<header class="top">
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
   <nav class="topnav">
     {toolbox_menu}
-  </nav>
+  </nav>{backbar}
 </header>"""
 
 
@@ -336,7 +343,7 @@ def head_extra(rel: str) -> str:
 
 
 def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | None,
-           built_at: str, tools: list[dict], side: bool = True) -> str:
+           built_at: str, tools: list[dict], side: bool = True, up: str = "index.html") -> str:
     """rel: このページから docs/ ルートへの相対パス('' / '../' / '../../')"""
     nav = "".join(
         f'<li><a href="{rel}watch/days/{d}.html"{" class=\"cur\"" if d == current else ""} title="{fmt_date(d)}">{fmt_date_short(d)}</a></li>'
@@ -358,7 +365,7 @@ def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | 
 {head_extra(rel)}
 </head>
 <body>
-{top_nav(rel, tools)}
+{top_nav(rel, tools, up)}
 <div class="wrap">
 {aside}
 <main class="main">
@@ -540,6 +547,8 @@ details.help>summary::after{content:" ▾"}details.help[open]>summary::after{con
 .top{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .brand{font-weight:700;text-decoration:none;color:var(--fg);font-size:1.1rem}
 .topnav a{margin-right:.9rem;text-decoration:none}
+.backbar{flex:0 0 100%;display:flex;gap:.5rem}html{scroll-padding-top:6.5rem}   /* もどる・トップの段。scroll-padding は、ページ内リンクの行き先がヘッダーに隠れないように */
+.bk{display:inline-flex;align-items:center;gap:.35rem;min-height:2.2rem;padding:.2rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--acc);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap}.bk:hover{border-color:var(--acc)}
 .wrap{display:flex;gap:1.5rem;max-width:1200px;margin:0 auto;padding:1rem}
 .side{flex:0 0 200px}.side h4{margin:.2rem 0 .4rem}.daylist{list-style:none;padding:0;margin:0}.daylist li{margin:.15rem 0}.daylist a.cur{font-weight:700}
 .main{flex:1;min-width:0}
@@ -713,9 +722,9 @@ details.yk>summary::after{content:" ▾"}details.yk[open]>summary::after{content
 .main{order:2}.side{flex:none;order:1;border-bottom:1px solid var(--line);padding-bottom:.6rem}   /* 「最近の日付」は本文の上へ(2026-12-09 指示。更新が多い日にスクロールしなくて済むように) */
 .daylist{display:flex;flex-wrap:wrap;gap:.3rem .9rem}.daylist li a{display:inline-block;padding:.25rem 0}
 h1{font-size:1.35rem}h2{font-size:1.15rem;margin-top:1.5rem}
-.top{padding:.5rem .8rem;gap:.4rem .8rem}
+.top{padding:.5rem .8rem;gap:.4rem .8rem}.bk{min-height:2.5rem}
 .menu{position:static}   /* メニューは画面幅いっぱいに開く(ヘッダー基準)・1項目=指サイズ(--tap) */
-.menu .dd{position:absolute;top:100%;left:.5rem;right:.5rem;min-width:0;white-space:normal;max-height:calc(100vh - 5rem);overflow:auto;padding:.3rem .5rem .5rem}
+.menu .dd{position:absolute;top:100%;left:.5rem;right:.5rem;min-width:0;white-space:normal;max-height:calc(100vh - 7.5rem);overflow:auto;padding:.3rem .5rem .5rem}
 .menu .dd a,.menu .dd span.head{display:flex;align-items:center;min-height:var(--tap);margin:0;padding:.1rem .4rem;border-bottom:1px solid var(--line)}
 .menu .dd .sub{margin-left:1.2rem;min-height:calc(var(--tap) - 6px)}.menu .dd a:last-child{border-bottom:0}
 .ifbar #q{flex:1 1 100%;max-width:none;padding:.55rem .7rem}.btn{padding:.6rem .9rem}
@@ -2605,6 +2614,15 @@ def build(root: Path) -> None:
               # (5) 手作りページ(tools/)のフッターにも免責の文言(DISCLAIMER)を足す。生成ページは layout() が書いているので、まだ無いときだけ
               "var ft=document.querySelector('footer.foot');if(ft&&!ft.querySelector('.disc')){"
               "var dp=document.createElement('p');dp.className='disc';dp.textContent=" + json.dumps(DISCLAIMER, ensure_ascii=False) + ";ft.appendChild(dp);}"
+              # (6) 「← ひとつもどる」: このサイトの中で前のページがあればそこへ戻る。無ければ1つ上のページ(href)へ。
+              #     サイトの外(検索結果など)へは戻さない。Navigation API が無いブラウザは、来た元(referrer)で見分ける
+              "var gb=document.getElementById('goback');if(gb){"
+              "if(el&&document.querySelector('meta[name=tool-group][content=sonota]'))gb.href=rel+'sonota/index.html';"
+              "var root=new URL('.',document.querySelector('.top .brand').href).href;"
+              "gb.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var ok=false;"
+              "if(window.navigation&&navigation.entries&&navigation.currentEntry){var p=navigation.entries()[navigation.currentEntry.index-1];ok=!!(p&&p.url&&p.url.indexOf(root)===0);}"
+              "else ok=history.length>1&&document.referrer.indexOf(root)===0;"
+              "if(ok)history.back();else location.replace(gb.href);});}"
               "})();\n")
     (docs / "assets" / "nav.js").write_text(nav_js, encoding="utf-8", newline="\n")
     (docs / "assets" / "hist.js").write_text(HIST_JS.strip() + "\n", encoding="utf-8", newline="\n")
@@ -2624,7 +2642,7 @@ def build(root: Path) -> None:
     arch_rows = []
     for d in days:
         body = render_day(d)
-        page = layout(f"{fmt_date(d['date'])} の更新", body, "../../", dates, d["date"], built_at, tools)
+        page = layout(f"{fmt_date(d['date'])} の更新", body, "../../", dates, d["date"], built_at, tools, up="watch/index.html")
         (watch / "days" / f"{d['date']}.html").write_text(page, encoding="utf-8", newline="\n")
         n_imp = 0
         for u in d.get("updates") or []:
@@ -2659,12 +2677,12 @@ def build(root: Path) -> None:
     body = ("<h1>バックナンバー</h1>"
             '<table class="arch"><tr><th>日付</th><th>更新</th><th>新規</th><th>削除</th><th>重要項目</th></tr>'
             + rows + "</table>")
-    (watch / "archive.html").write_text(layout("バックナンバー", body, "../", dates, None, built_at, tools), encoding="utf-8", newline="\n")
+    (watch / "archive.html").write_text(layout("バックナンバー", body, "../", dates, None, built_at, tools, up="watch/index.html"), encoding="utf-8", newline="\n")
 
     # RSS(更新のお知らせ。2026-12-06 追加。1日=1件・直近 FEED_DAYS 日分)
     (watch / "feed.xml").write_text(render_feed(days), encoding="utf-8", newline="\n")
     (watch / "search.json").write_text(json.dumps(search_rows, ensure_ascii=False), encoding="utf-8", newline="\n")
-    (watch / "search.html").write_text(layout("検索", SEARCH_JS, "../", dates, None, built_at, tools), encoding="utf-8", newline="\n")
+    (watch / "search.html").write_text(layout("検索", SEARCH_JS, "../", dates, None, built_at, tools, up="watch/index.html"), encoding="utf-8", newline="\n")
 
     # インタビューフォーム検索(データは data/if_index.json の写し。無ければページだけ作る)
     # IFが1つだけの行は題名(t)を落として軽くする(画面では販売名を出すので使わない)
