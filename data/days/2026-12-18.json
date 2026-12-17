@@ -1,0 +1,253 @@
+{
+ "date": "2026-12-18",
+ "updates": [
+  {
+   "brand": "リマプロスト アルファデクス錠5μg「SN」",
+   "company": "製造販売元／シオノケミカル株式会社 / 販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "3399003F1170_3_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3399003F1170_3_01/",
+   "fetched_at": "2026-12-18 06:30:42",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/340409_3399003F1170_3_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/340409_3399003F1170_3_01",
+   "meta": {
+    "packins_no": "3399003F1170_3_01",
+    "company_id": "340409",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-12",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "リマプロスト アルファデクス錠5μg「SN」"
+    ],
+    "generic_name": "リマプロスト　アルファデクス",
+    "therapeutic_class": "経口プロスタグランジンE1誘導体製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "リマプロスト アルファデクス錠5μg「SN」"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "リマプロスト　アルファデクス錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アリピプラゾール錠3mg「ニプロ」／アリ...",
+   "company": "製造販売元／ニプロ株式会社",
+   "reason": "更新",
+   "packins_no": "1179045B1072_1_17",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179045B1072_1_17/",
+   "fetched_at": "2026-12-18 06:30:44",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530100_1179045B1072_1_17",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530100_1179045B1072_1_17",
+   "meta": {
+    "packins_no": "1179045B1072_1_17",
+    "company_id": "530100",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2026-08",
+      "ver": "第4版"
+     }
+    },
+    "brands": [
+     "アリピプラゾール錠3mg「ニプロ」",
+     "アリピプラゾール錠6mg「ニプロ」",
+     "アリピプラゾール錠12mg「ニプロ」",
+     "アリピプラゾール散1％「ニプロ」",
+     "アリピプラゾールOD錠3mg「ニプロ」",
+     "アリピプラゾールOD錠6mg「ニプロ」",
+     "アリピプラゾールOD錠12mg「ニプロ」",
+     "アリピプラゾールOD錠24mg「ニプロ」"
+    ],
+    "generic_name": "アリピプラゾール製剤",
+    "therapeutic_class": "抗精神病薬"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [],
+     "text": "アリピプラゾール錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アエントリペンタート静注1055mg",
+   "company": "製造販売元／日本メジフィジックス株式会社 / 提携先／HEYL Chemisch-pharmazeutische Fabrik GmbH ＆Co. KG",
+   "reason": "更新",
+   "packins_no": "392941XA1028_1_07",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/392941XA1028_1_07/",
+   "fetched_at": "2026-12-18 06:30:47",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530359_392941XA1028_1_07",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530359_392941XA1028_1_07",
+   "meta": {
+    "packins_no": "392941XA1028_1_07",
+    "company_id": "530359",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2022-04",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アエントリペンタート静注1055mg"
+    ],
+    "generic_name": "ペンテト酸亜鉛三ナトリウム",
+    "therapeutic_class": "解毒剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ジトリペンタートカル静注1000mg",
+   "company": "製造販売元／日本メジフィジックス株式会社 / 提携先／HEYL Chemisch-pharmazeutische Fabrik GmbH ＆Co. KG",
+   "reason": "更新",
+   "packins_no": "392941YA1022_1_07",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/392941YA1022_1_07/",
+   "fetched_at": "2026-12-18 06:30:50",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530359_392941YA1022_1_07",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530359_392941YA1022_1_07",
+   "meta": {
+    "packins_no": "392941YA1022_1_07",
+    "company_id": "530359",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2022-04",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ジトリペンタートカル静注1000mg"
+    ],
+    "generic_name": "ペンテト酸カルシウム三ナトリウム",
+    "therapeutic_class": "解毒剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "エ.貯法、有効期間"
+     ],
+     "text": "5年"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ゾルミトリプタンOD錠2.5mg「アメル」",
+   "company": "製造販売元／共和薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2160004F2040_2_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2160004F2040_2_04/",
+   "fetched_at": "2026-12-18 06:30:52",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/672173_2160004F2040_2_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/672173_2160004F2040_2_04",
+   "meta": {
+    "packins_no": "2160004F2040_2_04",
+    "company_id": "672173",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-11",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ゾルミトリプタンOD錠2.5mg「アメル」"
+    ],
+    "generic_name": "ゾルミトリプタン",
+    "therapeutic_class": "片頭痛治療薬/5-HT1B/1D受容体作動薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "１１.副作用",
+      "１１.２ その他の副作用"
+     ],
+     "text": "じん麻疹、血管性浮腫等の過敏症状"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "カプレルサ錠100mg",
+   "company": "製造販売元／サノフィ株式会社",
+   "reason": "更新",
+   "packins_no": "4291041F1029_2_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291041F1029_2_08/",
+   "fetched_at": "2026-12-18 06:30:54",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780069_4291041F1029_2_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780069_4291041F1029_2_08",
+   "meta": {
+    "packins_no": "4291041F1029_2_08",
+    "company_id": "780069",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2025-11",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "カプレルサ錠100mg"
+    ],
+    "generic_name": "バンデタニブ製剤",
+    "therapeutic_class": "抗悪性腫瘍剤/チロシンキナーゼ阻害剤"
+   },
+   "revised": [],
+   "diff": null
+  }
+ ],
+ "deletes": [],
+ "created_at": "2026-12-18 06:30:42",
+ "updated_at": "2026-12-18 06:30:56",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
