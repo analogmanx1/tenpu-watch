@@ -50,6 +50,10 @@ WEEK_URL = "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 TENPULIST_URL = "https://www.info.pmda.go.jp/psearch/tenpulist.jsp"  # 添付文書更新の元データサイト(PMDA)
 HOME_TITLE = "ホーム"                 # トップ(入口)ページの名前。site/home.json の title で上書き可
 SITE_TITLE = "薬剤師ツールボックス"  # 薬剤師ツールボックス(添付文書ウォッチ+ツール)の名前
+# 2026-12-18 指示: ファーマビットに薬以外のコンテンツも置くので、トップ(index.html)は「カテゴリのパネル」だけにして、
+# 薬の機能パネルは薬剤師ツールボックスのトップ(下の TOOLBOX_HOME)に出す。カテゴリは site/home.json の sections に足す
+TOOLBOX_HOME = "toolbox/index.html"   # 薬剤師ツールボックスのトップ(薬の機能パネルの一覧)。docs/ ルートから
+PANEL_LABEL = "パネル一覧"            # 各ページの上のボタンの名前(押すと、そのカテゴリの機能パネルの一覧=TOOLBOX_HOME へ)
 # 全ページのフッターに出す「自己責任・免責」の文言(2026-12-09 指示)。生成ページは layout()、手作りツール(tools/)は nav.js が足す。直すのはここ1か所
 DISCLAIMER = ("⚠ ご利用にあたって: ファーマビット(このサイト)の情報・計算結果は参考です。正確さ・最新さは保証できません。"
               "必ず添付文書などの一次情報で確かめ、ご自身の判断と責任でお使いください。"
@@ -87,8 +91,7 @@ DEFAULT_HOME = {
     "title": HOME_TITLE,
     "lead": "ここから各機能へ。",
     "sections": [
-        {"emoji": "💊", "title": SITE_TITLE, "desc": "添付文書更新情報・各種計算ツール",
-         "href": "toolbox/index.html", "live": "toolbox"},
+        {"emoji": "💊", "title": SITE_TITLE, "href": TOOLBOX_HOME},
     ],
 }
 
@@ -285,16 +288,19 @@ def main_tools(tools: list[dict]) -> list[dict]:
     return [t for t in tools if t.get("group") != "sonota"]
 
 
-def top_nav(rel: str, tools: list[dict], up: str = "index.html") -> str:
+def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = True) -> str:
     """rel: docs/ ルートへの相対パス。全ページ共通のヘッダー。
     「💊 薬剤師ツールボックス ▾」をクリックすると中の機能がプルダウンで出る(機能が増えても横に伸びない)。
     メニューの外をクリックすると閉じる(assets/nav.js)。
-    トップ以外のページには「← ひとつもどる」「トップ(パネル一覧)」の段も付ける(2026-12-17 依頼。ヘッダーごと上に残るので、下まで見ていても押せる)。
-    up: 前のページが無いとき(ブックマークや検索から直接来たとき)に「ひとつもどる」で行く先(docs/ ルートから)"""
+    トップ以外のページには「← ひとつもどる」「パネル一覧」の段も付ける(2026-12-17 依頼。ヘッダーごと上に残るので、下まで見ていても押せる)。
+    2026-12-18: トップがカテゴリのパネルだけになったので、「パネル一覧」の行き先は薬剤師ツールボックスのトップ(TOOLBOX_HOME)。
+    ファーマビットのトップへは左上の「🏠 ファーマビット」から行く。
+    up: 前のページが無いとき(ブックマークや検索から直接来たとき)に「ひとつもどる」で行く先(docs/ ルートから)
+    panel: False にすると「パネル一覧」ボタンを出さない(パネル一覧のページ自身で使う)"""
     tool_links = "".join(f'<a class="sub" href="{rel}tools/{t["file"]}">{esc(t["title"])}</a>' for t in main_tools(tools)) \
         or '<span class="sub small">(準備中)</span>'
     toolbox_menu = f"""<details class="menu"><summary>💊 {SITE_TITLE} ▾</summary><div class="dd">
-      <a class="head" href="{rel}toolbox/index.html">💊 {SITE_TITLE} トップ</a>
+      <a class="head" href="{rel}{TOOLBOX_HOME}">💊 {SITE_TITLE} トップ</a>
       <a class="head" href="{rel}watch/index.html">📄 {WATCH_TITLE}</a>
       <a class="sub" href="{rel}watch/archive.html">バックナンバー</a>
       <a class="sub" href="{rel}watch/search.html">検索</a>
@@ -313,10 +319,11 @@ def top_nav(rel: str, tools: list[dict], up: str = "index.html") -> str:
       <a class="head" href="{rel}heiyo/index.html">🚫 {HEIYO_TITLE}</a>
       <a class="head" href="{rel}sonota/index.html">🗂️ {SONOTA_TITLE}</a>
     </div></details>"""
+    panel_btn = f"""
+    <a class="bk" id="gopanel" href="{rel}{TOOLBOX_HOME}"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> {PANEL_LABEL}</a>""" if panel else ""
     backbar = f"""
   <div class="backbar">
-    <a class="bk" id="goback" href="{rel}{up}"><span aria-hidden="true">←</span> ひとつもどる</a>
-    <a class="bk" href="{rel}index.html"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> トップ(パネル一覧)</a>
+    <a class="bk" id="goback" href="{rel}{up}"><span aria-hidden="true">←</span> ひとつもどる</a>{panel_btn}
   </div>""" if rel else ""
     return f"""<header class="top">
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
@@ -343,7 +350,7 @@ def head_extra(rel: str) -> str:
 
 
 def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | None,
-           built_at: str, tools: list[dict], side: bool = True, up: str = "index.html") -> str:
+           built_at: str, tools: list[dict], side: bool = True, up: str = TOOLBOX_HOME, panel: bool = True) -> str:
     """rel: このページから docs/ ルートへの相対パス('' / '../' / '../../')"""
     nav = "".join(
         f'<li><a href="{rel}watch/days/{d}.html"{" class=\"cur\"" if d == current else ""} title="{fmt_date(d)}">{fmt_date_short(d)}</a></li>'
@@ -365,7 +372,7 @@ def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | 
 {head_extra(rel)}
 </head>
 <body>
-{top_nav(rel, tools, up)}
+{top_nav(rel, tools, up, panel)}
 <div class="wrap">
 {aside}
 <main class="main">
@@ -2535,23 +2542,29 @@ def render_sonota_page(tools: list[dict]) -> str:
 
 
 def render_home(cfg: dict, days: list[dict], tools: list[dict]) -> str:
-    """トップ(入口)。site/home.json の項目のうち live=toolbox の項目は、カードではなく機能タイルをそのまま並べる
-    (2026-11-25 指示: 1タップ減らす)。それ以外の項目(将来のカテゴリ)は今までどおりカード"""
+    """トップ(入口)。site/home.json の sections を「カテゴリのパネル」(タイル)で並べる。
+    2026-12-18 指示: 薬以外のコンテンツも置くので、トップはカテゴリだけ。「薬剤師ツールボックス」のパネルを押すと、
+    今までの薬の機能パネルが出る(toolbox/index.html)。カテゴリを足すときは home.json の sections に
+    {"emoji", "title", "href"} を1つ足す(ドット絵は scripts/make_tile_icons.py に、href の先頭のフォルダ名で足す)。
+    前の形(2026-11-25: トップに薬の機能パネルをそのまま並べる)に戻したいときは、その項目に "live": "toolbox" と書く"""
     out = [f"<h1>{esc(cfg.get('title') or HOME_TITLE)}</h1>"]
     if cfg.get("lead"):
         out.append(f'<p class="small">{esc(cfg["lead"])}</p>')
-    cards = []
+    cats = []
+
+    def flush() -> None:
+        if cats:
+            out.append(tiles_html("", cats))
+            cats.clear()
+
     for sec in cfg.get("sections") or []:
         if sec.get("live") == "toolbox":
+            flush()
             out.append(f'<h2 class="tileh">{esc(sec.get("emoji") or "")} {esc(sec.get("title") or "")}</h2>')
             out.append(feature_tiles("", days, tools))
             continue
-        live = f'<span class="small">{esc(sec["live"])}</span>' if sec.get("live") else ""
-        cards.append(f'<a class="card big" href="{esc(sec.get("href") or "#")}">'
-                     f'<b>{esc(sec.get("emoji") or "")} {esc(sec.get("title") or "")}</b>'
-                     f'<span class="small">{esc(sec.get("desc") or "")}</span>{live}</a>')
-    if cards:
-        out.append('<div class="cards">' + "".join(cards) + "</div>")
+        cats.append((sec.get("emoji") or "📁", sec.get("title") or "", sec.get("href") or "#", ""))
+    flush()
     return "\n".join(out)
 
 
@@ -2823,7 +2836,7 @@ def build(root: Path) -> None:
     (docs / "toolbox").mkdir(parents=True, exist_ok=True)
     (docs / "toolbox" / "index.html").write_text(
         layout(SITE_TITLE, render_toolbox(days, tools),
-               "../", dates, None, built_at, tools, side=False), encoding="utf-8", newline="\n")
+               "../", dates, None, built_at, tools, side=False, up="index.html", panel=False), encoding="utf-8", newline="\n")
     (docs / "index.html").write_text(
         layout(home.get("title") or HOME_TITLE, render_home(home, days, tools), "", dates, None, built_at, tools, side=False),
         encoding="utf-8", newline="\n")

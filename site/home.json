@@ -5,9 +5,7 @@
     {
       "emoji": "💊",
       "title": "薬剤師ツールボックス",
-      "desc": "添付文書更新情報(毎日自動更新)・添付文書/IF/識別コード/副作用/薬理作用検索・各種計算ツール",
-      "href": "toolbox/index.html",
-      "live": "toolbox"
+      "href": "toolbox/index.html"
     }
   ]
 }
