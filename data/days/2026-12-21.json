@@ -1,0 +1,840 @@
+{
+ "date": "2026-12-21",
+ "updates": [
+  {
+   "brand": "プレガバリンOD錠25mg「サワイ」／プレガ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1190017F1150_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1190017F1150_2_01/",
+   "fetched_at": "2026-12-21 06:31:01",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_1190017F1150_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_1190017F1150_2_01",
+   "meta": {
+    "packins_no": "1190017F1150_2_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "プレガバリンOD錠25mg「サワイ」",
+     "プレガバリンOD錠75mg「サワイ」",
+     "プレガバリンOD錠150mg「サワイ」"
+    ],
+    "generic_name": "プレガバリン",
+    "therapeutic_class": "疼痛治療剤（神経障害性疼痛・線維筋痛症）"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "プレガバリン口腔内崩壊錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "プレガバリンカプセル25mg「サワイ」／プ...",
+   "company": "製造販売元／沢井製薬株式会社",
+   "reason": "新規",
+   "packins_no": "1190017M1036_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1190017M1036_1_01/",
+   "fetched_at": "2026-12-21 06:31:03",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/300119_1190017M1036_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/300119_1190017M1036_1_01",
+   "meta": {
+    "packins_no": "1190017M1036_1_01",
+    "company_id": "300119",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第3版"
+     }
+    },
+    "brands": [
+     "プレガバリンカプセル25mg「サワイ」",
+     "プレガバリンカプセル75mg「サワイ」",
+     "プレガバリンカプセル150mg「サワイ」"
+    ],
+    "generic_name": "プレガバリン",
+    "therapeutic_class": "疼痛治療剤（神経障害性疼痛・線維筋痛症）"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "オマリズマブBS皮下注75mgシリンジ「CT」／...",
+   "company": "製造販売元（輸入）／セルトリオン・ヘルスケア・ジャパン株式会社",
+   "reason": "更新",
+   "packins_no": "2290405G1024_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2290405G1024_1_01/",
+   "fetched_at": "2026-12-21 06:31:06",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/381103_2290405G1024_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/381103_2290405G1024_1_01",
+   "meta": {
+    "packins_no": "2290405G1024_1_01",
+    "company_id": "381103",
+    "revision": {
+     "current": {
+      "ym": "2026-03",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "オマリズマブBS皮下注75mgシリンジ「CT」",
+     "オマリズマブBS皮下注150mgシリンジ「CT」",
+     "オマリズマブBS皮下注75mgペン「CT」",
+     "オマリズマブBS皮下注150mgペン「CT」"
+    ],
+    "generic_name": "オマリズマブ（遺伝子組換え）［オマリズマブ後続1］製剤",
+    "therapeutic_class": "気管支喘息治療剤\n季節性アレルギー性鼻炎治療剤\n慢性蕁麻疹治療剤\nヒト化抗ヒトIgEモノクローナル抗体製剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ビオスリー配合散／ビオスリー配合錠／...",
+   "company": "製造販売元／東亜薬品工業株式会社 / 発売元／東亜新薬株式会社 / 販売／塩野義製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2316017B1041_1_09",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2316017B1041_1_09/",
+   "fetched_at": "2026-12-21 06:31:08",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480019_2316017B1041_1_09",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480019_2316017B1041_1_09",
+   "meta": {
+    "packins_no": "2316017B1041_1_09",
+    "company_id": "480019",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2022-04",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ビオスリー配合散",
+     "ビオスリー配合錠",
+     "ビオスリー配合OD錠"
+    ],
+    "generic_name": "酪酸菌配合剤",
+    "therapeutic_class": "活性生菌製剤"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "販売"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "グリセリン・果糖配合点滴静注「HK」（旧...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "更新",
+   "packins_no": "2190501A3100_1_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2190501A3100_1_03/",
+   "fetched_at": "2026-12-21 06:31:10",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_2190501A3100_1_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_2190501A3100_1_03",
+   "meta": {
+    "packins_no": "2190501A3100_1_03",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2024-02",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "グリセリン・果糖配合点滴静注「HK」（旧製品）",
+     "グリセリン・果糖配合点滴静注「HK」（旧製品）",
+     "グリセリン・果糖配合点滴静注「HK」（旧製品）"
+    ],
+    "generic_name": "濃グリセリン・果糖注射液",
+    "therapeutic_class": "頭蓋内圧亢進・頭蓋内浮腫治療剤 / 眼圧降下剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "グリセリン・果糖配合点滴静注「HK」／グ...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "新規",
+   "packins_no": "2190501A3100_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2190501A3100_2_01/",
+   "fetched_at": "2026-12-21 06:31:12",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_2190501A3100_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_2190501A3100_2_01",
+   "meta": {
+    "packins_no": "2190501A3100_2_01",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2024-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "グリセリン・果糖配合点滴静注「HK」",
+     "グリセリン・果糖配合点滴静注「HK」",
+     "グリセリン・果糖配合点滴静注「HK」"
+    ],
+    "generic_name": "濃グリセリン\n果糖",
+    "therapeutic_class": "頭蓋内圧亢進・頭蓋内浮腫治療剤 / 眼圧降下剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "(2)"
+     ],
+     "text": "以下の場合には使用しないこと。"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ユエキンキープ3号輸液（旧製品）／ユエ...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3319510A4121_1_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319510A4121_1_05/",
+   "fetched_at": "2026-12-21 06:31:14",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319510A4121_1_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319510A4121_1_05",
+   "meta": {
+    "packins_no": "3319510A4121_1_05",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-03",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-11",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ユエキンキープ3号輸液（旧製品）",
+     "ユエキンキープ3号輸液（旧製品）"
+    ],
+    "generic_name": "-",
+    "therapeutic_class": "輸液用電解質液（維持液）"
+   },
+   "revised": [
+    {
+     "path": [
+      "３.組成・性状",
+      "３.１ 組成"
+     ],
+     "text": "乳酸ナトリウム液"
+    },
+    {
+     "path": [
+      "３.組成・性状",
+      "３.１ 組成"
+     ],
+     "text": "乳酸ナトリウム液"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ユエキンキープ3号輸液／ユエキンキープ3...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "新規",
+   "packins_no": "3319510A4121_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319510A4121_2_01/",
+   "fetched_at": "2026-12-21 06:32:32",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319510A4121_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319510A4121_2_01",
+   "meta": {
+    "packins_no": "3319510A4121_2_01",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-03",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "ユエキンキープ3号輸液",
+     "ユエキンキープ3号輸液"
+    ],
+    "generic_name": "-",
+    "therapeutic_class": "輸液用電解質液（維持液）"
+   },
+   "revised": [
+    {
+     "path": [
+      "２０.取扱い上の注意",
+      "(2)",
+      "(1)"
+     ],
+     "text": "容器表面に水滴や結晶が認められる場合"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アクマルト輸液（旧製品）／アクマルト...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3319550A5084_1_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319550A5084_1_06/",
+   "fetched_at": "2026-12-21 06:32:58",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319550A5084_1_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319550A5084_1_06",
+   "meta": {
+    "packins_no": "3319550A5084_1_06",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2023-03",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "アクマルト輸液（旧製品）",
+     "アクマルト輸液（旧製品）"
+    ],
+    "generic_name": "マルトース加酢酸維持液",
+    "therapeutic_class": "マルトース加酢酸維持液"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アクマルト輸液／アクマルト輸液",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "新規",
+   "packins_no": "3319550A5084_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319550A5084_2_01/",
+   "fetched_at": "2026-12-21 06:33:00",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319550A5084_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319550A5084_2_01",
+   "meta": {
+    "packins_no": "3319550A5084_2_01",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-03",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アクマルト輸液",
+     "アクマルト輸液"
+    ],
+    "generic_name": "マルトース加酢酸維持液",
+    "therapeutic_class": "マルトース加酢酸維持液"
+   },
+   "revised": [
+    {
+     "path": [
+      "２０.取扱い上の注意",
+      "(2)",
+      "(1)"
+     ],
+     "text": "容器表面に水滴や結晶が認められる場合"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アクメインD輸液（旧製品）／アクメインD...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3319551A2071_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319551A2071_1_04/",
+   "fetched_at": "2026-12-21 06:33:02",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319551A2071_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319551A2071_1_04",
+   "meta": {
+    "packins_no": "3319551A2071_1_04",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2023-03",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "アクメインD輸液（旧製品）",
+     "アクメインD輸液（旧製品）",
+     "アクメインD輸液（旧製品）"
+    ],
+    "generic_name": "ブドウ糖加酢酸リンゲル液",
+    "therapeutic_class": "ブドウ糖加酢酸リンゲル液"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アクメインD輸液／アクメインD輸液／アク...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "新規",
+   "packins_no": "3319551A2071_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319551A2071_2_01/",
+   "fetched_at": "2026-12-21 06:33:04",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319551A2071_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319551A2071_2_01",
+   "meta": {
+    "packins_no": "3319551A2071_2_01",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-03",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アクメインD輸液",
+     "アクメインD輸液",
+     "アクメインD輸液"
+    ],
+    "generic_name": "ブドウ糖加酢酸リンゲル液",
+    "therapeutic_class": "ブドウ糖加酢酸リンゲル液"
+   },
+   "revised": [
+    {
+     "path": [
+      "２０.取扱い上の注意",
+      "(3)",
+      "(1)"
+     ],
+     "text": "容器表面に水滴や結晶が認められる場合"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アセテート維持液3G「HK」（旧製品）／ア...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3319562A1057_1_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319562A1057_1_05/",
+   "fetched_at": "2026-12-21 06:33:06",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319562A1057_1_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319562A1057_1_05",
+   "meta": {
+    "packins_no": "3319562A1057_1_05",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2023-03",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "アセテート維持液3G「HK」（旧製品）",
+     "アセテート維持液3G「HK」（旧製品）"
+    ],
+    "generic_name": "ブドウ糖加酢酸維持液",
+    "therapeutic_class": "ブドウ糖加酢酸維持液"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "アセテート維持液3G「HK」／アセテート維...",
+   "company": "製造販売元／光製薬株式会社",
+   "reason": "新規",
+   "packins_no": "3319562A1057_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3319562A1057_2_01/",
+   "fetched_at": "2026-12-21 06:34:00",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/650014_3319562A1057_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/650014_3319562A1057_2_01",
+   "meta": {
+    "packins_no": "3319562A1057_2_01",
+    "company_id": "650014",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-03",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アセテート維持液3G「HK」",
+     "アセテート維持液3G「HK」"
+    ],
+    "generic_name": "ブドウ糖加酢酸維持液",
+    "therapeutic_class": "ブドウ糖加酢酸維持液"
+   },
+   "revised": [
+    {
+     "path": [
+      "２０.取扱い上の注意",
+      "(2)",
+      "(1)"
+     ],
+     "text": "容器表面に水滴や結晶が認められる場合"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "プロウペス腟用剤10mg",
+   "company": "製造販売元（輸入）／フェリング・ファーマ株式会社 / 販売元／富士製薬工業株式会社",
+   "reason": "更新",
+   "packins_no": "24997A2H1020_1_06",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/24997A2H1020_1_06/",
+   "fetched_at": "2026-12-21 06:34:53",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/670666_24997A2H1020_1_06",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/670666_24997A2H1020_1_06",
+   "meta": {
+    "packins_no": "24997A2H1020_1_06",
+    "company_id": "670666",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第5版"
+     },
+     "previous": {
+      "ym": "2023-11",
+      "ver": null
+     }
+    },
+    "brands": [
+     "プロウペス腟用剤10mg"
+    ],
+    "generic_name": "ジノプロストン",
+    "therapeutic_class": "子宮頸管熟化剤 / （プロスタグランジンE2製剤）"
+   },
+   "revised": [
+    {
+     "path": [
+      "２.禁忌（次の患者には投与しないこと）",
+      "(9)"
+     ],
+     "text": "吸湿性頸管拡張材又はメトロイリンテルを実施中の患者,"
+    },
+    {
+     "path": [
+      "７.用法及び用量に関連する注意",
+      "(4)"
+     ],
+     "text": "本剤除去後にオキシトシン又はプロスタグランジン製剤あるいは吸湿性頸管拡張材又はメトロイリンテルを使用する場合は、少なくとも1時間以上間隔をあけること。,,,"
+    },
+    {
+     "path": [
+      "１０.相互作用",
+      "１０.１ 併用禁忌（併用しないこと）"
+     ],
+     "text": "吸湿性頸管拡張材"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "フィナステリド錠0.2mg「VTRS」（旧製品）...",
+   "company": "製造販売元／ヴィアトリス・ヘルスケア合同会社 / 販売元／ヴィアトリス製薬合同会社",
+   "reason": "更新",
+   "packins_no": "249900XF1145_1_07",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/249900XF1145_1_07/",
+   "fetched_at": "2026-12-21 06:34:55",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/730869_249900XF1145_1_07",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/730869_249900XF1145_1_07",
+   "meta": {
+    "packins_no": "249900XF1145_1_07",
+    "company_id": "730869",
+    "revision": {
+     "current": {
+      "ym": "2024-07",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2023-11",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "フィナステリド錠0.2mg「VTRS」（旧製品）",
+     "フィナステリド錠1mg「VTRS」（旧製品）"
+    ],
+    "generic_name": "フィナステリド",
+    "therapeutic_class": "5α-還元酵素Ⅱ型阻害薬 / 男性型脱毛症用薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "ヴィアトリス製薬合同会社　メディカルインフォメーション部"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "販売元"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "フィナステリド錠0.2mg「VTRS」／フィナス...",
+   "company": "製造販売元／ヴィアトリス・ヘルスケア合同会社 / 販売元／ヴィアトリス製薬合同会社",
+   "reason": "更新",
+   "packins_no": "249900XF1145_2_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/249900XF1145_2_03/",
+   "fetched_at": "2026-12-21 06:34:57",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/730869_249900XF1145_2_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/730869_249900XF1145_2_03",
+   "meta": {
+    "packins_no": "249900XF1145_2_03",
+    "company_id": "730869",
+    "revision": {
+     "current": {
+      "ym": "2026-03",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "フィナステリド錠0.2mg「VTRS」",
+     "フィナステリド錠1mg「VTRS」"
+    ],
+    "generic_name": "フィナステリド",
+    "therapeutic_class": "5α-還元酵素Ⅱ型阻害薬 / 男性型脱毛症用薬"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "フルタミド錠125mg「VTRS」（旧製品）",
+   "company": "製造販売元／ヴィアトリス・ヘルスケア合同会社 / 販売元／ヴィアトリス製薬合同会社",
+   "reason": "更新",
+   "packins_no": "4291005F1081_1_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291005F1081_1_04/",
+   "fetched_at": "2026-12-21 06:34:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/730869_4291005F1081_1_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/730869_4291005F1081_1_04",
+   "meta": {
+    "packins_no": "4291005F1081_1_04",
+    "company_id": "730869",
+    "revision": {
+     "current": {
+      "ym": "2024-07",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-11",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "フルタミド錠125mg「VTRS」（旧製品）"
+    ],
+    "generic_name": "フルタミド",
+    "therapeutic_class": "前立腺癌治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "ヴィアトリス製薬合同会社 メディカルインフォメーション部"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "〒106-0041 東京都港区麻布台一丁目3番1号"
+    },
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "フリーダイヤル 0120-419-043"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "ヴィアトリス・ヘルスケア合同会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都港区麻布台一丁目3番1号"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "ヴィアトリス製薬合同会社"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "東京都港区麻布台一丁目3番1号"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "フルタミド錠125mg「VTRS」",
+   "company": "製造販売元／ヴィアトリス・ヘルスケア合同会社 / 販売元／ヴィアトリス製薬合同会社",
+   "reason": "更新",
+   "packins_no": "4291005F1081_3_02",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/4291005F1081_3_02/",
+   "fetched_at": "2026-12-21 06:35:25",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/730869_4291005F1081_3_02",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/730869_4291005F1081_3_02",
+   "meta": {
+    "packins_no": "4291005F1081_3_02",
+    "company_id": "730869",
+    "revision": {
+     "current": {
+      "ym": "2026-02",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "フルタミド錠125mg「VTRS」"
+    ],
+    "generic_name": "フルタミド",
+    "therapeutic_class": "前立腺癌治療剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "カモスタットメシル酸塩錠100mg「サワイ」",
+   "company": "製造販売元／メディサ新薬株式会社 / 発売元／沢井製薬株式会社",
+   "reason": "更新",
+   "packins_no": "3999003F1319_1_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3999003F1319_1_05/",
+   "fetched_at": "2026-12-21 06:36:16",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780075_3999003F1319_1_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780075_3999003F1319_1_05",
+   "meta": {
+    "packins_no": "3999003F1319_1_05",
+    "company_id": "780075",
+    "revision": {
+     "current": {
+      "ym": "2026-11",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-05",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "カモスタットメシル酸塩錠100mg「サワイ」"
+    ],
+    "generic_name": "カモスタットメシル酸塩",
+    "therapeutic_class": "経口蛋白分解酵素阻害剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "カモスタットメシル酸塩錠"
+    }
+   ],
+   "diff": null
+  }
+ ],
+ "deletes": [],
+ "created_at": "2026-12-21 06:31:01",
+ "updated_at": "2026-12-21 06:36:42",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
