@@ -109,20 +109,18 @@
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const packHtml=u=>PACKB+u.substring(u.indexOf('_')+1)+'/';   // 先頭の企業コードを外すと添付文書HTML版のURLになる
 
-  const KIND_MAX=6;   // 見出しとして並べる名前の種類の上限。超えた分は「ほかの名前」として文字で出す
   // 販売名から会社名・規格を落とした名前(例: アムロジピンOD錠2.5mg「サワイ」→ アムロジピンOD錠)
   // 1枚の添付文書に「錠／OD錠」のように複数の名前があるときは全部見る
   const kindsOf=n=>[...new Set((n||'').split('／').map(p=>{ const t=p.normalize('NFKC').replace('改訂指示反映確認中','').trim(); return t.replace(/「[^」]*」|\([^)]*\)/g,'').replace(/\d[\d.,]*\s*(mg|μg|µg|g|mL|%|番|万?単位|万?国際単位)/gi,'').replace(/\s+/g,'')||t; }))];
-  // list → tops(種類ごとの代表)/rest(畳む製品)/names(見出しに出しきれなかった種類の名前)
+  // list → tops(種類ごとの代表。全部見出しに出す)/rest(畳む製品)
   function splitSame(list){
-    const seen=new Set(), tops=[], rest=[], names=[];
+    const seen=new Set(), tops=[], rest=[];
     list.forEach(e=>{
       const ks=kindsOf(e.n).filter(k=>!seen.has(k));   // まだ出ていない名前
       ks.forEach(k=>seen.add(k));
-      if(ks.length&&tops.length<KIND_MAX){ tops.push(e); return; }
-      names.push(...ks); rest.push(e);
+      (ks.length?tops:rest).push(e);
     });
-    return {tops,rest,names};
+    return {tops,rest};
   }
   function headHtml(g,icon){
     const {tops}=g.sp, oneC=new Set(tops.map(e=>e.c)).size===1, oneG=new Set(tops.map(e=>e.g)).size===1;
@@ -130,7 +128,6 @@
     const foot=[oneG?tops[0].g:'',oneC?tops[0].c:''].filter(Boolean).map(esc).join(' ｜ ');
     return tops.map(e=>`<div class="fkt"><a class="fkopen" href="#">${icon} ${esc(e.n)}</a>${sub(e)?` <span class="small">${sub(e)}</span>`:''}</div>`).join('')+(foot?`<span class="small">${foot}</span>`:'');
   }
-  const namesHtml=sp=>sp.names.length?`<p class="small">ほかの名前: ${sp.names.map(esc).join('・')}(下の畳んである所の中)</p>`:'';
   const pdfLinks=es=>es.map(e=>`<span class="fksrc"><a href="${esc(PDFB+e.u)}" data-hl="${esc(e.n)}" target="_blank" rel="noopener">📕 ${esc(e.n)} の添付文書(PDF) ↗</a> ｜ <a href="${esc(packHtml(e.u))}" target="_blank" rel="noopener">HTML版 ↗</a></span>`).join('');
 
   // 中身(帯ごとの副作用)は b/00.json〜 に分けてあり、開いたときにそのファイルだけ読む
@@ -264,7 +261,7 @@
     box.innerHTML=x.ds.map((d,j)=>{
       const sp=splitSame(d.list), n=sp.rest.length;
       const head=x.ds.length>1?`<div class="fkdh">記載${j+1}(製品${d.list.length}件)</div>`:'';
-      const same=n?namesHtml(sp)+`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(y=>`<a href="${esc(PDFB+y.u)}" data-hl="${esc(y.n)}" target="_blank" rel="noopener">${esc(y.n)} <span class="small">${esc(y.c)}</span> ↗</a>`).join('')}</div></details>`:'';
+      const same=n?`<details class="more"><summary>ほかに同じ記載の製品 ${n}件</summary><div class="sjbr">${sp.rest.map(y=>`<a href="${esc(PDFB+y.u)}" data-hl="${esc(y.n)}" target="_blank" rel="noopener">${esc(y.n)} <span class="small">${esc(y.c)}</span> ↗</a>`).join('')}</div></details>`:'';
       return `<div class="fkdesc">${head}<ul class="fkrows">${d.ids.map(rowHtml).join('')}</ul>`
         +`<p class="small">出典: ${pdfLinks(sp.tops)}</p>${same}</div>`;
     }).join('');
@@ -479,7 +476,7 @@
     cnt.textContent=`${hits.length.toLocaleString()}製品・記載の違い${(total-none).toLocaleString()}通り`+(none?`・「副作用」の章なし${none.toLocaleString()}成分`:'')+(total>100?'(先頭100個を表示。もう少し絞ってください)':'')+(total?'。薬の名前をクリックすると副作用が出ます':'');
     res.innerHTML=groups.map((g,i)=>{
       const sp=g.sp=splitSame(g.list), n=sp.rest.length;
-      const same=n?namesHtml(sp)+`<details class="more"><summary>${g.h?'ほかに同じ記載の製品':'ほかに章が無い同じ成分の製品'} ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`).join('')}</div></details>`:'';
+      const same=n?`<details class="more"><summary>${g.h?'ほかに同じ記載の製品':'ほかに章が無い同じ成分の製品'} ${n}件</summary><div class="sjbr">${sp.rest.map(x=>`<a href="${esc(PDFB+x.u)}" data-hl="${esc(x.n)}" target="_blank" rel="noopener">${esc(x.n)} <span class="small">${esc(x.c)}</span> ↗</a>`).join('')}</div></details>`:'';
       return `<div class="hit" data-i="${i}">${headHtml(g,'📊')}${same}<div class="fkbody" hidden></div></div>`;
     }).join('');
     if(groups.length===1) open(res.querySelector('.hit'));   // 候補が1つなら最初から開く

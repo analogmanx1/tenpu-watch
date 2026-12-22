@@ -28,3 +28,11 @@ test('PythonとJSのそろえ方が同じ', () => {
   const s = ['スティーヴンス・ジョンソン', 'ヴァ ヴ ゔぃ', 'Ｌ－Ab’c−1', 'かろなーる®'];
   assert.deepEqual(JSON.parse(py(`print(json.dumps([b.norm_text(x) for x in ${JSON.stringify(s)}]))`)), s.map(norm));
 });
+test('名前の種類がちがう製品は、何種類あっても全部見出しに出す', () => {
+  const { splitSame } = new Function(py('sys.stdout.write(b.SAME_JS)') + ';return {splitSame}')();
+  const forms = ['DS3%', 'DS小児用1.5%', 'Lカプセル45mg', 'シロップ小児用0.3%', '徐放OD錠45mg', '徐放カプセル45mg', '内用液0.3%', '錠15mg'];
+  const list = [...forms.map(f => ({ n: `アンブロキソール塩酸塩${f}「A」` })), { n: 'アンブロキソール塩酸塩錠15mg「B」' }];
+  const { tops, rest } = splitSame(list);
+  assert.equal(tops.length, forms.length);
+  assert.deepEqual(rest.map(e => e.n), ['アンブロキソール塩酸塩錠15mg「B」']);
+});
