@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-23",
+ "updates": [
+  {
+   "brand": "アムロジピン錠2.5mg「ケミファ」／アムロ...",
+   "company": "製造販売元／日本薬品工業株式会社",
+   "reason": "更新",
+   "packins_no": "2171022F1266_1_19",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2171022F1266_1_19/",
+   "fetched_at": "2026-12-23 06:30:39",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530372_2171022F1266_1_19",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530372_2171022F1266_1_19",
+   "meta": {
+    "packins_no": "2171022F1266_1_19",
+    "company_id": "530372",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "アムロジピン錠2.5mg「ケミファ」",
+     "アムロジピン錠5mg「ケミファ」",
+     "アムロジピン錠10mg「ケミファ」",
+     "アムロジピンOD錠2.5mg「ケミファ」",
+     "アムロジピンOD錠5mg「ケミファ」",
+     "アムロジピンOD錠10mg「ケミファ」"
+    ],
+    "generic_name": "アムロジピンベシル酸塩",
+    "therapeutic_class": "高血圧症・狭心症治療薬 / 持続性Ca拮抗薬"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "過敏症"
+    },
+    {
+     "path": [],
+     "text": "日本薬品工業株式会社　学術安全管理部\n/日本ケミファグループ　くすり相談室"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アムロジピン錠2.5mg「ケミファ」／アムロ...",
+   "company": "製造販売元／日本薬品工業株式会社 / 販売元／日本ケミファ株式会社",
+   "reason": "更新",
+   "packins_no": "2171022F1266_2_18",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2171022F1266_2_18/",
+   "fetched_at": "2026-12-23 06:30:41",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530372_2171022F1266_2_18",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530372_2171022F1266_2_18",
+   "meta": {
+    "packins_no": "2171022F1266_2_18",
+    "company_id": "530372",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "アムロジピン錠2.5mg「ケミファ」",
+     "アムロジピン錠5mg「ケミファ」",
+     "アムロジピン錠10mg「ケミファ」",
+     "アムロジピンOD錠2.5mg「ケミファ」",
+     "アムロジピンOD錠5mg「ケミファ」",
+     "アムロジピンOD錠10mg「ケミファ」"
+    ],
+    "generic_name": "アムロジピンベシル酸塩",
+    "therapeutic_class": "高血圧症・狭心症治療薬 / 持続性Ca拮抗薬"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "過敏症"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ホスミシン錠250／ホスミシン錠500",
+   "company": "製造販売元／Meiji Seika ファルマ株式会社",
+   "reason": "更新",
+   "packins_no": "6135001F1029_1_15",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6135001F1029_1_15/",
+   "fetched_at": "2026-12-23 06:30:44",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780009_6135001F1029_1_15",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780009_6135001F1029_1_15",
+   "meta": {
+    "packins_no": "6135001F1029_1_15",
+    "company_id": "780009",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-07",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ホスミシン錠250",
+     "ホスミシン錠500"
+    ],
+    "generic_name": "ホスホマイシンカルシウム水和物",
+    "therapeutic_class": "ホスホマイシン系抗生物質製剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２２.包装",
+      "〈〉"
+     ],
+     "text": "〈〉"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ホスミシンドライシロップ200／ホスミシ...",
+   "company": "製造販売元／Meiji Seika ファルマ株式会社",
+   "reason": "更新",
+   "packins_no": "6135001R1025_1_14",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/6135001R1025_1_14/",
+   "fetched_at": "2026-12-23 06:30:46",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/780009_6135001R1025_1_14",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/780009_6135001R1025_1_14",
+   "meta": {
+    "packins_no": "6135001R1025_1_14",
+    "company_id": "780009",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-07",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ホスミシンドライシロップ200",
+     "ホスミシンドライシロップ400"
+    ],
+    "generic_name": "ホスホマイシンカルシウム水和物",
+    "therapeutic_class": "ホスホマイシン系抗生物質製剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２２.包装",
+      "〈〉"
+     ],
+     "text": "〈〉"
+    }
+   ],
+   "diff": null
+  }
+ ],
+ "deletes": [],
+ "created_at": "2026-12-23 06:30:39",
+ "updated_at": "2026-12-23 06:30:48",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
