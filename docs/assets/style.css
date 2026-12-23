@@ -83,6 +83,9 @@ details.rss{margin:.2rem 0 .8rem}details.rss>summary{cursor:pointer;color:var(--
 .tile[style*="--h"]{background:hsl(var(--h) var(--tile-s) var(--tile-l));border-color:hsl(var(--h) var(--tile-s) var(--tile-ls));color:#222}
 .tile[style*="--h"]:hover{border-color:var(--acc)}
 @media (prefers-color-scheme:dark){.tile[style*="--h"]{background:hsl(var(--h) var(--tile-sd) var(--tile-ld));border-color:hsl(var(--h) var(--tile-sd) var(--tile-lsd));color:var(--fg)}}
+/* お役立ちツールボックスの「1枚の表」。PCでの最大の幅は --sheet の1か所 */
+:root{--sheet:1000px}.sheet{display:block;max-width:var(--sheet);cursor:zoom-in}.sheet img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.6rem}
+.sheetbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 .8rem}.sheetbar .btn{text-decoration:none}
 h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .calc{max-width:640px}.calc label{display:block;margin:.6rem 0 .2rem;font-weight:600}.calc input,.calc select{font-size:1rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);width:100%;max-width:320px}
 .calc .result{margin-top:1rem;padding:.8rem 1rem;border-radius:.5rem;background:var(--card);border:1px solid var(--line);font-size:1.05rem}.calc .result b{font-size:1.3rem}
@@ -186,6 +189,7 @@ details.yk>summary::after{content:" ▾"}details.yk[open]>summary::after{content
 .daylist{display:flex;flex-wrap:wrap;gap:.3rem .9rem}.daylist li a{display:inline-block;padding:.25rem 0}
 h1{font-size:1.35rem}h2{font-size:1.15rem;margin-top:1.5rem}
 .top{padding:.5rem .8rem;gap:.4rem .8rem}.bk{min-height:2.5rem}
+.mlong{display:none}.topnav .menu{margin-right:.7rem}   /* メニューの名前は「薬剤師」「お役立ち」だけに縮める(2つで1段に入れる) */
 .menu{position:static}   /* メニューは画面幅いっぱいに開く(ヘッダー基準)・1項目=指サイズ(--tap) */
 .menu .dd{position:absolute;top:100%;left:.5rem;right:.5rem;min-width:0;white-space:normal;max-height:calc(100vh - 7.5rem);overflow:auto;padding:.3rem .5rem .5rem}
 .menu .dd a,.menu .dd span.head{display:flex;align-items:center;min-height:var(--tap);margin:0;padding:.1rem .4rem;border-bottom:1px solid var(--line)}
