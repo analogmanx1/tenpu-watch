@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- ▼ title と description が、一覧に自動で載ります -->
+<title>ラインボイルメーカー | お役立ちツールボックス</title>
+<meta name="description" content="1枚の絵を入れると、線がプルプルゆれる手描きアニメ風の動画・GIFになる">
+<meta name="tile-emoji" content="〰️">
+<!-- しまう場所: oyaku=お役立ちツールボックス / sonota=薬剤師ツールボックスの「その他」。この1語を変えるだけで引っ越せる -->
+<meta name="tool-group" content="oyaku">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ラインボイルメーカー(2026-12-23 依頼)。サイト共通CSSと干渉しないよう .lb の中に閉じ込める。色は共通の変数でダークモードにも追従。
+   ゆれの計算と書き出しは lineboil.js、このファイルは画面だけ */
+.lb{display:grid;gap:14px;margin:.6rem 0 1rem;font-size:15px;line-height:1.45}
+.lb>*{min-width:0}
+.lb [hidden]{display:none!important}
+.lb p{margin:0}
+.lb button,.lb select,.lb .file{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:var(--tap);padding:6px 12px;cursor:pointer;margin:0}
+.lb button:hover,.lb .file:hover{border-color:var(--acc)}
+.lb button:focus-visible,.lb select:focus-visible,.lb input:focus-visible,.lb .file:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.lb button:disabled{opacity:.5;cursor:default}
+.lb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.lb .file{position:relative;display:inline-flex;align-items:center;justify-content:center;background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700;font-size:16px}
+.lb .file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.lb .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lb .grow{flex:1}
+.lb .card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px}
+.lb h2{font-size:1.05rem;margin:0 0 8px}
+
+/* 絵を出す所 */
+.lb .stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:180px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:repeating-conic-gradient(#e9e9ec 0 25%,#fff 0 50%) 0 0/20px 20px}
+.lb .pic{position:relative;line-height:0;max-width:100%}
+.lb .pic canvas{display:block;max-width:100%;max-height:min(62vh,640px);width:auto;height:auto}
+.lb #mask{position:absolute;inset:0;width:100%;height:100%;max-height:none;opacity:.5;pointer-events:none}
+.lb.paint #mask{pointer-events:auto;touch-action:none;cursor:crosshair}
+.lb .stage.drop::after{content:"ここに絵をはなす";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(42,98,184,.85);color:#fff;font-size:1.3rem;font-weight:700}
+.lb .bar{margin-top:8px}
+.lb .cel{min-width:40px;padding:6px 8px}
+.lb .msg{font-size:13px;color:var(--mut);min-height:1.45em;margin-top:6px}
+.lb .msg.bad{color:var(--imp);font-weight:700}
+.lb .paintbar{margin-top:8px}
+
+/* ゆれ方の見本 */
+.lb .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lb .presets button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;font-weight:700;font-size:14px;line-height:1.25}
+.lb .presets canvas{width:100%;height:74px;object-fit:contain;border-radius:6px;background:#fff}
+.lb .presets small{font-weight:400;font-size:11.5px;opacity:.85}
+
+/* つまみ */
+.lb .sl{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-top:10px;font-weight:700;font-size:14px}
+.lb .sl output{font-weight:400;color:var(--mut);font-size:13px}
+.lb .sl input{grid-column:1/-1;width:100%;max-width:none;height:32px;margin:0;accent-color:var(--acc);cursor:pointer}
+.lb .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:400;font-size:11.5px;color:var(--mut);margin-top:-4px}
+.lb details{margin:12px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.lb summary{min-height:36px;display:flex;align-items:center;color:var(--acc)}
+.lb .pickrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lb .pickrow button{font-size:13.5px;padding:4px 10px}
+.lb .lab{font-weight:700;font-size:14px;margin-top:12px}
+.lb input[type=color]{width:52px;height:var(--tap);padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+
+/* 保存 */
+.lb .save{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lb .save button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;padding:10px 6px}
+.lb .save small{font-weight:400;font-size:12px;opacity:.9}
+.lb .save .main-btn{background:var(--acc);border-color:var(--acc);color:var(--bg);font-size:17px;min-height:62px}
+.lb label.sel{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.lb .done{margin-top:12px;border:2px solid var(--acc);border-radius:12px;padding:12px;background:var(--bg);text-align:center}
+.lb .done img,.lb .done video{display:block;max-width:100%;max-height:300px;margin:8px auto;background:repeating-conic-gradient(#e9e9ec 0 25%,#fff 0 50%) 0 0/20px 20px}
+.lb .done .row{justify-content:center;margin-top:8px}
+.lb a.dl{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
+@media (min-width:900px){
+  .lb{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);align-items:start}
+  .lb .left{position:sticky;top:7rem}
+}
+@media (max-width:420px){.lb .presets canvas{height:60px}}
+</style>
+</head>
+<body>
+<!-- 共通ヘッダー(自動差し込み。触らなくてOK) -->
+<div id="site-nav" data-rel="../"></div>
+<div class="wrap">
+<main class="main">
+  <h1>〰️ ラインボイルメーカー</h1>
+  <p class="small">1枚の絵を入れると、線がプルプルゆれる手描きアニメ風の動画・GIFになります。絵はこの画面の中だけで処理し、どこにも送りません。</p>
+
+  <div class="lb" id="lb">
+    <div class="left">
+      <div class="stage" id="stage"><div class="pic"><canvas id="view" width="690" height="378" role="img" aria-label="ゆれている絵"></canvas><canvas id="mask" width="690" height="378"></canvas></div></div>
+      <div class="row bar">
+        <label class="file">🖼 絵を入れる<input type="file" id="file" accept="image/*" aria-label="絵を入れる"></label>
+        <button type="button" id="play">⏸ とめる</button>
+        <span class="row" id="cels" role="group" aria-label="コマを選ぶ"></span>
+        <span class="grow"></span>
+        <button type="button" id="orig">👁 押すと元の絵</button>
+        <button type="button" id="paint" aria-pressed="false">🛡 ゆらさない所をぬる</button>
+      </div>
+      <div class="row paintbar" id="paintbar" hidden>
+        <button type="button" id="pen" aria-pressed="true">🖌 ぬる</button>
+        <button type="button" id="era" aria-pressed="false">🧽 けす</button>
+        <label class="sel">太さ <input type="range" id="psize" min="8" max="160" value="50"></label>
+        <button type="button" id="pclear">ぜんぶ消す</button>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2>① ゆれ方をえらぶ</h2>
+        <div class="presets" id="presets"></div>
+        <div id="mainsl"></div>
+        <div class="row" style="margin-top:10px"><button type="button" id="dice">🎲 ゆれを引き直す</button></div>
+        <div id="bgbox" hidden>
+          <p class="lab">背景</p>
+          <div class="pickrow" id="bgs"></div>
+        </div>
+        <details id="fine"><summary>こまかい調整 ▾</summary>
+          <p class="lab" style="margin-top:4px">ゆらす場所</p>
+          <div class="pickrow" id="modes"></div>
+          <div id="finesl"></div>
+          <div id="inkbox" hidden><p class="lab">インクの色</p><div class="row"><input type="color" id="ink" value="#282422" aria-label="インクの色"></div></div>
+          <div class="row" style="margin-top:12px"><button type="button" id="reset">↺ えらんだゆれ方の最初の値に戻す</button></div>
+        </details>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <h2>② 保存する</h2>
+        <div class="row">
+          <label class="sel">大きさ <select id="size"><option value="512">小(512)</option><option value="800" selected>ふつう(800)</option><option value="1200">大(1200)</option><option value="1600">特大(1600)</option></select></label>
+          <label class="sel">動画の長さ <select id="sec"><option value="3">3秒</option><option value="5" selected>5秒</option><option value="8">8秒</option><option value="10">10秒</option></select></label>
+        </div>
+        <div class="save">
+          <button type="button" class="main-btn" data-out="video">🎬 動画<small>X・Instagram・TikTok</small></button>
+          <button type="button" class="main-btn" data-out="gif">🎞 GIF<small>ブログ・Discord</small></button>
+        </div>
+        <details><summary>ほかの形で保存 ▾</summary>
+          <div class="save" style="margin-top:4px">
+            <button type="button" data-out="apng">動くPNG<small>透過がきれい(APNG)</small></button>
+            <button type="button" data-out="zip">1コマずつのPNG<small>動画編集の素材(ZIP)</small></button>
+            <button type="button" data-out="sheet">横ならびの1枚<small>ゲームの素材</small></button>
+          </div>
+        </details>
+        <div class="done" id="done" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="small">🔗 参考: <a href="https://line-boil-studio.midori-tatsuta.workers.dev/" target="_blank" rel="noopener">みどりさんの「LINE BOIL STUDIO」 ↗</a>(<a href="https://x.com/midori_tatsuta/status/2131318565026623938" target="_blank" rel="noopener">X投稿 ↗</a>)<br>「1枚の絵の線をゆらす」という考え方と機能はこのツールを参考にし、プログラムと画面は新しく作りました。</p>
+
+  <script src="lineboil.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const $ = id => document.getElementById(id), LB = window.LineBoil, lb = $('lb');
+    /* ===== 数字の調整はここ ===== */
+    // ゆれ方の見本(6つ)。amp=ゆれの大きさ / cell=波の大きさ / rough=ざらつき / breath=線の太さのゆらぎ / jitter=画面のガタつき / focus=線への集中
+    const BASE = { mode: 'outline', amp: 2.3, cell: 34, rough: .7, breath: .5, jitter: .3, focus: .85, shift: 4.5, pick: .25, tint: .15, cels: 3, fps: 8 };
+    const PRESETS = [
+      { key: 'futsu', name: 'ふつう', note: '線だけゆれる', set: {} },
+      { key: 'puru', name: 'ぷるぷる', note: 'スタンプ・文字', set: { mode: 'whole', amp: 5, cell: 70, rough: .3, breath: .6, jitter: .8 } },
+      { key: 'hikae', name: 'ひかえめ', note: '顔がくずれない', set: { amp: 1.2, cell: 26, rough: .45, breath: .35, jitter: 0, focus: .95 } },
+      { key: 'hage', name: 'はげしい', note: '叫び・サビ', set: { mode: 'whole', amp: 6, cell: 30, rough: 1.2, breath: 1.4, jitter: 1.5, cels: 4, fps: 12 } },
+      { key: 'zure', name: '色ズレ', note: '線と色がずれる', set: { mode: 'shift', amp: 1.8, cell: 40 } },
+      { key: 'enpitsu', name: 'えんぴつ', note: '線画に変わる', set: { mode: 'sketch', amp: 2, cell: 30, rough: .9, breath: .8 } }];
+    const FPS = [4, 6, 8, 10, 12, 15, 24];
+    const MODES = [['outline', '線だけ'], ['whole', 'ぜんぶ'], ['shift', '線と色を別々に'], ['sketch', '線画にする']];
+    // つまみ: [設定の名前, 見出し, 最小, 最大, きざみ, 左はし, 右はし, 出す条件(ゆらす場所)]
+    const MAIN = [['amp', 'ゆれの大きさ', 0, 10, .1, '小さい', '大きい'], ['fps', 'はやさ', 0, FPS.length - 1, 1, 'ゆっくり', 'はやい']];
+    const FINE = [['cels', 'コマの枚数', 2, 8, 1, '少ない', '多い'], ['cell', '波の大きさ', 8, 120, 1, '細かい', 'ゆったり'], ['rough', '線のざらつき', 0, 2.5, .05, 'なめらか', 'ざらざら'],
+      ['breath', '線の太さのゆらぎ', 0, 3, .05, 'なし', '強い'], ['jitter', '画面のガタつき', 0, 4, .1, 'なし', '強い'], ['focus', '塗りをゆらさない強さ', 0, 1, .05, '塗りもゆれる', '線だけ', 'outline'],
+      ['shift', '色ズレの幅', 0, 12, .5, 'なし', '大きい', 'shift'], ['pick', '線の拾い方', .05, .7, .01, '細かい線も', '太い線だけ', 'sketch'], ['tint', '元の色を残す', 0, 1, .05, '線だけ', '濃く残す', 'sketch']];
+    const BGS = [[null, '透明'], ['#ffffff', '白'], ['#faf6ee', 'クリーム']];
+    const SAMPLE = 'lineboil_sample.jpg', THUMB = 150, THUMB_AMP = 2.2;   // 見本の小さい絵は、ゆれが見えるよう大きめにゆらす
+
+    /* ===== 状態 ===== */
+    const S = Object.assign({}, BASE, { preset: 'futsu', seed: 1, bg: null, bgSet: false, ink: '#282422', size: 800 });
+    let orig = null, name = 'sample', P = null, frames = [], origImg = null, thumbs = [], playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, holding = false, token = 0, drawing = Promise.resolve(), busy = false, painting = false, erasing = false, maskArr = null, resultUrl = '';
+    const view = $('view'), vx = view.getContext('2d'), mask = $('mask'), mx = mask.getContext('2d', { willReadFrequently: true });
+    const say = (t, bad) => { $('msg').textContent = t || ''; $('msg').classList.toggle('bad', !!bad); };
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const pause = () => new Promise(r => setTimeout(r, 0));
+    const needBg = () => S.mode === 'sketch' || (P && P.alpha);
+    // えんぴつは、背景を選んでいなければクリームの紙にする
+    const bgNow = () => !needBg() ? null : S.bgSet ? S.bg : S.mode === 'sketch' ? '#faf6ee' : null;
+    const opts = (o) => Object.assign({}, S, { ink: rgb(S.ink), bg: bgNow() ? rgb(bgNow()) : null }, o);
+
+    /* ===== 絵を入れる ===== */
+    function shrink(src, sw, sh, max) {   // きれいに小さくする(半分ずつ縮める)。大きくはしない
+      const k = Math.min(1, max / Math.max(sw, sh)), W = Math.max(1, Math.round(sw * k)), H = Math.max(1, Math.round(sh * k));
+      let c = src, cw = sw, ch = sh;
+      for (;;) {
+        const nw = cw > W * 2 ? Math.round(cw / 2) : W, nh = cw > W * 2 ? Math.max(H, Math.round(ch / 2)) : H, n = document.createElement('canvas');
+        n.width = nw; n.height = nh; const x = n.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, cw, ch, 0, 0, nw, nh);
+        c = n; cw = nw; ch = nh; if (nw === W) return n;
+      }
+    }
+    async function load(url, nm) {
+      const im = new Image();   // im.decode() は、画面が裏にあると終わらないことがあるので使わない
+      try { await new Promise((ok, ng) => { im.onload = ok; im.onerror = ng; im.src = url; }); } catch (e) { say('この絵は読めませんでした。PNG・JPG・WebP の画像を入れてね。', true); return; }
+      const w = im.naturalWidth || 800, h = im.naturalHeight || 800;
+      orig = shrink(im, w, h, 1600); name = nm;
+      mask.width = mask.height = 0; maskArr = null; if (painting) setPaint(false);
+      S.bg = null; S.bgSet = false; $('done').hidden = true;
+      resize(); makeThumbs();
+    }
+    const loadFile = f => { if (!f || !/^image\//.test(f.type)) { say('絵のファイル(PNG・JPG・WebP など)を入れてね。', true); return; } const u = URL.createObjectURL(f); load(u, f.name.replace(/\.[^.]*$/, '')).finally(() => URL.revokeObjectURL(u)); };
+    function resize() {   // 大きさを変えたとき・絵を入れたとき: 下ごしらえをやり直す
+      const c = shrink(orig, orig.width, orig.height, S.size), w = c.width, h = c.height;
+      const old = mask.width ? shrink(mask, mask.width, mask.height, 1e9) : null;
+      origImg = c.getContext('2d').getImageData(0, 0, w, h);
+      P = LB.prepare(origImg.data, w, h);
+      view.width = mask.width = w; view.height = mask.height = h;
+      if (old) { mx.drawImage(old, 0, 0, w, h); readMask(); }
+      sync(); redraw();
+    }
+
+    /* ===== 描く・動かす ===== */
+    function redraw() {
+      const my = ++token;
+      drawing = (async () => {
+        const out = [], o = opts();
+        for (let i = 0; i < S.cels; i++) { await pause(); if (my !== token) return; out.push(new ImageData(LB.render(P, o, i, maskArr), P.w, P.h)); if (i === 0 && !frames.length) vx.putImageData(out[0], 0, 0); }
+        frames = out; cur = cur % frames.length; celButtons(); show();
+        if (!busy) say(`${P.w}×${P.h}・${S.cels}コマ・1秒に${S.fps}コマ`);
+      })();
+      return drawing;
+    }
+    let timer = 0; const later = () => { clearTimeout(timer); timer = setTimeout(redraw, 50); };
+    // 書き出す前に、待っている描き直しを全部終わらせる
+    async function settle() { clearTimeout(timer); if (timer) { timer = 0; redraw(); } let t; do { t = token; await drawing; } while (t !== token); }
+    const fit = (im) => im && im.width === view.width && im.height === view.height;
+    function show() { const im = holding ? origImg : frames[cur]; if (fit(im)) vx.putImageData(im, 0, 0); [...$('cels').children].forEach((b, i) => b.setAttribute('aria-pressed', String(!playing && i === cur))); }
+    let tick = -1;
+    function loop(t) {
+      const n = Math.floor(t / 1000 * S.fps);
+      if (n !== tick) {
+        tick = n;
+        if (playing && !holding && frames.length) { cur = n % frames.length; show(); }
+        if (playing) thumbs.forEach(th => th.x.putImageData(th.f[n % th.f.length], 0, 0));
+      }
+      requestAnimationFrame(loop);
+    }
+    function setPlay(v) { playing = v; $('play').textContent = v ? '⏸ とめる' : '▶ うごかす'; show(); }
+    function celButtons() {
+      const box = $('cels'); if (box.children.length === frames.length) return;
+      box.textContent = '';
+      frames.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cel'; b.textContent = i + 1; b.setAttribute('aria-label', (i + 1) + 'コマ目を見る'); b.onclick = () => { cur = i; setPlay(false); }; box.append(b); });
+    }
+    async function makeThumbs() {   // 入れた絵そのもので、6つのゆれ方の見本を作る
+      const c = shrink(orig, orig.width, orig.height, THUMB), T = LB.prepare(c.getContext('2d').getImageData(0, 0, c.width, c.height).data, c.width, c.height), out = [];
+      for (const p of PRESETS) {
+        await pause();
+        const o = opts(Object.assign({}, BASE, p.set)); o.amp = Math.min(8, o.amp * THUMB_AMP); o.shift *= THUMB_AMP; o.seed = 1; o.bg = o.mode === 'sketch' ? [250, 246, 238] : null;
+        const cv = $('p_' + p.key).querySelector('canvas'); cv.width = c.width; cv.height = c.height;
+        const x = cv.getContext('2d'), f = [0, 1, 2].map(i => new ImageData(LB.render(T, o, i, null), c.width, c.height));
+        x.putImageData(f[0], 0, 0); out.push({ x, f });
+      }
+      thumbs = out;
+    }
+
+    /* ===== 操作 ===== */
+    const sliders = [];
+    function addSliders(box, list) {
+      for (const [k, label, min, max, step, a, b, only] of list) {
+        const l = document.createElement('label'); l.className = 'sl';
+        l.innerHTML = `<span>${label}</span><output></output><input type="range" min="${min}" max="${max}" step="${step}"><span class="ends"><span>${a}</span><span>${b}</span></span>`;
+        const inp = l.querySelector('input'), out = l.querySelector('output'); box.append(l);
+        inp.oninput = () => { S[k] = k === 'fps' ? FPS[+inp.value] : +inp.value; text(); if (k !== 'fps') later(); else say(`${P.w}×${P.h}・${S.cels}コマ・1秒に${S.fps}コマ`); };
+        const text = () => { out.textContent = k === 'fps' ? `1秒に${S.fps}コマ` : k === 'cels' ? `${S.cels}枚` : max === 1 ? Math.round(S[k] * 100) + '%' : String(Math.round(S[k] * 100) / 100); };
+        sliders.push(() => { inp.value = k === 'fps' ? FPS.indexOf(S.fps) : S[k]; text(); l.hidden = !!only && only !== S.mode; });
+      }
+    }
+    function choices(box, list, now, pick) {
+      box.textContent = '';
+      for (const [v, t] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(v === now)); b.onclick = () => pick(v); box.append(b); }
+    }
+    function sync() {
+      sliders.forEach(f => f());
+      PRESETS.forEach(p => $('p_' + p.key).setAttribute('aria-pressed', String(p.key === S.preset)));
+      choices($('modes'), MODES, S.mode, v => { S.mode = v; sync(); later(); });
+      $('bgbox').hidden = !needBg(); $('inkbox').hidden = S.mode !== 'sketch';
+      choices($('bgs'), BGS, bgNow(), v => { S.bg = v; S.bgSet = true; sync(); later(); });
+      const c = document.createElement('input'); c.type = 'color'; c.value = bgNow() || '#ffffff'; c.setAttribute('aria-label', '好きな背景の色'); c.oninput = () => { S.bg = c.value; S.bgSet = true; later(); }; c.onchange = sync; $('bgs').append(c);
+    }
+    function usePreset(key) { S.preset = key; Object.assign(S, BASE, PRESETS.find(p => p.key === key).set); sync(); later(); }
+    for (const p of PRESETS) { const b = document.createElement('button'); b.type = 'button'; b.id = 'p_' + p.key; b.innerHTML = `<canvas width="4" height="3" aria-hidden="true"></canvas><span>${p.name}</span><small>${p.note}</small>`; b.onclick = () => usePreset(p.key); $('presets').append(b); }
+    addSliders($('mainsl'), MAIN); addSliders($('finesl'), FINE);
+    $('reset').onclick = () => usePreset(S.preset);
+    $('ink').oninput = e => { S.ink = e.target.value; later(); };
+    $('dice').onclick = () => { S.seed = 1 + Math.floor(Math.random() * 99999); later(); };
+    $('size').onchange = e => { S.size = +e.target.value; if (orig) resize(); };
+    $('play').onclick = () => setPlay(!playing);
+    $('file').onchange = e => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; };
+    const hold = v => { if (holding !== v) { holding = v; show(); } };
+    $('orig').onpointerdown = e => { hold(true); try { e.target.setPointerCapture(e.pointerId); } catch (_) { /* 古い環境では無くてよい */ } };
+    ['pointerup', 'pointercancel', 'blur'].forEach(t => $('orig').addEventListener(t, () => hold(false)));
+    $('orig').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(true); } }; $('orig').onkeyup = () => hold(false);
+    $('orig').oncontextmenu = e => e.preventDefault();   // スマホで長押ししたときのメニューを出さない
+    document.addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); loadFile(f); } });
+    let deep = 0; const hasFile = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+    document.addEventListener('dragenter', e => { if (hasFile(e)) { deep++; $('stage').classList.add('drop'); } });
+    document.addEventListener('dragleave', e => { if (hasFile(e) && --deep <= 0) { deep = 0; $('stage').classList.remove('drop'); } });
+    document.addEventListener('dragover', e => { if (hasFile(e)) e.preventDefault(); });
+    document.addEventListener('drop', e => { if (!hasFile(e)) return; e.preventDefault(); deep = 0; $('stage').classList.remove('drop'); loadFile(e.dataTransfer.files[0]); });
+
+    /* ===== ゆらさない所をぬる ===== */
+    function setPaint(v) { painting = v; lb.classList.toggle('paint', v); $('paint').setAttribute('aria-pressed', String(v)); $('paint').textContent = v ? '✅ ぬりおわり' : '🛡 ゆらさない所をぬる'; $('paintbar').hidden = !v; mask.style.visibility = v ? '' : 'hidden'; if (v) say('絵の上をなぞると、青くした所は線がゆれなくなります。'); }
+    function readMask() {
+      const d = mx.getImageData(0, 0, mask.width, mask.height).data, n = mask.width * mask.height, a = new Float32Array(n); let any = false;
+      for (let i = 0; i < n; i++) if ((a[i] = d[i * 4 + 3] / 255) > 0) any = true;
+      maskArr = any ? LB.blur(a, mask.width, mask.height, Math.max(2, 4 * P.s)) : null;   // 境目で絵が切れないように、ふちをぼかす
+    }
+    const setPen = e => { erasing = e; $('pen').setAttribute('aria-pressed', String(!e)); $('era').setAttribute('aria-pressed', String(e)); };
+    let last = null;
+    const at = e => { const r = mask.getBoundingClientRect(); return [(e.clientX - r.left) * mask.width / r.width, (e.clientY - r.top) * mask.height / r.height]; };
+    const stroke = p => { mx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over'; mx.strokeStyle = '#1e6bff'; mx.lineCap = mx.lineJoin = 'round'; mx.lineWidth = +$('psize').value * P.s; mx.beginPath(); mx.moveTo(...last); mx.lineTo(p[0] + .01, p[1]); mx.stroke(); last = p; };
+    mask.onpointerdown = e => { if (!painting) return; e.preventDefault(); try { mask.setPointerCapture(e.pointerId); } catch (_) { /* 無くてよい */ } last = at(e); stroke(last); };
+    mask.onpointermove = e => { if (last) stroke(at(e)); };
+    ['pointerup', 'pointercancel'].forEach(t => mask.addEventListener(t, () => { if (last) { last = null; readMask(); later(); } }));
+    $('paint').onclick = () => { setPaint(!painting); if (!painting) redraw(); };
+    $('pen').onclick = () => setPen(false); $('era').onclick = () => setPen(true);
+    $('pclear').onclick = () => { mx.clearRect(0, 0, mask.width, mask.height); maskArr = null; later(); };
+
+    /* ===== 保存 ===== */
+    const toCanvas = (im, bg, w, h) => { const c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; const x = c.getContext('2d'); if (!bg) { x.putImageData(im, 0, 0); return c; } x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(toCanvas(im), 0, 0); return c; };
+    const toPng = async c => { const b = await new Promise(r => c.toBlob(r, 'image/png')); if (!b) throw new Error('PNGを作れませんでした'); return new Uint8Array(await b.arrayBuffer()); };
+    const COLOR = { bt709: 1, smpte170m: 6, bt470bg: 5, 'iec61966-2-1': 13, rgb: 0 };
+    async function encodeMp4(cvs, plan, w, h) {   // きれいで速い作り方(WebCodecs)。使えないブラウザでは null
+      if (!window.VideoEncoder) return null;
+      const mb = Math.ceil(w / 16) * Math.ceil(h / 16), lv = mb <= 3600 ? '1f' : mb <= 8192 ? '28' : '33', bitrate = Math.round(Math.min(2e7, Math.max(2.5e6, w * h * plan.fps * .25)));
+      let cfg = null;
+      for (const pr of ['6400', '4d00', '42e0']) { const c = { codec: 'avc1.' + pr + lv, width: w, height: h, framerate: plan.fps, bitrate, avc: { format: 'avc' } }; try { if ((await VideoEncoder.isConfigSupported(c)).supported) { cfg = c; break; } } catch (_) { /* 次の形式を試す */ } }
+      if (!cfg) return null;
+      const out = []; let desc = null, col = [1, 1, 1, false], err = null, mono = true, lastT = -1;
+      const enc = new VideoEncoder({
+        output: (ch, meta) => { const d = new Uint8Array(ch.byteLength); ch.copyTo(d); if (ch.timestamp <= lastT) mono = false; lastT = ch.timestamp; out.push({ data: d, key: ch.type === 'key' });
+          const dc = meta && meta.decoderConfig; if (dc && dc.description) { const b = dc.description; desc = b.buffer ? new Uint8Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)) : new Uint8Array(b.slice(0)); const cs = dc.colorSpace; if (cs && cs.matrix) col = [COLOR[cs.primaries] || 1, COLOR[cs.transfer] || 1, COLOR[cs.matrix] || 1, !!cs.fullRange]; } },
+        error: e => { err = e; } });
+      try {
+        enc.configure(cfg);
+        for (let i = 0; i < plan.frames && !err; i++) {
+          const f = new VideoFrame(cvs[plan.at(i)], { timestamp: Math.round(i * 1e6 / plan.fps), duration: Math.round(1e6 / plan.fps) });
+          enc.encode(f, { keyFrame: i % (plan.fps * 2) === 0 }); f.close();
+          while (enc.encodeQueueSize > 6 && !err) await new Promise(r => setTimeout(r, 4));
+        }
+        if (!err) await enc.flush();
+      } catch (e) { err = err || e; } finally { if (enc.state !== 'closed') enc.close(); }
+      if (err || !desc || !mono || out.length !== plan.frames) return null;
+      return new Blob([LB.mp4(out, desc, w, h, plan.fps, col)], { type: 'video/mp4' });
+    }
+    async function recordVideo(cvs, plan, w, h) {   // 予備の作り方(画面の録画)。動画の長さと同じ時間がかかる
+      if (!window.MediaRecorder) return null;
+      const type = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)); if (!type) return null;
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(cvs[0], 0, 0);
+      if (!c.captureStream) return null;
+      const rec = new MediaRecorder(c.captureStream(plan.fps), { mimeType: type, videoBitsPerSecond: 8e6 }), parts = []; rec.ondataavailable = e => parts.push(e.data);
+      const end = new Promise((ok, ng) => { rec.onstop = ok; rec.onerror = () => ng(new Error('録画できませんでした')); }); rec.start();
+      const t0 = performance.now(), total = plan.frames / plan.fps * 1000;
+      for (let t = 0; t < total; t = performance.now() - t0) { x.drawImage(cvs[plan.at(Math.floor(t / 1000 * plan.fps))], 0, 0); say(`動画を作っています… ${Math.round(t / total * 100)}%`); await new Promise(r => setTimeout(r, 1000 / plan.fps)); }
+      rec.stop(); await end; return new Blob(parts, { type: type.split(';')[0] });
+    }
+    const MAKE = {
+      async gif(fr) { return [new Blob([LB.gif(fr.map(f => f.data), P.w, P.h, S.fps)], { type: 'image/gif' }), 'gif']; },
+      async apng(fr) { const p = []; for (const f of fr) p.push(await toPng(toCanvas(f))); return [new Blob([LB.apng(p, P.w, P.h, S.fps)], { type: 'image/png' }), 'png']; },
+      async zip(fr) { const p = []; for (let i = 0; i < fr.length; i++) p.push({ name: `lineboil_${String(i + 1).padStart(2, '0')}.png`, data: await toPng(toCanvas(fr[i])) }); return [new Blob([LB.zip(p)], { type: 'application/zip' }), 'zip']; },
+      async sheet(fr) {   // 大きすぎると作れないスマホがあるので、横に入りきらないときは段を分ける
+        let cols = fr.length; while (cols > 1 && cols * P.w > 8192) cols = Math.ceil(cols / 2);
+        const c = document.createElement('canvas'); c.width = cols * P.w; c.height = Math.ceil(fr.length / cols) * P.h; const x = c.getContext('2d'); fr.forEach((f, i) => x.putImageData(f, i % cols * P.w, Math.floor(i / cols) * P.h));
+        return [new Blob([await toPng(c)], { type: 'image/png' }), 'png', `1コマ ${P.w}×${P.h}・横${cols}コマ×${Math.ceil(fr.length / cols)}段`]; },
+      async video(fr) {
+        const w = Math.max(2, P.w & ~1), h = Math.max(2, P.h & ~1), plan = LB.videoPlan(fr.length, S.fps, +$('sec').value), cvs = fr.map(f => toCanvas(f, '#ffffff', w, h));
+        const b = await encodeMp4(cvs, plan, w, h) || await recordVideo(cvs, plan, w, h);
+        if (!b) throw new Error('このブラウザでは動画を作れませんでした。GIFなら作れます');
+        return [b, b.type === 'video/mp4' ? 'mp4' : 'webm', `${Math.round(plan.frames / plan.fps * 10) / 10}秒` + (P.alpha && !bgNow() ? '・動画は透明にできないので背景は白' : '')]; },
+    };
+    async function save(kind) {
+      if (busy || !P) return;
+      busy = true; const btns = [...document.querySelectorAll('[data-out]')]; btns.forEach(b => { b.disabled = true; }); say('作っています…'); $('done').hidden = true;
+      try {
+        await settle(); await pause();
+        const [blob, ext, note] = await MAKE[kind](frames.slice());
+        result(blob, `${name}_ゆれ${{ sheet: '_横ならび', zip: '_コマ' }[kind] || ''}.${ext}`, kind, note); say('できました!');
+      } catch (e) { console.error(e); say((e && e.message || '保存できませんでした') + '。大きさを小さくすると作れることがあります。', true); }
+      finally { busy = false; btns.forEach(b => { b.disabled = false; }); }
+    }
+    function result(blob, fname, kind, note) {
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      resultUrl = URL.createObjectURL(blob);
+      const d = $('done'), mbs = blob.size >= 1048576 ? (blob.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(blob.size / 1024)) + 'KB'; d.textContent = '';
+      const t = document.createElement('b'); t.textContent = `✅ できました(${mbs}${note ? '・' + note : ''})`; d.append(t);
+      if (kind === 'video') { const v = document.createElement('video'); Object.assign(v, { src: resultUrl, loop: true, muted: true, autoplay: true, playsInline: true, controls: true }); d.append(v); }
+      else if (kind !== 'zip') { const i = document.createElement('img'); i.src = resultUrl; i.alt = 'できあがり'; d.append(i); }
+      const r = document.createElement('div'); r.className = 'row'; d.append(r);
+      const a = document.createElement('a'); a.className = 'dl'; a.href = resultUrl; a.download = fname; a.textContent = '⬇ 保存する'; r.append(a);
+      const f = new File([blob], fname, { type: blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📤 写真に保存・共有'; b.onclick = () => navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') say('共有できませんでした。「保存する」を使ってね。', true); }); r.append(b); }
+      d.hidden = false; d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-out]').forEach(b => { b.onclick = () => save(b.dataset.out); });
+
+    setPaint(false); setPlay(playing); sync(); requestAnimationFrame(loop);
+    load(SAMPLE, '見本');
+  })();
+  </script>
+
+  <footer class="foot"><p>個人用ツール。</p></footer>
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

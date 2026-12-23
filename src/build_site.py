@@ -293,7 +293,8 @@ def scan_tools(docs: Path) -> list[dict]:
         # 数字の小さい順に並ぶ(書かなければ100=ファイル名順)。使用頻度の低いツールは大きい数字で下へ
         m4 = re.search(r'<meta\s+name="tool-order"\s+content="(\d+)"', txt, flags=re.S | re.I)
         # しまう場所(2026-12-16 追加): <meta name="tool-group" content="sonota"> と書くと、メニューとトップのタイルには
-        # 出さず、「その他」のページ(docs/sonota/)の中に並べる。書かなければ今までどおりメニューとタイルに出る
+        # 出さず、「その他」のページ(docs/sonota/)の中に並べる。書かなければ今までどおりメニューとタイルに出る。
+        # content="oyaku" なら、お役立ちツールボックス(薬以外)のタイルとメニューに並べる(2026-12-23 追加)
         m5 = re.search(r'<meta\s+name="tool-group"\s+content="(.*?)"', txt, flags=re.S | re.I)
         out.append({"file": f.name, "title": title, "desc": desc,
                     "emoji": html.unescape(m3.group(1)).strip() if m3 else "",
@@ -304,8 +305,13 @@ def scan_tools(docs: Path) -> list[dict]:
 
 
 def main_tools(tools: list[dict]) -> list[dict]:
-    """メニューとトップのタイルに直接出すツール(「その他」にしまったものを除く)"""
-    return [t for t in tools if t.get("group") != "sonota"]
+    """薬剤師ツールボックスのメニューとタイルに直接出すツール(「その他」と「お役立ち」に入れたものを除く)"""
+    return [t for t in tools if t.get("group") not in ("sonota", "oyaku")]
+
+
+def oyaku_tools(tools: list[dict]) -> list[dict]:
+    """お役立ちツールボックスに入れるツール(2026-12-23 追加。<meta name="tool-group" content="oyaku"> と書いたHTML)"""
+    return [t for t in tools if t.get("group") == "oyaku"]
 
 
 def menu_name(title: str) -> str:
@@ -348,7 +354,9 @@ def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = T
     </div></details>"""
     # カテゴリごとにプルダウンを1個ずつ(2026-08-25 の決まり)。2つ目=お役立ちツールボックス
     oyaku_links = "".join(f'<a class="sub" href="{rel}oyakudachi/{esc(it["key"])}.html">{esc(it.get("emoji") or "📋")} {esc(it["title"])}</a>'
-                          for it in OYAKU["items"]) or '<span class="sub small">(準備中)</span>'
+                          for it in OYAKU["items"])
+    oyaku_links += "".join(f'<a class="sub" href="{rel}tools/{t["file"]}">{esc(t["emoji"] or "🔧")} {esc(t["title"])}</a>' for t in oyaku_tools(tools))
+    oyaku_links = oyaku_links or '<span class="sub small">(準備中)</span>'
     oyaku_menu = f"""<details class="menu"><summary>{esc(OYAKU["emoji"])} {menu_name(OYAKU["title"])} ▾</summary><div class="dd">
       <a class="head" href="{rel}{OYAKU_HOME}">{esc(OYAKU["emoji"])} {esc(OYAKU["title"])} トップ</a>
       {oyaku_links}
@@ -2619,10 +2627,12 @@ def render_toolbox(days: list[dict], tools: list[dict]) -> str:
     return f"<h1>💊 {SITE_TITLE}</h1>\n" + feature_tiles("../", days, tools)
 
 
-def render_oyaku() -> str:
+def render_oyaku(tools: list[dict]) -> str:
     """お役立ちツールボックスのトップ(2026-12-23 指示: 薬とは別のパネル。「一枚の表をたくさん置いてく予定」)。
-    増えていくので最初からタイルで並べる。表は site/oyakudachi.json の items に1つ足すだけで、パネル・メニュー・ページができる"""
+    増えていくので最初からタイルで並べる。表は site/oyakudachi.json の items に1つ足すだけで、パネル・メニュー・ページができる。
+    動くツールは docs/tools/ に置いて tool-group を oyaku にすると、表のうしろに並ぶ(2026-12-23 ラインボイルメーカーで追加)"""
     items = [(it.get("emoji") or "📋", it["title"], f'oyakudachi/{it["key"]}.html', "") for it in OYAKU["items"]]
+    items += [(t["emoji"] or "🔧", t["title"], f'tools/{t["file"]}', "") for t in oyaku_tools(tools)]
     return (f'<h1>{esc(OYAKU["emoji"])} {esc(OYAKU["title"])}</h1>\n'
             + (f'<p class="small">{esc(OYAKU["lead"])}</p>\n' if OYAKU.get("lead") else "")
             + (tiles_html("../", items) if items else "<p>まだ何も入っていません(準備中)。</p>"))
@@ -2693,12 +2703,17 @@ def build(root: Path) -> None:
               "var tags=" + json.dumps(head_extra("__REL__"), ensure_ascii=False) + ".split('__REL__').join(rel);"
               "document.head.insertAdjacentHTML('beforeend',tags);}"
               # (5) 手作りページ(tools/)のフッターにも免責の文言(DISCLAIMER)を足す。生成ページは layout() が書いているので、まだ無いときだけ
+              #     お役立ち(薬以外)に入れたツールは、免責の文も「パネル一覧」「ひとつもどる」の行き先も、お役立ち用にする
+              "var oy=el&&document.querySelector('meta[name=tool-group][content=oyaku]');"
               "var ft=document.querySelector('footer.foot');if(ft&&!ft.querySelector('.disc')){"
-              "var dp=document.createElement('p');dp.className='disc';dp.textContent=" + json.dumps(DISCLAIMER, ensure_ascii=False) + ";ft.appendChild(dp);}"
+              "var dp=document.createElement('p');dp.className='disc';dp.textContent=oy?" + json.dumps(DISCLAIMER_GENERAL, ensure_ascii=False)
+              + ":" + json.dumps(DISCLAIMER, ensure_ascii=False) + ";ft.appendChild(dp);}"
+              "var gp=document.getElementById('gopanel');if(oy&&gp)gp.href=rel+'" + OYAKU_HOME + "';"
               # (6) 「← ひとつもどる」: このサイトの中で前のページがあればそこへ戻る。無ければ1つ上のページ(href)へ。
               #     サイトの外(検索結果など)へは戻さない。Navigation API が無いブラウザは、来た元(referrer)で見分ける
               "var gb=document.getElementById('goback');if(gb){"
               "if(el&&document.querySelector('meta[name=tool-group][content=sonota]'))gb.href=rel+'sonota/index.html';"
+              "if(oy)gb.href=rel+'" + OYAKU_HOME + "';"
               "var root=new URL('.',document.querySelector('.top .brand').href).href;"
               "gb.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var ok=false;"
               "if(window.navigation&&navigation.entries&&navigation.currentEntry){var p=navigation.entries()[navigation.currentEntry.index-1];ok=!!(p&&p.url&&p.url.indexOf(root)===0);}"
@@ -2905,7 +2920,7 @@ def build(root: Path) -> None:
     odir = docs / "oyakudachi"
     odir.mkdir(parents=True, exist_ok=True)
     (odir / "index.html").write_text(
-        layout(OYAKU["title"], render_oyaku(), "../", dates, None, built_at, tools, side=False,
+        layout(OYAKU["title"], render_oyaku(tools), "../", dates, None, built_at, tools, side=False,
                up="index.html", panel=False, home=OYAKU_HOME), encoding="utf-8", newline="\n")
     for it in OYAKU["items"]:
         (odir / f'{it["key"]}.html').write_text(

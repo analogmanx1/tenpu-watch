@@ -96,6 +96,25 @@ ICONS: dict[str, list[str]] = {
         ".kkkkkkkkkkkkkk.",
         "................",
     ],
+    # ラインボイルメーカー: 白い絵に、プルプルゆれる線が3本(赤・青・黒)。docs/tools/lineboil.html
+    "lineboil": [
+        "................",
+        ".kkkkkkkkkkkkkk.",
+        ".kwwwwwwwwwwwwk.",
+        ".kwrrwwwrrwwwrk.",
+        ".krwwrwrwwrwrwk.",
+        ".kwwwwrwwwwrwwk.",
+        ".kwwwwwwwwwwwwk.",
+        ".kbwwwbbwwwbbwk.",
+        ".kwbwbwwbwbwwbk.",
+        ".kwwbwwwwbwwwwk.",
+        ".kwwwwwwwwwwwwk.",
+        ".kwkkwwwkkwwwkk.",
+        ".kkwwkwkwwkwkwk.",
+        ".kwwwwkwwwwkwwk.",
+        ".kkkkkkkkkkkkkk.",
+        "................",
+    ],
     # 添付文書更新情報: 紙の文書+右上に赤い「お知らせの丸」(スマホの通知の丸のイメージ)
     "watch": [
         "..........kkkk..",
