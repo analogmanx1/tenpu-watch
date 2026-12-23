@@ -58,6 +58,13 @@ PANEL_LABEL = "パネル一覧"            # 各ページの上のボタンの�
 DISCLAIMER = ("⚠ ご利用にあたって: ファーマビット(このサイト)の情報・計算結果は参考です。正確さ・最新さは保証できません。"
               "必ず添付文書などの一次情報で確かめ、ご自身の判断と責任でお使いください。"
               "このサイトを使ったことで生じた損害・不利益について、運営者は一切の責任を負いません。")
+# 薬以外のページ(お役立ちツールボックス)用の免責。「添付文書で確かめ」は薬の話なので外した
+DISCLAIMER_GENERAL = ("⚠ ご利用にあたって: ファーマビット(このサイト)の情報は参考です。正確さ・最新さは保証できません。"
+                      "ご自身の判断と責任でお使いください。"
+                      "このサイトを使ったことで生じた損害・不利益について、運営者は一切の責任を負いません。")
+# お役立ちツールボックス(2026-12-23 追加。薬以外の「1枚の表」をたくさん置いていくカテゴリ)。中身は site/oyakudachi.json の items に足す
+OYAKU_HOME = "oyakudachi/index.html"   # お役立ちツールボックスのトップ(表のパネルの一覧)。docs/ ルートから
+OYAKU = {"title": "お役立ちツールボックス", "emoji": "🧰", "lead": "", "items": []}   # build() が site/oyakudachi.json で上書きする
 SITE_URL = "https://analogmanx1.github.io/tenpu-watch/"   # 公開URL(RSSの中のリンクは絶対URLが要るので使う)
 FEED_DAYS = 30   # RSS(watch/feed.xml)に載せる日数。直近◯日分(中身が空の日は数えない)
 WATCH_TITLE = "添付文書更新情報"   # 2026-11-26 「添付文書ウォッチ」から改名(フォルダ名・タスク名などの中の名前は旧名のまま)
@@ -106,6 +113,19 @@ def load_home(root: Path) -> dict:
         except Exception as e:  # noqa: BLE001
             print(f"!! site/home.json を読めませんでした({e})。既定値で生成します")
     return cfg
+
+
+def load_oyaku(root: Path) -> dict:
+    """site/oyakudachi.json(お役立ちツールボックスの表の一覧)を読む。無ければ空"""
+    f = root / "site" / "oyakudachi.json"
+    cfg = dict(OYAKU)
+    if f.exists():
+        try:
+            cfg.update(json.loads(f.read_text(encoding="utf-8")))
+        except Exception as e:  # noqa: BLE001
+            print(f"!! site/oyakudachi.json を読めませんでした({e})。表なしで生成します")
+    return cfg
+
 
 # 重要とみなす項目(見出しにこれらを含む改訂はマークする)
 IMPORTANT_KEYS = ["警告", "禁忌", "効能", "用法", "重要な基本的注意", "特定の背景",
@@ -288,7 +308,13 @@ def main_tools(tools: list[dict]) -> list[dict]:
     return [t for t in tools if t.get("group") != "sonota"]
 
 
-def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = True) -> str:
+def menu_name(title: str) -> str:
+    """ヘッダーのメニューの名前。スマホでは「ツールボックス」を隠して短くする(2つ並べても1段に入るように)"""
+    head, sep, tail = title.partition("ツールボックス")
+    return f'{esc(head)}<span class="mlong">{sep}{esc(tail)}</span>' if head and sep else esc(title)
+
+
+def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = True, home: str = TOOLBOX_HOME) -> str:
     """rel: docs/ ルートへの相対パス。全ページ共通のヘッダー。
     「💊 薬剤師ツールボックス ▾」をクリックすると中の機能がプルダウンで出る(機能が増えても横に伸びない)。
     メニューの外をクリックすると閉じる(assets/nav.js)。
@@ -296,10 +322,11 @@ def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = T
     2026-12-18: トップがカテゴリのパネルだけになったので、「パネル一覧」の行き先は薬剤師ツールボックスのトップ(TOOLBOX_HOME)。
     ファーマビットのトップへは左上の「🏠 ファーマビット」から行く。
     up: 前のページが無いとき(ブックマークや検索から直接来たとき)に「ひとつもどる」で行く先(docs/ ルートから)
-    panel: False にすると「パネル一覧」ボタンを出さない(パネル一覧のページ自身で使う)"""
+    panel: False にすると「パネル一覧」ボタンを出さない(パネル一覧のページ自身で使う)
+    home: 「パネル一覧」ボタンの行き先=そのページのカテゴリのトップ(薬=TOOLBOX_HOME/お役立ち=OYAKU_HOME)"""
     tool_links = "".join(f'<a class="sub" href="{rel}tools/{t["file"]}">{esc(t["title"])}</a>' for t in main_tools(tools)) \
         or '<span class="sub small">(準備中)</span>'
-    toolbox_menu = f"""<details class="menu"><summary>💊 {SITE_TITLE} ▾</summary><div class="dd">
+    toolbox_menu = f"""<details class="menu"><summary>💊 {menu_name(SITE_TITLE)} ▾</summary><div class="dd">
       <a class="head" href="{rel}{TOOLBOX_HOME}">💊 {SITE_TITLE} トップ</a>
       <a class="head" href="{rel}watch/index.html">📄 {WATCH_TITLE}</a>
       <a class="sub" href="{rel}watch/archive.html">バックナンバー</a>
@@ -319,8 +346,15 @@ def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = T
       <a class="head" href="{rel}heiyo/index.html">🚫 {HEIYO_TITLE}</a>
       <a class="head" href="{rel}sonota/index.html">🗂️ {SONOTA_TITLE}</a>
     </div></details>"""
+    # カテゴリごとにプルダウンを1個ずつ(2026-08-25 の決まり)。2つ目=お役立ちツールボックス
+    oyaku_links = "".join(f'<a class="sub" href="{rel}oyakudachi/{esc(it["key"])}.html">{esc(it.get("emoji") or "📋")} {esc(it["title"])}</a>'
+                          for it in OYAKU["items"]) or '<span class="sub small">(準備中)</span>'
+    oyaku_menu = f"""<details class="menu"><summary>{esc(OYAKU["emoji"])} {menu_name(OYAKU["title"])} ▾</summary><div class="dd">
+      <a class="head" href="{rel}{OYAKU_HOME}">{esc(OYAKU["emoji"])} {esc(OYAKU["title"])} トップ</a>
+      {oyaku_links}
+    </div></details>"""
     panel_btn = f"""
-    <a class="bk" id="gopanel" href="{rel}{TOOLBOX_HOME}"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> {PANEL_LABEL}</a>""" if panel else ""
+    <a class="bk" id="gopanel" href="{rel}{home}"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> {PANEL_LABEL}</a>""" if panel else ""
     backbar = f"""
   <div class="backbar">
     <a class="bk" id="goback" href="{rel}{up}"><span aria-hidden="true">←</span> ひとつもどる</a>{panel_btn}
@@ -329,6 +363,7 @@ def top_nav(rel: str, tools: list[dict], up: str = TOOLBOX_HOME, panel: bool = T
   <a class="brand" href="{rel}index.html">🏠 {HOME_TITLE}</a>
   <nav class="topnav">
     {toolbox_menu}
+    {oyaku_menu}
   </nav>{backbar}
 </header>"""
 
@@ -350,8 +385,13 @@ def head_extra(rel: str) -> str:
 
 
 def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | None,
-           built_at: str, tools: list[dict], side: bool = True, up: str = TOOLBOX_HOME, panel: bool = True) -> str:
-    """rel: このページから docs/ ルートへの相対パス('' / '../' / '../../')"""
+           built_at: str, tools: list[dict], side: bool = True, up: str = TOOLBOX_HOME, panel: bool = True,
+           home: str = TOOLBOX_HOME) -> str:
+    """rel: このページから docs/ ルートへの相対パス('' / '../' / '../../')
+    home: このページのカテゴリのトップ。薬以外(OYAKU_HOME)のときは、免責の文も薬以外用にして、PMDAの出典の行は出さない"""
+    med = home == TOOLBOX_HOME
+    source = (f"添付文書更新情報の出典: PMDA「過去1週間以内に更新された添付文書情報」および各添付文書XML。データ最終更新: {esc(built_at)}"
+              if med else "")
     nav = "".join(
         f'<li><a href="{rel}watch/days/{d}.html"{" class=\"cur\"" if d == current else ""} title="{fmt_date(d)}">{fmt_date_short(d)}</a></li>'
         for d in nav_days[:14]
@@ -372,14 +412,14 @@ def layout(title: str, body: str, rel: str, nav_days: list[str], current: str | 
 {head_extra(rel)}
 </head>
 <body>
-{top_nav(rel, tools, up, panel)}
+{top_nav(rel, tools, up, panel, home)}
 <div class="wrap">
 {aside}
 <main class="main">
 {body}
 <footer class="foot">
-  <p class="disc">{esc(DISCLAIMER)}</p>
-  <p>個人運営の非公式サイトです。添付文書更新情報の出典: PMDA「過去1週間以内に更新された添付文書情報」および各添付文書XML。データ最終更新: {esc(built_at)}</p>
+  <p class="disc">{esc(DISCLAIMER if med else DISCLAIMER_GENERAL)}</p>
+  <p>個人運営の非公式サイトです。{source}</p>
 </footer>
 </main>
 </div>
@@ -627,6 +667,9 @@ details.rss{margin:.2rem 0 .8rem}details.rss>summary{cursor:pointer;color:var(--
 .tile[style*="--h"]{background:hsl(var(--h) var(--tile-s) var(--tile-l));border-color:hsl(var(--h) var(--tile-s) var(--tile-ls));color:#222}
 .tile[style*="--h"]:hover{border-color:var(--acc)}
 @media (prefers-color-scheme:dark){.tile[style*="--h"]{background:hsl(var(--h) var(--tile-sd) var(--tile-ld));border-color:hsl(var(--h) var(--tile-sd) var(--tile-lsd));color:var(--fg)}}
+/* お役立ちツールボックスの「1枚の表」。PCでの最大の幅は --sheet の1か所 */
+:root{--sheet:1000px}.sheet{display:block;max-width:var(--sheet);cursor:zoom-in}.sheet img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.6rem}
+.sheetbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 .8rem}.sheetbar .btn{text-decoration:none}
 h2.tileh{margin:1rem 0 .2rem;font-size:1.1rem}
 .calc{max-width:640px}.calc label{display:block;margin:.6rem 0 .2rem;font-weight:600}.calc input,.calc select{font-size:1rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);width:100%;max-width:320px}
 .calc .result{margin-top:1rem;padding:.8rem 1rem;border-radius:.5rem;background:var(--card);border:1px solid var(--line);font-size:1.05rem}.calc .result b{font-size:1.3rem}
@@ -730,6 +773,7 @@ details.yk>summary::after{content:" ▾"}details.yk[open]>summary::after{content
 .daylist{display:flex;flex-wrap:wrap;gap:.3rem .9rem}.daylist li a{display:inline-block;padding:.25rem 0}
 h1{font-size:1.35rem}h2{font-size:1.15rem;margin-top:1.5rem}
 .top{padding:.5rem .8rem;gap:.4rem .8rem}.bk{min-height:2.5rem}
+.mlong{display:none}.topnav .menu{margin-right:.7rem}   /* メニューの名前は「薬剤師」「お役立ち」だけに縮める(2つで1段に入れる) */
 .menu{position:static}   /* メニューは画面幅いっぱいに開く(ヘッダー基準)・1項目=指サイズ(--tap) */
 .menu .dd{position:absolute;top:100%;left:.5rem;right:.5rem;min-width:0;white-space:normal;max-height:calc(100vh - 7.5rem);overflow:auto;padding:.3rem .5rem .5rem}
 .menu .dd a,.menu .dd span.head{display:flex;align-items:center;min-height:var(--tap);margin:0;padding:.1rem .4rem;border-bottom:1px solid var(--line)}
@@ -2519,7 +2563,10 @@ def tiles_html(rel: str, items: list[tuple]) -> str:
     def _ico(href: str, emoji: str) -> str:
         # ドット絵(2026-11-26 指示)。docs/assets/tiles/<キー>.png があればそれ、無ければ絵文字。
         # キー=機能ページのフォルダ名(watch …)/手作りツールのファイル名(days.html → days)。絵は scripts/make_tile_icons.py で作る
+        # お役立ちの表(oyakudachi/camera.html)のキーは oyaku_camera
         key = Path(href).stem if href.startswith("tools/") else href.split("/")[0]
+        if href.startswith("oyakudachi/") and href != OYAKU_HOME:
+            key = "oyaku_" + Path(href).stem
         if (TILE_ICON_DIR / f"{key}.png").exists():
             return f'<img class="pix" src="{rel}assets/tiles/{key}.png" alt="" width="16" height="16">'
         return emoji
@@ -2527,7 +2574,7 @@ def tiles_html(rel: str, items: list[tuple]) -> str:
     return '<div class="tiles">' + "".join(
         f'<a class="tile" style="--h:{round(TILE_HUE_START + i * 360 / n) % 360}" href="{rel}{esc(href)}">'
         f'<span class="ico" aria-hidden="true">{_ico(href, ico)}</span>'
-        f'<span class="nm">{esc(name)}</span>{b}</a>' for i, (ico, name, href, b) in enumerate(items)) + "</div>"
+        f'<span class="nm">{esc(name).replace("ツールボックス", "<wbr>ツールボックス")}</span>{b}</a>' for i, (ico, name, href, b) in enumerate(items)) + "</div>"
 
 
 def render_sonota_page(tools: list[dict]) -> str:
@@ -2572,6 +2619,28 @@ def render_toolbox(days: list[dict], tools: list[dict]) -> str:
     return f"<h1>💊 {SITE_TITLE}</h1>\n" + feature_tiles("../", days, tools)
 
 
+def render_oyaku() -> str:
+    """お役立ちツールボックスのトップ(2026-12-23 指示: 薬とは別のパネル。「一枚の表をたくさん置いてく予定」)。
+    増えていくので最初からタイルで並べる。表は site/oyakudachi.json の items に1つ足すだけで、パネル・メニュー・ページができる"""
+    items = [(it.get("emoji") or "📋", it["title"], f'oyakudachi/{it["key"]}.html', "") for it in OYAKU["items"]]
+    return (f'<h1>{esc(OYAKU["emoji"])} {esc(OYAKU["title"])}</h1>\n'
+            + (f'<p class="small">{esc(OYAKU["lead"])}</p>\n' if OYAKU.get("lead") else "")
+            + (tiles_html("../", items) if items else "<p>まだ何も入っていません(準備中)。</p>"))
+
+
+def render_oyaku_sheet(it: dict) -> str:
+    """お役立ちの「1枚の表」のページ。表の画像を大きく1枚出し、押すと画像だけが開く(スマホは指で広げて拡大できる)"""
+    img = f'img/{esc(it["image"])}'
+    src = it.get("source") or {}
+    ref = (f'<p class="small">🔗 参考: <a href="{esc(src["url"])}" target="_blank" rel="noopener">{esc(src["label"])} ↗</a>'
+           f'{("<br>" + esc(it["note"])) if it.get("note") else ""}</p>') if src.get("url") else ""
+    return f"""<h1>{esc(it.get("emoji") or "📋")} {esc(it["title"])}</h1>
+<p class="small">{esc(it.get("lead") or "")}</p>
+<p class="sheetbar"><a class="btn" href="{img}" target="_blank" rel="noopener">🔍 大きく見る</a> <a class="btn" href="{img}" download="{esc(it["title"])}{Path(it["image"]).suffix}">⬇ 画像を保存</a></p>
+<a class="sheet" href="{img}" target="_blank" rel="noopener"><img src="{img}" alt="{esc(it["title"])}"></a>
+{ref}"""
+
+
 def build(root: Path) -> None:
     days_dir = root / "data" / "days"
     docs = root / "docs"
@@ -2587,6 +2656,7 @@ def build(root: Path) -> None:
     dates = [d["date"] for d in days]
     tools = scan_tools(docs)
     home = load_home(root)
+    OYAKU.update(load_oyaku(root))
     if_idx = load_if_index(root)
     tenpu_idx = load_if_index(root, "tenpu_index.json")
     shiki = load_if_index(root, "shikibetsu_index.json")
@@ -2830,6 +2900,17 @@ def build(root: Path) -> None:
     (hdir / "index.html").write_text(
         layout(HEIYO_TITLE, render_heiyo_page(heiyo, heiyo_stats), "../", dates, None, built_at, tools, side=False),
         encoding="utf-8", newline="\n")
+
+    # お役立ちツールボックス(薬以外の「1枚の表」。画像は docs/oyakudachi/img/)
+    odir = docs / "oyakudachi"
+    odir.mkdir(parents=True, exist_ok=True)
+    (odir / "index.html").write_text(
+        layout(OYAKU["title"], render_oyaku(), "../", dates, None, built_at, tools, side=False,
+               up="index.html", panel=False, home=OYAKU_HOME), encoding="utf-8", newline="\n")
+    for it in OYAKU["items"]:
+        (odir / f'{it["key"]}.html').write_text(
+            layout(it["title"], render_oyaku_sheet(it), "../", dates, None, built_at, tools, side=False,
+                   up=OYAKU_HOME, home=OYAKU_HOME), encoding="utf-8", newline="\n")
 
     (docs / "toolbox").mkdir(parents=True, exist_ok=True)
     (docs / "toolbox" / "index.html").write_text(

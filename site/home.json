@@ -6,6 +6,11 @@
       "emoji": "💊",
       "title": "薬剤師ツールボックス",
       "href": "toolbox/index.html"
+    },
+    {
+      "emoji": "🧰",
+      "title": "お役立ちツールボックス",
+      "href": "oyakudachi/index.html"
     }
   ]
 }

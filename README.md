@@ -25,7 +25,7 @@ PMDA「過去1週間以内に更新された添付文書情報」を毎日自動
 ## サイトの階層
 ```
 トップ(ホーム)「ファーマビット」 docs/index.html ← 入口。「カテゴリのパネル」だけが並ぶ(2026-12-18〜。薬以外のコンテンツも置くため)。サイト名・カテゴリは site/home.json で管理
- └ 💊 薬剤師ツールボックス  docs/toolbox/   ← トップのパネルを押すとここ。薬の機能タイルが並ぶ(各ページの上の「パネル一覧」ボタンの行き先もここ=build_site.py の TOOLBOX_HOME)。機能タイル(アイコン+名前。タップでその機能へ。build_site.py の feature_tiles。ウォッチのタイルだけ更新件数のバッジつき。背景は1枚ずつちがうパステルカラー、絵は16×16のドット絵=scripts/make_tile_icons.py で作って docs/assets/tiles/ に置く)
+ ├ 💊 薬剤師ツールボックス  docs/toolbox/   ← トップのパネルを押すとここ。薬の機能タイルが並ぶ(各ページの上の「パネル一覧」ボタンの行き先もここ=build_site.py の TOOLBOX_HOME)。機能タイル(アイコン+名前。タップでその機能へ。build_site.py の feature_tiles。ウォッチのタイルだけ更新件数のバッジつき。背景は1枚ずつちがうパステルカラー、絵は16×16のドット絵=scripts/make_tile_icons.py で作って docs/assets/tiles/ に置く)
      ├ 📄 添付文書ウォッチ  docs/watch/     ← 日別ページ・バックナンバー・検索・RSS(feed.xml)(自動生成)
      ├ 📕 添付文書検索      docs/tenpu/     ← 薬剤名→候補→クリックで添付文書(PDF)。候補に規格ごとの薬価つき。データは data/tenpu_index.json(毎日0:15自動更新)+薬価 data/yakka_index.json(同)× data/yj_index.json(PC側タスク)
      ├ 📘 インタビューフォーム検索 docs/if/ ← 薬剤名→候補→クリックでIF(PDF)。データは data/if_index.json(毎日0:15自動更新)
@@ -41,7 +41,12 @@ PMDA「過去1週間以内に更新された添付文書情報」を毎日自動
      ├ 📦 供給状況検索      docs/kyokyu/    ← 薬の名前→製品ごとの出荷対応(色つき)・出荷量・理由・見込み→製品名クリックでDSJPの検索結果。データは data/kyokyu_index.json(毎日0:15自動更新)。2026-12-02追加・「とりあえず一番最後・必要なら上げる」
      ├ 🚫 併用禁忌チェック  docs/heiyo/     ← 薬を1つの欄に1つずつ(打つと候補→選ぶと確定)→すべての組み合わせで、どちらかの添付文書の「10.1 併用禁忌」にもう一方の成分が書いてあるか。データは data/heiyo_index.json(PC側タスクがXMLの写しから毎日差分更新)。2026-12-06追加・使う頻度を聞けていないので下のほう
      └ 🗂 その他            docs/sonota/    ← たまに使う表などの置き場所(トップと同じタイルが並ぶ。ドット絵は scripts/make_tile_icons.py の ICONS に足す)。中身は docs/tools/ に置いて `<meta name="tool-group" content="sonota">` と書いたHTML。メニューとタイルには出ない。いま入っているもの: 🍼 乳汁移行率(RID)計算 / 🩹 ビソノテープ⇔ビソプロロール錠 換算表。2026-12-16追加・いつも一番最後
+ └ 🧰 お役立ちツールボックス docs/oyakudachi/ ← 薬以外の「1枚の表」をたくさん置いていくカテゴリ(2026-12-23追加)。タイルを押すと表の画像が1枚出る(押すと画像だけ開く・保存ボタンつき)。いま入っている表: 🎬 カメラアングル20選
 ```
+**お役立ちの表の足し方**: ①表の画像を `docs/oyakudachi/img/` に置く ②`site/oyakudachi.json` の `items` に1つ足す(`key`=ページのファイル名・`emoji`・`title`・`lead`・`image`・参考にした元のページは `source`)→ サイト生成でパネル・メニュー・ページができる ③ドット絵は `scripts/make_tile_icons.py` に `oyaku_<key>` で足す(無ければ絵文字)。
+「絵+名前+一言」のカードを並べる表は `scripts/make_sheet.py <名前>` で作れる(文字は `site/sheets/<名前>.json`、絵は `cols`×行数に並んだ1枚の画像。文字の直しは無料)。
+薬以外のページは `layout(..., home=OYAKU_HOME)` で作る(「パネル一覧」の行き先・免責の文・出典の行が薬以外用になる)
+
 トップに別のカテゴリ(画像ツールなど)を足すときは `site/home.json` の `sections` に1つ追加:
 ```json
 {"emoji": "🎨", "title": "○○", "href": "xxx/index.html"}

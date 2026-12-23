@@ -1,0 +1,31 @@
+{
+  "title": "カメラアングル 20選",
+  "kicker": "AI動画・画像づくりの見本帳",
+  "sub": "「どこから・どのくらいの近さで撮るか」の名前まとめ",
+  "cols": 4,
+  "pics": "camera_pics.jpg",
+  "character": "nameless.png",
+  "footer": "英語の名前は、画像や動画をつくるAIへの指示にそのまま使えます",
+  "cells": [
+    ["極端なアップ", "目だけ・口だけを画面いっぱいに", "extreme close-up"],
+    ["クローズアップ", "顔を大きく。表情がよく分かる", "close-up"],
+    ["バストアップ", "胸から上。会話の基本の形", "bust shot"],
+    ["ウエストショット", "腰から上。手ぶりも入る", "waist-up shot"],
+    ["ニーショット", "ひざから上。立ち姿を見せる", "knee-up shot"],
+    ["フルショット", "頭から足先まで全身", "full body shot"],
+    ["ロングショット", "人は小さく、場所を広く", "long shot"],
+    ["ローアングル", "下から見上げる。強く見える", "low angle shot"],
+    ["ハイアングル", "上から見下ろす。小さく見える", "high angle shot"],
+    ["真上(俯瞰)", "真上からまっすぐ見下ろす", "overhead shot"],
+    ["横顔", "真横から。考えごとの場面に", "profile shot"],
+    ["後ろ姿", "顔を見せずに気持ちを残す", "shot from behind"],
+    ["肩越し", "手前に肩を入れて奥を見せる", "over-the-shoulder shot"],
+    ["見返り", "ふり返った瞬間を切り取る", "looking back over shoulder"],
+    ["手元アップ", "手だけを大きく。作業の場面に", "close-up of hands"],
+    ["足元アップ", "足だけを大きく。歩き出しに", "close-up of feet"],
+    ["主観(POV)", "その人の目で見た景色", "POV shot"],
+    ["鏡越し", "鏡に映った顔を写す", "mirror reflection shot"],
+    ["ガラス越し", "窓をはさんで外から写す", "shot through glass"],
+    ["シルエット", "逆光で、形だけを見せる", "silhouette, backlit wide shot"]
+  ]
+}
