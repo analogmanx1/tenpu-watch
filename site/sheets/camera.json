@@ -5,6 +5,7 @@
   "cols": 4,
   "pics": "camera_pics.jpg",
   "character": "nameless.png",
+  "grow": {"6": [16, 12]},
   "footer": "英語の名前は、画像や動画をつくるAIへの指示にそのまま使えます",
   "cells": [
     ["極端なアップ", "目だけ・口だけを画面いっぱいに", "extreme close-up"],
