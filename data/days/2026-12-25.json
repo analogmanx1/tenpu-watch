@@ -1,0 +1,484 @@
+{
+ "date": "2026-12-25",
+ "updates": [
+  {
+   "brand": "レクチゾール錠25mg",
+   "company": "製造販売元／田辺ファーマ株式会社",
+   "reason": "更新",
+   "packins_no": "2699003F1024_2_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2699003F1024_2_08/",
+   "fetched_at": "2026-12-25 06:30:48",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/400315_2699003F1024_2_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/400315_2699003F1024_2_08",
+   "meta": {
+    "packins_no": "2699003F1024_2_08",
+    "company_id": "400315",
+    "revision": {
+     "current": {
+      "ym": "2025-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2021-02",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "レクチゾール錠25mg"
+    ],
+    "generic_name": "ジアフェニルスルホン錠",
+    "therapeutic_class": null
+   },
+   "revised": [
+    {
+     "path": [
+      "２４.文献請求先及び問い合わせ先"
+     ],
+     "text": "田辺ファーマ株式会社　くすり相談センター"
+    },
+    {
+     "path": [
+      "２６.製造販売業者等"
+     ],
+     "text": "田辺ファーマ株式会社"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ジアゼパム錠2「トーワ」／ジアゼパム錠5...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "1124017F2054_1_26",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1124017F2054_1_26/",
+   "fetched_at": "2026-12-25 06:30:51",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_1124017F2054_1_26",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_1124017F2054_1_26",
+   "meta": {
+    "packins_no": "1124017F2054_1_26",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2024-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-11",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ジアゼパム錠2「トーワ」",
+     "ジアゼパム錠5「トーワ」"
+    ],
+    "generic_name": "ジアゼパム錠",
+    "therapeutic_class": "精神安定剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１８.薬効薬理",
+      "１８.１ 作用機序"
+     ],
+     "text": "中枢における抑制性伝達物質GABAの受容体には、GABAA受容体とGABAB受容体があるが、GABAA受容体は、GABA結合部位、ベンゾジアゼピン結合部位、バルビツール酸誘導体結合部位などからなる複合体を形成し、中央にCl-を通す陰イオンチャネル（Cl-チャネル）が存在する。GABAがその結合部位に結合するとCl-チャネルが開口し、それにより神経細胞は過分極し、神経機能の全般的な抑制がもたらされる。ベンゾジアゼピン系薬物がこの複合体の結合部位に結合すると、GABAによる過分極誘起作用すなわち神経機能抑制作用を促進する。"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "馴化、鎮静作用"
+     ],
+     "text": "馴化、鎮静作用"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "馴化、鎮静作用"
+     ],
+     "text": "大脳辺縁系に特異的に作用し、正常な意識・行動に影響をおよぼすことなく、馴化、鎮静作用をあらわす。,"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "馴化、鎮静作用",
+      "(1)"
+     ],
+     "text": "粗暴猿、闘争マウスに対する馴化作用"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "馴化、鎮静作用",
+      "(2)"
+     ],
+     "text": "ラット、ウサギにおける条件刺激に対する回避行動の抑制作用,"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "馴化、鎮静作用",
+      "(3)"
+     ],
+     "text": "中隔野損傷ラットの興奮に対する鎮静作用"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "筋弛緩作用"
+     ],
+     "text": "筋弛緩作用"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "筋弛緩作用"
+     ],
+     "text": "主として脊髄反射を抑制することにより筋の過緊張を緩解する。"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "筋弛緩作用",
+      "(1)"
+     ],
+     "text": "マウス傾斜板法、除脳硬直ネコ"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "抗痙攣作用"
+     ],
+     "text": "抗痙攣作用"
+    },
+    {
+     "path": [
+      "１８.薬効薬理",
+      "抗痙攣作用"
+     ],
+     "text": "ストリキニーネ痙攣、メトラゾール痙攣、電気ショック痙攣に対して抗痙攣作用を示す（マウス)。"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "社内資料：生物学的同等性試験（錠2）"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "社内資料：生物学的同等性試験（錠5）"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "第十八改正日本薬局方解説書．2021：C2135-C2140"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "Arrigo A.et al.：Arch Int Pharmacodyn．1965；154：364-373"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "Brockmann A.W.：Arch Pharm．1966；299：229-231"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "Randall L.O.et al.：Curr Ther Res．1961；3：405-425"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "宇根岡啓基：脳と神経．1969；21：129-138"
+    },
+    {
+     "path": [
+      "２３.主要文献"
+     ],
+     "text": "Ngai S.H.et al.：J Pharmacol Exp Ther．1966；153：344-351"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アリピプラゾール錠1mg「トーワ」／アリ...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "1179045B1056_1_16",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179045B1056_1_16/",
+   "fetched_at": "2026-12-25 06:30:52",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_1179045B1056_1_16",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_1179045B1056_1_16",
+   "meta": {
+    "packins_no": "1179045B1056_1_16",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第8版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第7版"
+     }
+    },
+    "brands": [
+     "アリピプラゾール錠1mg「トーワ」",
+     "アリピプラゾール錠3mg「トーワ」",
+     "アリピプラゾール錠6mg「トーワ」",
+     "アリピプラゾール錠12mg「トーワ」",
+     "アリピプラゾール錠24mg「トーワ」",
+     "アリピプラゾール散1%「トーワ」"
+    ],
+    "generic_name": "アリピプラゾール錠/散",
+    "therapeutic_class": "抗精神病薬"
+   },
+   "revised": [
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    },
+    {
+     "path": [
+      "キ.基準名"
+     ],
+     "text": "アリピプラゾール錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "ムコブロチン配合シロップ",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "2229102Q1162_1_10",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2229102Q1162_1_10/",
+   "fetched_at": "2026-12-25 06:30:55",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_2229102Q1162_1_10",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_2229102Q1162_1_10",
+   "meta": {
+    "packins_no": "2229102Q1162_1_10",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2023-09",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "ムコブロチン配合シロップ"
+    ],
+    "generic_name": "ジヒドロコデインリン酸塩・dl-メチルエフェドリン塩酸塩・クロルフェニラミンマレイン酸塩",
+    "therapeutic_class": "鎮咳剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１３.過量投与",
+      "症状"
+     ],
+     "text": "症状"
+    },
+    {
+     "path": [
+      "１３.過量投与",
+      "症状"
+     ],
+     "text": "オピオイドの過量投与により、呼吸抑制による低酸素状態から回復した後に、遅発性低酸素性白質脳症を発症した例が報告されている。"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "フェンタニル3日用テープ2.1mg「トーワ」...",
+   "company": "製造販売元／東和薬品株式会社",
+   "reason": "更新",
+   "packins_no": "8219700S5069_1_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/8219700S5069_1_08/",
+   "fetched_at": "2026-12-25 06:30:57",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480235_8219700S5069_1_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480235_8219700S5069_1_08",
+   "meta": {
+    "packins_no": "8219700S5069_1_08",
+    "company_id": "480235",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-12",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "フェンタニル3日用テープ2.1mg「トーワ」",
+     "フェンタニル3日用テープ4.2mg「トーワ」",
+     "フェンタニル3日用テープ8.4mg「トーワ」",
+     "フェンタニル3日用テープ12.6mg「トーワ」",
+     "フェンタニル3日用テープ16.8mg「トーワ」"
+    ],
+    "generic_name": "フェンタニル経皮吸収型製剤",
+    "therapeutic_class": "経皮吸収型 持続性癌疼痛治療剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１３.過量投与",
+      "症状"
+     ],
+     "text": "フェンタニルの過量投与時の症状として、薬理作用の増強により重篤な換気低下を示す。また、フェンタニルの過量投与により急性白質脳症が認められている。オピオイドの過量投与により、呼吸抑制による低酸素状態から回復した後に、遅発性低酸素性白質脳症を発症した例が報告されている。"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "アトルバスタチン錠5mg「日医工」／アト...",
+   "company": "製造販売元／日医工株式会社",
+   "reason": "更新",
+   "packins_no": "2189015F1120_2_03",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/2189015F1120_2_03/",
+   "fetched_at": "2026-12-25 06:30:59",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/530169_2189015F1120_2_03",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/530169_2189015F1120_2_03",
+   "meta": {
+    "packins_no": "2189015F1120_2_03",
+    "company_id": "530169",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第2版"
+     },
+     "previous": {
+      "ym": "2026-06",
+      "ver": "第1版"
+     }
+    },
+    "brands": [
+     "アトルバスタチン錠5mg「日医工」",
+     "アトルバスタチン錠10mg「日医工」"
+    ],
+    "generic_name": "アトルバスタチンカルシウム水和物",
+    "therapeutic_class": "HMG-CoA還元酵素阻害剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "１９.有効成分に関する理化学的知見"
+     ],
+     "text": "Monocalcium bis{(3R,5R)-7-[2-(4-fluorophenyl)-3-phenyl-4-(phenylcarbamoyl)-5-(propan-2-yl)-1H-pyrrol-1-yl]-3,5-dihydroxyheptanoate} trihydrate"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "2189015F1120_2_02",
+    "prev_fetched_at": "2026-11-06 06:30:43",
+    "prev_seen_date": "2026-11-06",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "ア.作成又は改訂年月",
+      "before": null,
+      "after": "第2版"
+     },
+     {
+      "kind": "changed",
+      "path": "１９.有効成分に関する理化学的知見",
+      "before": "Monocalcium bis{(3R,5R)-7-[2-(4-fluorophenyl)-5-(1-methylethyl)-3-phenyl-4-(phenylcarbamoyl)-1H-pyrrol-1-yl]-3,5-dihydroxyheptanoate}trihydrate",
+      "after": "Monocalcium bis{(3R,5R)-7-[2-(4-fluorophenyl)-3-phenyl-4-(phenylcarbamoyl)-5-(propan-2-yl)-1H-pyrrol-1-yl]-3,5-dihydroxyheptanoate} trihydrate"
+     },
+     {
+      "kind": "changed",
+      "path": "２３.主要文献",
+      "before": "第十八改正日本薬局方解説書 廣川書店 2021；C195-C201",
+      "after": "第十九改正日本薬局方解説書 廣川書店 2026；C162-C167"
+     },
+     {
+      "kind": "changed",
+      "path": "２３.主要文献",
+      "before": "Burnett J. R., et al.：Arterioscler. Thromb. Vasc. Biol., 1997；17（11）：2589-2600",
+      "after": "Burnett J. R., et al.：Arterioscler. Thromb. Vasc. Biol. 1997；17（11）：2589-2600"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ゼルフィルム／眼科用ゼルフィルム",
+   "company": "製造販売元／ファイザー株式会社",
+   "reason": "更新",
+   "packins_no": "7990701X1021_4_04",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/7990701X1021_4_04/",
+   "fetched_at": "2026-12-25 06:32:24",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/672212_7990701X1021_4_04",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/672212_7990701X1021_4_04",
+   "meta": {
+    "packins_no": "7990701X1021_4_04",
+    "company_id": "672212",
+    "revision": {
+     "current": {
+      "ym": "2023-07",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "ゼルフィルム",
+     "眼科用ゼルフィルム"
+    ],
+    "generic_name": "ゼラチン",
+    "therapeutic_class": "滅菌吸収性ゼラチンフィルム"
+   },
+   "revised": [],
+   "diff": null
+  }
+ ],
+ "deletes": [
+  {
+   "brand": "デジレル錠25／デジレル錠50",
+   "company": "製造販売元／ファイザー株式会社",
+   "reason": "－",
+   "yj_hint": "1179037F1037_5_06"
+  }
+ ],
+ "created_at": "2026-12-25 06:30:48",
+ "updated_at": "2026-12-25 06:32:26",
+ "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
+}
