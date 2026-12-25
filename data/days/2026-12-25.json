@@ -468,6 +468,341 @@
    },
    "revised": [],
    "diff": null
+  },
+  {
+   "brand": "デノスマブBS皮下注60mgシリンジPL「AK」",
+   "company": "製造販売元／株式会社IDファーマ / 販売元／あゆみ製薬株式会社",
+   "reason": "新規",
+   "packins_no": "39994G6G1022_1_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39994G6G1022_1_01/",
+   "fetched_at": "2026-12-25 17:30:18",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/112686_39994G6G1022_1_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/112686_39994G6G1022_1_01",
+   "meta": {
+    "packins_no": "39994G6G1022_1_01",
+    "company_id": "112686",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "デノスマブBS皮下注60mgシリンジPL「AK」"
+    ],
+    "generic_name": "デノスマブ（遺伝子組換え）［デノスマブ後続3］注",
+    "therapeutic_class": "ヒト型抗RANKLモノクローナル抗体製剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "デノスマブBS皮下注60mgシリンジPL「AK」",
+   "company": "製造販売元／株式会社IDファーマ / 販売元／共創未来ファーマ株式会社",
+   "reason": "新規",
+   "packins_no": "39994G6G1022_2_01",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/39994G6G1022_2_01/",
+   "fetched_at": "2026-12-25 17:30:21",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/112686_39994G6G1022_2_01",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/112686_39994G6G1022_2_01",
+   "meta": {
+    "packins_no": "39994G6G1022_2_01",
+    "company_id": "112686",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第1版"
+     },
+     "previous": null
+    },
+    "brands": [
+     "デノスマブBS皮下注60mgシリンジPL「AK」"
+    ],
+    "generic_name": "デノスマブ（遺伝子組換え）［デノスマブ後続3］注",
+    "therapeutic_class": "ヒト型抗RANKLモノクローナル抗体製剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "セレコキシブ錠100mg「DSEP」／セレコキシ...",
+   "company": "製造販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "1149037F1038_1_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1149037F1038_1_08/",
+   "fetched_at": "2026-12-25 17:30:23",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430773_1149037F1038_1_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430773_1149037F1038_1_08",
+   "meta": {
+    "packins_no": "1149037F1038_1_08",
+    "company_id": "430773",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "セレコキシブ錠100mg「DSEP」",
+     "セレコキシブ錠200mg「DSEP」"
+    ],
+    "generic_name": "セレコキシブ錠",
+    "therapeutic_class": "非ステロイド性消炎・鎮痛剤（COX-2選択的阻害剤）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "セレコキシブ錠"
+    },
+    {
+     "path": [],
+     "text": "セレコキシブ錠"
+    }
+   ],
+   "diff": null
+  },
+  {
+   "brand": "プレガバリンOD錠25mg「DSEP」／プレガバリ...",
+   "company": "製造販売元／第一三共エスファ株式会社 / 販売提携／第一三共株式会社",
+   "reason": "更新",
+   "packins_no": "1190017F1037_1_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1190017F1037_1_05/",
+   "fetched_at": "2026-12-25 17:30:25",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/430773_1190017F1037_1_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/430773_1190017F1037_1_05",
+   "meta": {
+    "packins_no": "1190017F1037_1_05",
+    "company_id": "430773",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2026-10",
+      "ver": "第2版"
+     }
+    },
+    "brands": [
+     "プレガバリンOD錠25mg「DSEP」",
+     "プレガバリンOD錠75mg「DSEP」",
+     "プレガバリンOD錠150mg「DSEP」"
+    ],
+    "generic_name": "プレガバリン口腔内崩壊錠",
+    "therapeutic_class": "疼痛治療剤（神経障害性疼痛・線維筋痛症）"
+   },
+   "revised": [
+    {
+     "path": [],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [],
+     "text": "プレガバリン口腔内崩壊錠"
+    },
+    {
+     "path": [],
+     "text": "1錠中\nプレガバリン（日局）"
+    },
+    {
+     "path": [],
+     "text": "1錠中\nプレガバリン（日局）"
+    },
+    {
+     "path": [],
+     "text": "1錠中\nプレガバリン（日局）"
+    },
+    {
+     "path": [],
+     "text": "白色の結晶性の粉末である。水にやや溶けにくく、エタノール（99.5）に溶けにくい。"
+    },
+    {
+     "path": [
+      "旋光度"
+     ],
+     "text": "〔α〕25D：+10～+12°（脱水物に換算したもの0.2g、水、20mL、100mm）"
+    }
+   ],
+   "diff": {
+    "prev_packins_no": "1190017F1037_1_04",
+    "prev_fetched_at": "2026-10-27 18:33:54",
+    "prev_seen_date": "2026-10-27",
+    "changes": [
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "第3版"
+     },
+     {
+      "kind": "removed",
+      "path": "",
+      "before": "第1版",
+      "after": null
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "プレガバリン口腔内崩壊錠"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "プレガバリン口腔内崩壊錠"
+     },
+     {
+      "kind": "added",
+      "path": "",
+      "before": null,
+      "after": "プレガバリン口腔内崩壊錠"
+     },
+     {
+      "kind": "changed",
+      "path": "",
+      "before": "1錠中\nプレガバリン",
+      "after": "1錠中\nプレガバリン（日局）"
+     },
+     {
+      "kind": "changed",
+      "path": "",
+      "before": "1錠中\nプレガバリン",
+      "after": "1錠中\nプレガバリン（日局）"
+     },
+     {
+      "kind": "changed",
+      "path": "",
+      "before": "1錠中\nプレガバリン",
+      "after": "1錠中\nプレガバリン（日局）"
+     },
+     {
+      "kind": "changed",
+      "path": "",
+      "before": "白色の粉末である。水にやや溶けにくく、エタノール（99.5）に極めて溶けにくい。",
+      "after": "白色の結晶性の粉末である。水にやや溶けにくく、エタノール（99.5）に溶けにくい。"
+     },
+     {
+      "kind": "added",
+      "path": "旋光度",
+      "before": null,
+      "after": "旋光度"
+     },
+     {
+      "kind": "added",
+      "path": "旋光度",
+      "before": null,
+      "after": "〔α〕25D：+10～+12°（脱水物に換算したもの0.2g、水、20mL、100mm）"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "ミルタザピン錠15mg「杏林」／ミルタザピ...",
+   "company": "製造販売元／キョーリンリメディオ株式会社 / 販売元／杏林製薬株式会社",
+   "reason": "更新",
+   "packins_no": "1179051F1100_1_08",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/1179051F1100_1_08/",
+   "fetched_at": "2026-12-25 17:30:28",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/480209_1179051F1100_1_08",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/480209_1179051F1100_1_08",
+   "meta": {
+    "packins_no": "1179051F1100_1_08",
+    "company_id": "480209",
+    "revision": {
+     "current": {
+      "ym": "2026-12",
+      "ver": "第3版"
+     },
+     "previous": {
+      "ym": "2024-05",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ミルタザピン錠15mg「杏林」",
+     "ミルタザピン錠30mg「杏林」"
+    ],
+    "generic_name": "ミルタザピン",
+    "therapeutic_class": "ノルアドレナリン・セロトニン作動性抗うつ剤"
+   },
+   "revised": [],
+   "diff": null
+  },
+  {
+   "brand": "ゼルフォーム／ゼルフォーム",
+   "company": "製造販売元／ファイザー株式会社",
+   "reason": "更新",
+   "packins_no": "3322701X1020_4_05",
+   "pack_url": "https://www.info.pmda.go.jp/go/pack/3322701X1020_4_05/",
+   "fetched_at": "2026-12-25 17:30:30",
+   "error": null,
+   "xml_url": "https://www.info.pmda.go.jp/go/xml/672212_3322701X1020_4_05",
+   "note": null,
+   "pdf_url": "https://www.info.pmda.go.jp/go/pdf/672212_3322701X1020_4_05",
+   "meta": {
+    "packins_no": "3322701X1020_4_05",
+    "company_id": "672212",
+    "revision": {
+     "current": {
+      "ym": "2023-01",
+      "ver": "第4版"
+     },
+     "previous": {
+      "ym": "2022-06",
+      "ver": null
+     }
+    },
+    "brands": [
+     "ゼルフォーム",
+     "ゼルフォーム"
+    ],
+    "generic_name": "ゼラチン",
+    "therapeutic_class": "止血剤 / 滅菌吸収性ゼラチン製剤"
+   },
+   "revised": [
+    {
+     "path": [
+      "２０.取扱い上の注意",
+      "(2)"
+     ],
+     "text": "紙袋が破損している場合は、使用しないこと。"
+    },
+    {
+     "path": [
+      "［ゼルフォームの取扱い方］",
+      "(2)"
+     ],
+     "text": "本剤は、アルミ袋、紙袋、中袋（無地紙袋）の三重包装であり、アルミ袋の内側、紙袋の外側は滅菌されていない。\n紙袋が破損している場合は、使用しないこと。\n紙袋を取り出した際は、他の滅菌器具等と混在させないこと。"
+    },
+    {
+     "path": [
+      "［ゼルフォームの取扱い方］",
+      "(5)"
+     ],
+     "text": "無菌的操作により、中袋（無地紙袋）からスポンジを取り出す。\n適宜、必要な大きさにカットして使用すること。"
+    }
+   ],
+   "diff": null
   }
  ],
  "deletes": [
@@ -479,6 +814,6 @@
   }
  ],
  "created_at": "2026-12-25 06:30:48",
- "updated_at": "2026-12-25 06:32:26",
+ "updated_at": "2026-12-25 17:30:32",
  "source": "https://www.info.pmda.go.jp/downfiles/ph/1week.html"
 }
