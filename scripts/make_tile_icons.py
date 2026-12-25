@@ -96,6 +96,25 @@ ICONS: dict[str, list[str]] = {
         ".kkkkkkkkkkkkkk.",
         "................",
     ],
+    # ホームページの動き16選: 青い帯のホームページの画面+黒い矢印(マウス)。docs/oyakudachi/motion.html
+    "oyaku_motion": [
+        "................",
+        ".kkkkkkkkkkkkkk.",
+        ".kbbbbbbbbbwbwk.",
+        ".kbbbbbbbbbbbbk.",
+        ".kkkkkkkkkkkkkk.",
+        ".kwwwwwwwwwwwwk.",
+        ".kwrrrwbbbbwwwk.",
+        ".kwrrrwwwwwwwwk.",
+        ".kwrrrwbbkwwwwk.",
+        ".kwwwwwwwkkwwwk.",
+        ".kwbbbbbwkkkwwk.",
+        ".kwwwwwwwkkkkwk.",
+        ".kkkkkkkkkkkkkk.",
+        ".........kk.....",
+        "..........kk....",
+        "................",
+    ],
     # ラインボイルメーカー: 白い絵に、プルプルゆれる線が3本(赤・青・黒)。docs/tools/lineboil.html
     "lineboil": [
         "................",

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ホームページの動き16選</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="添付文書更新情報(RSS)" href="../watch/feed.xml">
+<meta name="theme-color" content="#2a62b8">
+<meta name="apple-mobile-web-app-title" content="ファーマビット">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">🏠 ファーマビット</a>
+  <nav class="topnav">
+    <details class="menu"><summary>💊 薬剤師<span class="mlong">ツールボックス</span> ▾</summary><div class="dd">
+      <a class="head" href="../toolbox/index.html">💊 薬剤師ツールボックス トップ</a>
+      <a class="head" href="../watch/index.html">📄 添付文書更新情報</a>
+      <a class="sub" href="../watch/archive.html">バックナンバー</a>
+      <a class="sub" href="../watch/search.html">検索</a>
+      <a class="head" href="../tenpu/index.html">📕 添付文書検索</a>
+      <a class="head" href="../if/index.html">📘 インタビューフォーム検索</a>
+      <a class="head" href="../shikibetsu/index.html">🔎 識別コード検索</a>
+      <a class="head" href="../fukusayo/index.html">📊 副作用検索</a>
+      <a class="head" href="../yakuri/index.html">🧬 薬理作用検索</a>
+      <a class="head" href="../touseki/index.html">🩸 透析投薬ガイドライン検索</a>
+      <a class="head" href="../shujutsu/index.html">🏥 術前休薬・禁忌チェック</a>
+      <a class="head" href="../zouei/index.html">💉 造影剤チェック(休薬・併用注意)</a>
+      <span class="head">🧮 ツール</span>
+      <a class="sub" href="../tools/accumulation.html">蓄積率（蓄積係数）計算</a><a class="sub" href="../tools/days.html">日数計算（薬はいつまで？）</a><a class="sub" href="../tools/dialysis.html">血液透析による薬物除去率</a><a class="sub" href="../tools/gamma.html">ガンマ計算（γ計算）</a>
+      <a class="head" href="../juutoku/index.html">🚨 重篤副作用マニュアル</a>
+      <a class="head" href="../kyokyu/index.html">📦 供給状況検索</a>
+      <a class="head" href="../heiyo/index.html">🚫 併用禁忌チェック</a>
+      <a class="head" href="../sonota/index.html">🗂️ その他</a>
+    </div></details>
+    <details class="menu"><summary>🧰 お役立ち<span class="mlong">ツールボックス</span> ▾</summary><div class="dd">
+      <a class="head" href="../oyakudachi/index.html">🧰 お役立ちツールボックス トップ</a>
+      <a class="sub" href="../oyakudachi/camera.html">🎬 カメラアングル20選</a><a class="sub" href="../oyakudachi/motion.html">🖱️ ホームページの動き16選</a><a class="sub" href="../tools/lineboil.html">〰️ ラインボイルメーカー</a>
+    </div></details>
+  </nav>
+  <div class="backbar">
+    <a class="bk" id="goback" href="../oyakudachi/index.html"><span aria-hidden="true">←</span> ひとつもどる</a>
+    <a class="bk" id="gopanel" href="../oyakudachi/index.html"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> パネル一覧</a>
+  </div>
+</header>
+<div class="wrap">
+
+<main class="main">
+<h1>🖱️ ホームページの動き16選</h1>
+<p class="small">AIでホームページを作るとき、「どう動かすか」を伝えるための名前の一覧です。コマにさわると、自分でも試せます(05・06・14は見るだけ)。</p>
+<!-- ホームページの動き16選(動く「1枚の表」)。build_site.py の render_oyaku_sheet が、この中身をそのままページに入れる。
+     大きさは全部 em。もとの文字の大きさは .mo-board の font-size の1か所(PC=1.6cqw / スマホ=3.4cqw。初回=100%)。
+     動きの順番と速さは下の <script> の DEMOS。画像の motion_*.jpg はカメラアングル20選の絵を切り出したもの -->
+<style>
+.mo{max-width:var(--sheet);container-type:inline-size}
+.mo-board{--ink:#4a3228;--sub:#6e584c;--blue:#2a62b8;--sky:#cee6f6;--skyl:#7daad6;--ln:#e2d6c4;--paper:#fff9ee;
+  font-size:1.6cqw;color:var(--ink);background:var(--paper);border:1px solid var(--ln);border-radius:.8em;overflow:hidden;line-height:1.45;overflow-wrap:normal}
+.mo-head{position:relative;background:var(--sky);border-bottom:.3em solid var(--skyl);padding:1.5em 14em 1.3em 1.8em}
+.mo-head b{display:block;color:var(--blue);font-size:1.25em}
+.mo-head strong{display:block;font-size:3.3em;line-height:1.25}
+.mo-head span{font-size:1.1em}
+.mo-head img{position:absolute;right:2.2em;bottom:0;height:92%;width:auto}
+.mo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9em;padding:1.4em}
+.mo-c{background:#fff;border:.13em solid var(--ln);border-radius:.9em;overflow:hidden;min-width:0}
+.mo-t{padding:.55em .75em .8em}
+.mo-n{font-weight:700;font-size:1.1em;white-space:nowrap;letter-spacing:-.02em}.mo-n i{font-style:normal;color:var(--blue);font-size:.8em;margin-right:.35em}
+.mo-t p{margin:.15em 0 0;font-size:.95em;line-height:1.5;word-break:auto-phrase}.mo-t p b{color:var(--blue);white-space:nowrap}
+.mo-foot{text-align:center;color:var(--sub);padding:0 1em 1.3em;font-size:.95em}
+@container (max-width:640px){
+  .mo-board{font-size:3.4cqw}.mo-grid{grid-template-columns:repeat(2,1fr);gap:.7em;padding:.8em}
+  .mo-head{padding:1em 6.6em .9em 1em}.mo-head b{font-size:.95em}.mo-head strong{font-size:1.75em}.mo-head span{font-size:.9em}.mo-head img{right:.5em;height:88%}
+}
+/* ---- 見本の画面(stage)。横はおよそ13em、高さは8em ---- */
+.mo-s{position:relative;height:8em;overflow:hidden;background:#eef5fb;border-bottom:.1em solid var(--ln);user-select:none;-webkit-user-select:none;font-size:1em;line-height:1.3}
+.mo-s *{box-sizing:border-box}.mo-s .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em}
+.mo-s .tp{cursor:pointer}
+.mo-s .win{position:absolute;inset:.7em .9em;background:#fff;border:.1em solid #c9d8e6;border-radius:.5em;overflow:hidden}
+.mo-s .bar{display:flex;align-items:center;justify-content:space-between;height:1.7em;padding:0 .6em;background:var(--blue);color:#fff;font-size:.85em;font-weight:700}
+.mo-s .ln{height:.45em;border-radius:.3em;background:#d5e0ea;margin:.5em .7em}.mo-s .ln.s{width:55%}
+.mo-s .bx{height:1.9em;border-radius:.35em;background:#e4eef7;margin:.5em .7em}
+.mo-s .btn2{display:inline-block;padding:.45em 1.1em;border-radius:2em;background:#fff;border:.12em solid var(--blue);color:var(--blue);font-weight:700}
+.mo-cur{position:absolute;left:80%;top:80%;width:1.15em;height:1.15em;z-index:9;pointer-events:none;transition:left .55s ease,top .55s ease,transform .12s,opacity .2s}
+.mo-cur.tap{transform:scale(.72)}.mo-s.hand .mo-cur{opacity:0}
+/* 01 */ .d1 .btn2{transition:background .3s,color .3s,box-shadow .3s}.d1.on .btn2{background:var(--blue);color:#fff;box-shadow:0 .3em .7em rgba(42,98,184,.35)}
+/* 02 */ .d2 .trk{position:absolute;top:.8em;left:50%;display:flex;transition:transform .5s ease}.d2 .trk>span{flex:0 0 6em;margin:0 .3em;height:5.3em;background:#fff;border:.1em solid #c9d8e6;border-radius:.6em;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1em}
+.d2 .trk big{font-size:2.3em;line-height:1.15}.d2 .trk small{font-size:.8em}.d2 .nx{position:absolute;right:.5em;top:2.5em;width:1.8em;height:1.8em;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;z-index:2}
+.mo-s .dots{position:absolute;left:0;right:0;bottom:.65em;display:flex;gap:.4em;justify-content:center;z-index:2}.mo-s .dots i{width:.5em;height:.5em;border-radius:50%;background:#b9cbdc}.mo-s .dots i.on{background:var(--blue)}
+/* 03 */ .d3 .ph{position:absolute;left:50%;top:.5em;bottom:-.6em;width:6.4em;margin-left:-3.2em;background:#fff;border:.18em solid #7f93a8;border-radius:.8em .8em 0 0;overflow:hidden}
+.d3 .hb{position:relative;width:1.5em;height:1.5em}.d3 .hb i{position:absolute;left:.25em;right:.1em;height:.16em;background:#fff;border-radius:1em;transition:.3s}.d3 .hb i:nth-child(1){top:.35em}.d3 .hb i:nth-child(2){top:.7em}.d3 .hb i:nth-child(3){top:1.05em}
+.d3.on .hb i:nth-child(1){top:.7em;transform:rotate(45deg)}.d3.on .hb i:nth-child(2){opacity:0}.d3.on .hb i:nth-child(3){top:.7em;transform:rotate(-45deg)}
+.d3 .bar{position:relative;z-index:2;padding:0 .35em 0 .5em}.d3 .mn{position:absolute;left:0;right:0;top:1.45em;background:var(--sky);transform:translateY(-110%);transition:transform .35s ease}.d3.on .mn{transform:none}
+.d3 .mn span{display:block;padding:.33em .7em;border-bottom:.08em solid #fff;font-size:.9em;font-weight:700}
+/* 04 */ .d4 b{font-size:2.3em;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}.d4 small{font-size:.9em}
+/* 05 */ .d5 img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .9s}.d5 img.on{opacity:1}.d5 .dots{bottom:.5em}.d5 .dots i{background:rgba(255,255,255,.65)}.d5 .dots i.on{background:#fff;width:1.3em;border-radius:1em}
+/* 06・14 */ .mo-s .sc{position:absolute;inset:0;overflow:hidden}.d6 .bar{position:sticky;top:0;z-index:2;box-shadow:0 .15em .4em rgba(0,0,0,.18)}
+.d14 .fx{position:absolute;left:.6em;right:.6em;bottom:.5em;text-align:center;background:#e2703a;color:#fff;border-radius:2em;padding:.35em 0;font-weight:700;box-shadow:0 .2em .5em rgba(0,0,0,.25)}
+/* 07 */ .mo-s .nav{display:flex;justify-content:space-around;padding:.45em .2em;font-weight:700;font-size:.95em;border-bottom:.1em solid #d5e0ea;background:#fff}
+.d7 .nav .a{transition:color .2s}.d7.on .nav .a{color:var(--blue)}.d7 .dr{position:absolute;left:50%;top:2.15em;width:6.4em;margin-left:-3.2em;background:#fff;border:.1em solid #b9cbdc;border-radius:.4em;box-shadow:0 .35em .8em rgba(0,0,0,.18);opacity:0;transform:translateY(-.5em);transition:.25s;pointer-events:none;z-index:3}
+.d7.on .dr{opacity:1;transform:none}.d7 .dr span{display:block;padding:.28em .6em;font-size:.88em}.d7 .dr span:nth-child(2){background:var(--sky)}
+/* 08 */ .d8 .dim{position:absolute;inset:0;background:rgba(40,52,66,.55);opacity:0;transition:opacity .3s;z-index:3}.d8 .pop{position:absolute;z-index:4;left:50%;top:50%;width:9em;padding:1em .5em .8em;text-align:center;background:#fff;border-radius:.6em;transform:translate(-50%,-40%) scale(.85);opacity:0;pointer-events:none;transition:.3s}
+.d8.on .dim{opacity:1}.d8.on .pop{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}.d8 .x{position:absolute;right:-.6em;top:-.6em;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.9em}.d8 .pop b{color:#c8501e;font-size:1.15em}.d8 .op{position:absolute;left:0;right:0;bottom:.7em;text-align:center;font-size:.85em}
+/* 09 */ .d9 .q{margin:.55em .7em 0;background:#fff;border:.1em solid #c9d8e6;border-radius:.45em;overflow:hidden;font-size:.9em}.d9 .q>div:first-child{display:flex;justify-content:space-between;padding:.4em .6em;font-weight:700}.d9 .q>div:first-child::after{content:"+";color:var(--blue)}.d9 .q.on>div:first-child::after{content:"−"}
+.d9 .an{height:0;transition:height .35s ease;background:#f3f8fc}.d9 .q.on .an{height:2em}.d9 .an span{display:block;padding:.4em .6em}
+/* 10 */ .d10 .row{display:flex;gap:1em;font-weight:700;font-size:1.05em}.d10 .row span{position:relative;padding:.25em 0}.d10 .row span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.17em;border-radius:1em;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.d10 .row span.on{color:var(--blue)}.d10 .row span.on::after{transform:none}
+/* 11 */ .d11 .tb{display:flex}.d11 .tb span{flex:1;text-align:center;padding:.35em 0;font-weight:700;font-size:.92em;background:#dfeaf4;color:var(--sub)}.d11 .tb span.on{background:#fff;color:var(--blue);box-shadow:inset 0 .18em 0 var(--blue)}.d11 .pn{display:none;align-items:center;justify-content:center;gap:.5em;height:4.6em}.d11 .pn.on{display:flex}.d11 .pn big{font-size:2.1em;line-height:1}.d11 .pn small{font-size:.88em}
+/* 12 */ .d12 .toc span{display:block;margin:.3em .7em;padding:.22em .6em;border-radius:.35em;background:#e4eef7;font-size:.88em;font-weight:700}.d12 .toc span.on{background:var(--blue);color:#fff}.d12 .toc small{display:block;padding:.4em .8em 0;font-size:.8em;color:var(--sub)}.d12 .sec{height:6.5em;border-top:.1em solid #c9d8e6}.d12 .sec b{display:block;padding:.35em .7em;background:var(--sky);font-size:.95em}
+/* 13 */ .d13 .fr{position:absolute;inset:.7em 1.3em;border-radius:.6em;overflow:hidden;border:.16em solid #fff;box-shadow:0 .2em .6em rgba(0,0,0,.2)}.d13 img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;transition:transform .7s ease}.d13.on img{transform:scale(1.4)}
+/* 15 */ .d15 .up{opacity:0;transform:translateY(1.6em)}.d15 .up.on{opacity:1;transform:none;transition:opacity .7s,transform .7s ease-out}.d15 .up img{display:block;width:7em;height:3.6em;max-width:none;object-fit:cover;border-radius:.5em}.d15 b.up{font-size:1.05em}
+/* 16 */ .d16 .tx{font-weight:700;font-size:1.3em;white-space:nowrap;display:flex}.d16 .tx i{font-style:normal;opacity:0;transform:translateY(.9em) rotate(14deg)}.d16.on .tx i{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.5,.5,1);transition-delay:calc(var(--i)*.09s)}
+</style>
+<p class="sheetbar"><button type="button" class="btn" id="moPlay" aria-pressed="false">⏸ 動きを止める</button></p>
+<div class="mo"><div class="mo-board">
+<div class="mo-head"><b>AIでホームページを作るときの見本帳</b><strong>ホームページの動き 16選</strong><span>「いい感じに」のかわりに、動きの名前で頼む</span><img src="img/nameless.png" alt="ネームレス"></div>
+<div class="mo-grid">
+
+<div class="mo-c"><div class="mo-s d1" data-d="hover" aria-hidden="true"><div class="ctr"><span class="btn2 tp">メニューを見る</span></div></div>
+<div class="mo-t"><div class="mo-n"><i>01</i>ホバー</div><p>「ボタンに<b>ホバー</b>で色が変わる動きを付けて」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d2" data-d="slider" aria-hidden="true"><div class="trk"><span><big>🥐</big><small>クロワッサン</small></span><span><big>🍞</big><small>食パン</small></span><span><big>🥨</big><small>プレッツェル</small></span></div><span class="nx tp">›</span><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="mo-t"><div class="mo-n"><i>02</i>スライダー</div><p>「おすすめ商品を横に送れる<b>スライダー</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d3" data-d="burger" aria-hidden="true"><div class="ph"><div class="bar"><span>パン屋</span><span class="hb tp"><i></i><i></i><i></i></span></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="ln"></div><div class="mn"><span>パン</span><span>お店</span><span>予約</span></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>03</i>ハンバーガーメニュー</div><p>「スマホのときは<b>ハンバーガーメニュー</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d4" data-d="count" aria-hidden="true"><div class="ctr tp"><small>焼いたパンの数</small><div><b>12,800</b><small> 個</small></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>04</i>カウントアップ</div><p>「これまでの実績の数字を<b>カウントアップ</b>させて」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d5" data-d="show" aria-hidden="true"><img class="on" src="img/motion_a.jpg" alt=""><img src="img/motion_b.jpg" alt=""><img src="img/motion_c.jpg" alt=""><div class="dots"><i class="on"></i><i></i><i></i></div></div>
+<div class="mo-t"><div class="mo-n"><i>05</i>スライドショー</div><p>「いちばん上の写真を<b>スライドショー</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d6" data-d="scroll" aria-hidden="true"><div class="win"><div class="sc"><div class="bar"><span>パン屋</span><span>☰</span></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>06</i>固定ヘッダー</div><p>「下へ動かしても上に残る<b>固定ヘッダー</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d7" data-d="drop" aria-hidden="true"><div class="nav"><span>お店</span><span class="a tp">パン ▾</span><span>予約</span></div><div class="dr"><span>食パン</span><span>菓子パン</span><span>惣菜パン</span></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div></div>
+<div class="mo-t"><div class="mo-n"><i>07</i>ドロップダウン</div><p>「メニューの続きを<b>ドロップダウン</b>で出して」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d8" data-d="modal" aria-hidden="true"><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="op"><span class="btn2 tp">お知らせ</span></div><div class="dim"></div><div class="pop"><span class="x tp">✕</span><b>焼きたて 15時</b><br><small>数に限りがあります</small></div></div>
+<div class="mo-t"><div class="mo-n"><i>08</i>モーダル</div><p>「お知らせを<b>モーダル</b>で手前に出して」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d9" data-d="acc" aria-hidden="true"><div class="q"><div class="tp">予約はできる?</div><div class="an"><span>前の日までOKです</span></div></div><div class="q"><div class="tp">駐車場はある?</div><div class="an"><span>お店の裏に3台です</span></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>09</i>アコーディオン</div><p>「質問を押すと答えが開く<b>アコーディオン</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d10" data-d="line" aria-hidden="true"><div class="ctr"><div class="row"><span class="tp">パン</span><span class="tp">お店</span><span class="tp">予約</span></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>10</i>下線アニメーション</div><p>「メニューの文字に<b>下線アニメーション</b>を付けて」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d11" data-d="tab" aria-hidden="true"><div class="win"><div class="tb"><span class="tp on">平日</span><span class="tp">土日</span><span class="tp">祝日</span></div><div class="pn on"><big>🥪</big><small>朝7時から<br>夕方6時まで</small></div><div class="pn"><big>🥐</big><small>朝8時から<br>売り切れまで</small></div><div class="pn"><big>😴</big><small>お休み</small></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>11</i>タブ切り替え</div><p>「平日と土日の案内を<b>タブ切り替え</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d12" data-d="smooth" aria-hidden="true"><div class="win"><div class="sc"><div class="toc"><small>目次</small><span class="tp">パンのこと</span><span class="tp">お店のこと</span></div><div class="sec"><b>パンのこと</b><div class="ln"></div><div class="ln s"></div><div class="bx"></div></div><div class="sec"><b>お店のこと</b><div class="ln"></div><div class="ln s"></div><div class="bx"></div></div></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>12</i>スムーススクロール</div><p>「目次を押したら<b>スムーススクロール</b>で動かして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d13" data-d="zoom" aria-hidden="true"><div class="fr tp"><img src="img/motion_zoom.jpg" alt=""></div></div>
+<div class="mo-t"><div class="mo-n"><i>13</i>ホバーズーム</div><p>「写真にマウスを乗せたら<b>ホバーズーム</b>させて」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d14" data-d="scroll" aria-hidden="true"><div class="win"><div class="sc"><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="ln"></div><div class="ln s"></div><div class="bx"></div><div class="ln"></div><div class="ln s"></div></div><div class="fx">予約する</div></div></div>
+<div class="mo-t"><div class="mo-n"><i>14</i>追従ボタン</div><p>「予約ボタンを、ずっと見える<b>追従ボタン</b>にして」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d15" data-d="fade" aria-hidden="true"><div class="ctr"><b class="up on">今日のおすすめ</b><div class="up on"><img src="img/motion_d.jpg" alt=""></div></div></div>
+<div class="mo-t"><div class="mo-n"><i>15</i>フェードアップ</div><p>「見出しと写真を<b>フェードアップ</b>で出して」</p></div></div>
+
+<div class="mo-c"><div class="mo-s d16 on" data-d="split" aria-hidden="true"><div class="ctr"><div class="tx">毎朝、焼きたて。</div></div></div>
+<div class="mo-t"><div class="mo-n"><i>16</i>スプリットテキスト</div><p>「キャッチコピーを<b>スプリットテキスト</b>で出して」</p></div></div>
+
+</div>
+<div class="mo-foot">「 」の中の言葉は、AIへのお願いにそのまま使えます</div>
+</div></div>
+<script>
+(function(){
+var CUR='<svg class="mo-cur" viewBox="0 0 16 16"><path d="M2 1l11 7-5 1-2.500 5z" fill="#222" stroke="#fff" stroke-width="1.200" stroke-linejoin="round"/></svg>';
+var HOLD=4000;                       // 自分で触ったあと、自動の動きに戻るまでの時間(ミリ秒)
+var playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;   // 「動きを減らす」設定の人には、止めた状態で出す
+var $=function(el,q){return [].slice.call(el.querySelectorAll(q))};
+function only(list,i){list.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+function glide(el,to,ms){           // なめらかに動かす(06・12・14)
+  var from=el.scrollTop,t0=performance.now(),id=el._g=(el._g||0)+1;
+  (function f(t){if(el._g!==id)return;var p=Math.min(1,Math.max(0,(t-t0)/ms));el.scrollTop=from+(to-from)*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2);if(p<1)requestAnimationFrame(f)})(t0);
+}
+function sw(s){return function(v){s.classList.toggle('on',v)}}
+// それぞれの動き。返す steps = [次へ進むまでのミリ秒, すること] の順番。at(x%,y%)=矢印を動かす / tap()=押すしぐさ
+var DEMOS={
+ hover:function(s,at){var on=sw(s),b=$(s,'.tp')[0];enter(b,on);return [[900,function(){on(0);at(82,84)}],[550,function(){at(55,52)}],[1500,function(){on(1)}]]},
+ zoom:function(s,at){var on=sw(s),b=$(s,'.tp')[0];enter(b,on);return [[900,function(){on(0);at(94,90)}],[450,function(){at(55,55)}],[1900,function(){on(1)}]]},
+ slider:function(s,at,tap){var i=0,t=$(s,'.trk')[0],d=$(s,'.dots i');function go(n){i=n%3;t.style.transform='translateX('+(-3.3-6.6*i)+'em)';only(d,i)}
+  $(s,'.nx')[0].onclick=function(){go(i+1)};go(0);var k=[250,function(){tap()}],n=[1300,function(){go(i+1)}];return [[700,function(){at(90,46)}],k,n,k,n,k,n]},
+ burger:function(s,at,tap){var on=sw(s);$(s,'.tp')[0].onclick=function(){s.classList.toggle('on')};return [[900,function(){on(0);at(80,80)}],[650,function(){at(64,20)}],[250,tap],[2000,function(){on(1)}],[250,tap],[700,function(){on(0)}]]},
+ count:function(s){var b=$(s,'b')[0],r=0,max=12800;function run(){var id=++r,t0=performance.now();(function f(t){if(id!==r)return;var p=Math.min(1,Math.max(0,(t-t0)/1700));b.textContent=Math.round(max*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}
+  $(s,'.tp')[0].onclick=run;return [[4200,run]]},
+ show:function(s){var i=0,m=$(s,'img'),d=$(s,'.dots i');return [[2600,function(){only(m,i);only(d,i);i=(i+1)%3}]]},
+ scroll:function(s){var c=$(s,'.sc')[0];return [[900,function(){glide(c,0,900)}],[600,function(){}],[2600,function(){glide(c,c.scrollHeight-c.clientHeight,2200)}]]},
+ drop:function(s,at){var on=sw(s);enter($(s,'.tp')[0],on);return [[900,function(){on(0);at(82,84)}],[500,function(){at(54,13)}],[700,function(){on(1)}],[1600,function(){at(56,48)}]]},
+ modal:function(s,at,tap){var on=sw(s),h=$(s,'.tp');h[0].onclick=function(){on(1)};h[1].onclick=$(s,'.dim')[0].onclick=function(){on(0)};return [[700,function(){on(0);at(86,60)}],[600,function(){at(54,84)}],[250,tap],[1600,function(){on(1)}],[650,function(){at(84,24)}],[250,tap],[500,function(){on(0)}]]},
+ acc:function(s,at,tap){var q=$(s,'.q');q.forEach(function(x){$(x,'.tp')[0].onclick=function(){x.classList.toggle('on')}});return [[700,function(){only(q,-1);at(88,86)}],[600,function(){at(80,17)}],[250,tap],[1500,function(){only(q,0)}],[600,function(){at(80,66)}],[250,tap],[1500,function(){only(q,1)}]]},
+ line:function(s,at){var w=$(s,'.tp');w.forEach(function(x,i){x.onmouseenter=x.onclick=function(){only(w,i)};x.onmouseleave=function(){only(w,-1)}});function g(i,x){return [900,function(){at(x,54);only(w,i)}]}return [[700,function(){only(w,-1);at(84,86)}],g(0,28),g(1,51),g(2,74)]},
+ tab:function(s,at,tap){var t=$(s,'.tp'),p=$(s,'.pn');function go(i){only(t,i);only(p,i)}t.forEach(function(x,i){x.onclick=function(){go(i)}});function m(x){return [600,function(){at(x,20)}]}
+  return [[1200,function(){go(0);at(26,20)}],m(52),[250,tap],[1200,function(){go(1)}],m(78),[250,tap],[1300,function(){go(2)}]]},
+ smooth:function(s,at,tap){var c=$(s,'.sc')[0],l=$(s,'.tp'),e=$(s,'.sec');function go(i){only(l,i);glide(c,e[i].offsetTop,1000)}l.forEach(function(x,i){x.onclick=function(){go(i)}});
+  return [[1300,function(){only(l,-1);glide(c,0,600);at(84,84)}],[600,function(){at(62,61)}],[250,tap],[2300,function(){go(1)}]]},
+ fade:function(s){var u=$(s,'.up');s.onclick=function(){run()};function off(){u.forEach(function(x){x.classList.remove('on')})}function run(){off();void s.offsetWidth;u.forEach(function(x,i){setTimeout(function(){x.classList.add('on')},120+i*350)})}return [[3300,run]]},
+ split:function(s){var x=$(s,'.tx')[0];x.innerHTML=x.textContent.split('').map(function(c,i){return '<i style="--i:'+i+'">'+c+'</i>'}).join('');function run(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}s.onclick=run;return [[3400,run]]}
+};
+function enter(el,on){el.onmouseenter=function(){on(1)};el.onmouseleave=function(){on(0)};el.onclick=function(){on(1)}}
+var cells=$(document,'.mo-s').map(function(s){
+  s.insertAdjacentHTML('beforeend',CUR);var c=s.lastElementChild;
+  var at=function(x,y){c.style.left=x+'%';c.style.top=y+'%'},tap=function(){c.classList.add('tap');setTimeout(function(){c.classList.remove('tap')},180)};
+  var o={s:s,steps:null,i:0,next:0,hold:0,see:false};
+  if(/^(count|show|scroll|fade|split)$/.test(s.dataset.d))c.remove();     // 矢印がいらない動き
+  o.steps=DEMOS[s.dataset.d](s,at,tap);
+  if($(s,'.tp').length){                                                  // 触っているあいだは自動を休んで、本人の操作だけにする
+    var h=function(){o.hold=performance.now()+HOLD;o.i=0;o.next=0;s.classList.add('hand')};
+    s.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')h()});s.addEventListener('pointerdown',h);
+  }
+  return o;
+});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){cells.forEach(function(o){if(o.s===e.target)o.see=e.isIntersecting})})});cells.forEach(function(o){io.observe(o.s)})}
+else cells.forEach(function(o){o.see=true});
+setInterval(function(){                                                    // 画面に見えているコマだけ、順番に進める
+  if(!playing||document.hidden)return;var t=performance.now();
+  cells.forEach(function(o){if(!o.see||t<o.hold||t<o.next)return;o.s.classList.remove('hand');var st=o.steps[o.i];o.i=(o.i+1)%o.steps.length;o.next=t+st[0];st[1]()});
+},50);
+var b=document.getElementById('moPlay');
+function lab(){b.textContent=playing?'⏸ 動きを止める':'▶ 動かす';b.setAttribute('aria-pressed',String(!playing))}
+b.onclick=function(){playing=!playing;lab()};lab();
+})();
+</script>
+<p class="small">🔗 参考: <a href="https://x.com/Yuki0_0Maru/status/2136057035409989886" target="_blank" rel="noopener">ゆーき丸さんのX投稿 ↗</a><br>16種類の選び方はこの投稿を参考にし、動く見本と文は新しく作りました。</p>
+<footer class="foot">
+  <p class="disc">⚠ ご利用にあたって: ファーマビット(このサイト)の情報は参考です。正確さ・最新さは保証できません。ご自身の判断と責任でお使いください。このサイトを使ったことで生じた損害・不利益について、運営者は一切の責任を負いません。</p>
+  <p>個人運営の非公式サイトです。</p>
+</footer>
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -55,8 +55,11 @@ test('お役立ちツールボックス: 表のパネル・画像がそろって
   for (const it of items) {
     assert.ok(box.includes(`href="../oyakudachi/${it.key}.html"`), it.key);
     const h = readFileSync(path.join(docs, 'oyakudachi', it.key + '.html'), 'utf8');
-    assert.ok(h.includes(`src="img/${it.image}"`), it.key);
-    assert.ok(readFileSync(path.join(docs, 'oyakudachi/img', it.image)).length > 1000, it.image);
+    if (it.html) assert.equal((h.match(/class="mo-c"/g) || []).length, 16, it.html);   // 動く表(画像ではなくHTML)
+    else {
+      assert.ok(h.includes(`src="img/${it.image}"`), it.key);
+      assert.ok(readFileSync(path.join(docs, 'oyakudachi/img', it.image)).length > 1000, it.image);
+    }
   }
   for (const f of files.filter(f => f.startsWith('oyakudachi/'))) {
     const foot = readFileSync(path.join(docs, f), 'utf8').split('<footer')[1];

@@ -64,6 +64,7 @@ DISCLAIMER_GENERAL = ("⚠ ご利用にあたって: ファーマビット(こ�
                       "このサイトを使ったことで生じた損害・不利益について、運営者は一切の責任を負いません。")
 # お役立ちツールボックス(2026-12-23 追加。薬以外の「1枚の表」をたくさん置いていくカテゴリ)。中身は site/oyakudachi.json の items に足す
 OYAKU_HOME = "oyakudachi/index.html"   # お役立ちツールボックスのトップ(表のパネルの一覧)。docs/ ルートから
+SHEETS_DIR = Path(__file__).resolve().parent.parent / "site" / "sheets"   # 表のもと(動く表のHTMLなど)
 OYAKU = {"title": "お役立ちツールボックス", "emoji": "🧰", "lead": "", "items": []}   # build() が site/oyakudachi.json で上書きする
 SITE_URL = "https://analogmanx1.github.io/tenpu-watch/"   # 公開URL(RSSの中のリンクは絶対URLが要るので使う)
 FEED_DAYS = 30   # RSS(watch/feed.xml)に載せる日数。直近◯日分(中身が空の日は数えない)
@@ -2639,11 +2640,17 @@ def render_oyaku(tools: list[dict]) -> str:
 
 
 def render_oyaku_sheet(it: dict) -> str:
-    """お役立ちの「1枚の表」のページ。表の画像を大きく1枚出し、押すと画像だけが開く(スマホは指で広げて拡大できる)"""
-    img = f'img/{esc(it["image"])}'
+    """お役立ちの「1枚の表」のページ。表の画像を大きく1枚出し、押すと画像だけが開く(スマホは指で広げて拡大できる)。
+    image のかわりに html(site/sheets/ のファイル名)を書くと、画像ではなく「動く表」としてその中身をそのまま入れる(2026-12-25 追加)"""
     src = it.get("source") or {}
     ref = (f'<p class="small">🔗 参考: <a href="{esc(src["url"])}" target="_blank" rel="noopener">{esc(src["label"])} ↗</a>'
            f'{("<br>" + esc(it["note"])) if it.get("note") else ""}</p>') if src.get("url") else ""
+    if it.get("html"):
+        body = (SHEETS_DIR / it["html"]).read_text(encoding="utf-8")
+        return f"""<h1>{esc(it.get("emoji") or "📋")} {esc(it["title"])}</h1>
+<p class="small">{esc(it.get("lead") or "")}</p>
+{body}{ref}"""
+    img = f'img/{esc(it["image"])}'
     return f"""<h1>{esc(it.get("emoji") or "📋")} {esc(it["title"])}</h1>
 <p class="small">{esc(it.get("lead") or "")}</p>
 <p class="sheetbar"><a class="btn" href="{img}" target="_blank" rel="noopener">🔍 大きく見る</a> <a class="btn" href="{img}" download="{esc(it["title"])}{Path(it["image"]).suffix}">⬇ 画像を保存</a></p>
