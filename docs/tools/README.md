@@ -29,6 +29,10 @@
   テープ2mgは錠との対応の記載が添付文書・メーカーQ&Aに無いので表に入れず注記(2026-11-26 追加・アナログマンさんの選択)。改訂で中身が変わったら手で直す
 - `rid.html` 乳汁移行率(RID)計算。「その他」の中。RID(%)＝母乳中の平均濃度×哺乳量(既定150 mL/kg/日)÷(母の1日量÷母の体重)×100。
   濃度は直接入れるか、血中濃度×M/P比から。目安の区分(2・5・10%)は Spigset 2025(Basic Clin Pharmacol Toxicol 137:e70116)。セチリジンの実測(平均16.8μg/L→2.5μg/kg/日)と一致を確認。2026-12-16 追加
+- `kurukuru.html` くるくるドット絵メーカー(お役立ちツールボックスの中)。入れ方は2つ: ①4枚の絵(上・横・前・後ろ)→立体にして回す(車や家など「物」向き) ②くるっと回る動画→1周ぶん72コマをそのままドット絵にする(キャラ向き。顔や柄がつぶれない)。
+  計算は `kurukuru.js`、GIF・MP4の書き出しは `lineboil.js` と共通(`gif` の5つ目の数字=何倍に広げるか)。見本は `kurukuru_car.png`・`kurukuru_kid.png`(左から 上・横・前・後ろ。向きの決まり: 上=前が下/横=前が左)。
+  調整の数字: 1周のコマ数 `TURNS`・初めのドットの高さ `DOTS`・保存の大きさ `SIZES`(どれも `kurukuru.html`)、4枚の絵の高さ `AUTO`(`kurukuru.js`)。
+  立体の作り方は danielwh2/ply2d(MIT License, Daniel White)をもとに書き直したもの。ライセンス文 `kurukuru_LICENSE_ply2d.txt` は消さない。検査は `node --test tests/kurukuru-smoke.cjs`。2026-12-25 追加
 - `lineboil.html` ラインボイルメーカー(お役立ちツールボックスの中)。1枚の絵の線をゆらして動画・GIF・動くPNG・ZIP・横ならびの1枚で保存する。計算と書き出しは `lineboil.js`(外部ライブラリなし)、最初に出る見本は `lineboil_sample.jpg`。
   ゆれ方の見本6つの数字は `lineboil.html` の `BASE` と `PRESETS`(ここが100%)。考え方と機能は みどりさんの「LINE BOIL STUDIO」を参考にし、プログラムと画面は新しく書いた。検査は `node --test tests/lineboil-smoke.cjs`。2026-12-23 追加
 - `days.html` 日数計算(薬はいつまで?)。①開始日+日数→最後に飲む日・次の薬が必要な日 ②日付A〜日付B→何日分。

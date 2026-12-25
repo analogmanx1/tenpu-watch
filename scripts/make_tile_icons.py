@@ -115,6 +115,25 @@ ICONS: dict[str, list[str]] = {
         "..........kk....",
         "................",
     ],
+    # くるくるドット絵メーカー: 水色と青の箱(立体)+下をぐるっと回るオレンジの矢印。docs/tools/kurukuru.html
+    "kurukuru": [
+        "................",
+        ".......kk.......",
+        ".....kkcckk.....",
+        "...kkcccccckk...",
+        "..kcccccccccck..",
+        "..kkkcccccckkk..",
+        "..kbbkkcckkuuk..",
+        "..kbbbbkkuuuuk..",
+        "..kbbbbbkuuuuk..",
+        "..kkbbbbkuuukk..",
+        "oo..kkbbkukk..oo",
+        "oo....kkkk....oo",
+        ".oo.....o....oo.",
+        "..oo...oo..ooo..",
+        "......oooooo....",
+        ".......oo.......",
+    ],
     # ラインボイルメーカー: 白い絵に、プルプルゆれる線が3本(赤・青・黒)。docs/tools/lineboil.html
     "lineboil": [
         "................",

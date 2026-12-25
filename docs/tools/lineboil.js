@@ -240,13 +240,15 @@
   }
   // コマの時間(1/100秒)。8fps=12.5 のような半端は、12・13・… と散らして全体の長さを合わせる
   const delays = (n, fps) => Array.from({ length: n }, (_, i) => Math.max(2, Math.round((i + 1) * 100 / fps) - Math.round(i * 100 / fps)));
-  function gif(frames, w, h, fps) {
+  // scale = 書くときに何倍に広げるか(ドット絵用。小さいコマのまま渡せる)
+  function gif(frames, w, h, fps, scale = 1) {
+    const grow = id => { if (scale === 1) return id; const W = w * scale, o = new Uint8Array(W * h * scale); for (let y = 0; y < h; y++) { const at = y * scale * W; for (let x = 0; x < w; x++) o.fill(id[y * w + x], at + x * scale, at + (x + 1) * scale); for (let k = 1; k < scale; k++) o.copyWithin(at + k * W, at, at + W); } return o; };
     const n = w * h; let trans = false;
     for (const f of frames) { for (let p = 3; p < f.length; p += 4) if (f[p] < 128) { trans = true; break; } if (trans) break; }
     const pal = palette(frames, 255), T = pal.length;   // 最後の1つは「透明」用。不透明の絵でも「前のコマと同じ点」を省くのに使う(軽くなる)
     let bits = 2; while ((1 << bits) < T + 1) bits++;
     const lut = new Int16Array(262144).fill(-1), B = Bytes(), dl = delays(frames.length, fps);
-    B.str('GIF89a'); B.le16(w); B.le16(h); B.u8(0xF0 | (bits - 1)); B.u8(0); B.u8(0);
+    B.str('GIF89a'); B.le16(w * scale); B.le16(h * scale); B.u8(0xF0 | (bits - 1)); B.u8(0); B.u8(0);
     for (let i = 0; i < 1 << bits; i++) { const c = pal[i] || [0, 0, 0]; B.u8(c[0]); B.u8(c[1]); B.u8(c[2]); }
     B.u8(0x21); B.u8(0xFF); B.u8(11); B.str('NETSCAPE2.0'); B.u8(3); B.u8(1); B.le16(0); B.u8(0);
     let prev = null;
@@ -262,8 +264,8 @@
       if (!trans && prev) { send = new Uint8Array(n); for (let i = 0; i < n; i++) send[i] = id[i] === prev[i] ? T : id[i]; }
       prev = id;
       B.u8(0x21); B.u8(0xF9); B.u8(4); B.u8((trans ? 2 : 1) << 2 | 1); B.le16(dl[fi]); B.u8(T); B.u8(0);
-      B.u8(0x2C); B.le16(0); B.le16(0); B.le16(w); B.le16(h); B.u8(0);
-      lzw(send, bits, B);
+      B.u8(0x2C); B.le16(0); B.le16(0); B.le16(w * scale); B.le16(h * scale); B.u8(0);
+      lzw(grow(send), bits, B);
     });
     B.u8(0x3B);
     return B.done();
