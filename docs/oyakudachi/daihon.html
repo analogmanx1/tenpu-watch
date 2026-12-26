@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>伸びる台本の構成12選</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="添付文書更新情報(RSS)" href="../watch/feed.xml">
+<meta name="theme-color" content="#2a62b8">
+<meta name="apple-mobile-web-app-title" content="ファーマビット">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">🏠 ファーマビット</a>
+  <nav class="topnav">
+    <details class="menu"><summary>💊 薬剤師<span class="mlong">ツールボックス</span> ▾</summary><div class="dd">
+      <a class="head" href="../toolbox/index.html">💊 薬剤師ツールボックス トップ</a>
+      <a class="head" href="../watch/index.html">📄 添付文書更新情報</a>
+      <a class="sub" href="../watch/archive.html">バックナンバー</a>
+      <a class="sub" href="../watch/search.html">検索</a>
+      <a class="head" href="../tenpu/index.html">📕 添付文書検索</a>
+      <a class="head" href="../if/index.html">📘 インタビューフォーム検索</a>
+      <a class="head" href="../shikibetsu/index.html">🔎 識別コード検索</a>
+      <a class="head" href="../fukusayo/index.html">📊 副作用検索</a>
+      <a class="head" href="../yakuri/index.html">🧬 薬理作用検索</a>
+      <a class="head" href="../touseki/index.html">🩸 透析投薬ガイドライン検索</a>
+      <a class="head" href="../shujutsu/index.html">🏥 術前休薬・禁忌チェック</a>
+      <a class="head" href="../zouei/index.html">💉 造影剤チェック(休薬・併用注意)</a>
+      <span class="head">🧮 ツール</span>
+      <a class="sub" href="../tools/accumulation.html">蓄積率（蓄積係数）計算</a><a class="sub" href="../tools/days.html">日数計算（薬はいつまで？）</a><a class="sub" href="../tools/dialysis.html">血液透析による薬物除去率</a><a class="sub" href="../tools/gamma.html">ガンマ計算（γ計算）</a>
+      <a class="head" href="../juutoku/index.html">🚨 重篤副作用マニュアル</a>
+      <a class="head" href="../kyokyu/index.html">📦 供給状況検索</a>
+      <a class="head" href="../heiyo/index.html">🚫 併用禁忌チェック</a>
+      <a class="head" href="../sonota/index.html">🗂️ その他</a>
+    </div></details>
+    <details class="menu"><summary>🧰 お役立ち<span class="mlong">ツールボックス</span> ▾</summary><div class="dd">
+      <a class="head" href="../oyakudachi/index.html">🧰 お役立ちツールボックス トップ</a>
+      <a class="sub" href="../oyakudachi/camera.html">🎬 カメラアングル20選</a><a class="sub" href="../oyakudachi/motion.html">🖱️ ホームページの動き16選</a><a class="sub" href="../oyakudachi/okuyuki.html">🧊 絵に奥行きを付ける言葉9選</a><a class="sub" href="../oyakudachi/ugoki.html">🎥 伸びるカメラの動き12選</a><a class="sub" href="../oyakudachi/telop.html">💬 伸びるテロップの動き12選</a><a class="sub" href="../oyakudachi/daihon.html">📱 伸びる台本の構成12選</a><a class="sub" href="../tools/kurukuru.html">🧊 くるくるドット絵メーカー</a><a class="sub" href="../tools/lineboil.html">〰️ ラインボイルメーカー</a>
+    </div></details>
+  </nav>
+  <div class="backbar">
+    <a class="bk" id="goback" href="../oyakudachi/index.html"><span aria-hidden="true">←</span> ひとつもどる</a>
+    <a class="bk" id="gopanel" href="../oyakudachi/index.html"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg> パネル一覧</a>
+  </div>
+</header>
+<div class="wrap">
+
+<main class="main">
+<h1>📱 伸びる台本の構成12選</h1>
+<p class="small">ショート動画の台本を書くとき、「どの順番で話すか」を選ぶための型の一覧です。セリフを押すと、その場面に切り替わります。</p>
+<!-- 伸びる台本の構成12選(動く「1枚の表」)。build_site.py の render_oyaku_sheet が、この中身をそのままページに入れる。
+     ・大きさは全部 em。もとの文字の大きさは .dh-board の font-size の1か所(PC=1.6cqw / スマホ=3.4cqw。初回=100%)
+     ・文字の直しは下の <li> だけ。data-t=スマホの画面に出る短い字(| で改行) / data-p=絵(docs/oyakudachi/img/daihon_<名前>.jpg) /
+       data-m=絵のすみの印(無くてもよい)。中の文=セリフ。スマホの画面は、この <li> から <script> が組み立てる
+     ・切り替わる速さは、カードの data-ms(ミリ秒)。書かなければ <script> の MS
+     ・絵の daihon_*.jpg はカメラアングル20選の絵(camera_pics.jpg)を正方形に切り出したもの -->
+<style>
+.dh{max-width:var(--sheet);container-type:inline-size}
+.dh-board{--ink:#4a3228;--sub:#6e584c;--blue:#2a62b8;--sky:#cee6f6;--skyl:#7daad6;--ln:#e2d6c4;--paper:#fff9ee;--or:#c8501e;
+  font-size:1.6cqw;color:var(--ink);background:var(--paper);border:1px solid var(--ln);border-radius:.8em;overflow:hidden;line-height:1.45;overflow-wrap:normal}
+.dh-board *{box-sizing:border-box}
+.dh-head{position:relative;background:var(--sky);border-bottom:.3em solid var(--skyl);padding:1.5em 14em 1.3em 1.8em}
+.dh-head b{display:block;color:var(--blue);font-size:1.25em}
+.dh-head strong{display:block;font-size:3.3em;line-height:1.25}
+.dh-head span{font-size:1.1em}
+.dh-head img{position:absolute;right:2.2em;bottom:0;height:92%;width:auto}
+.dh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;padding:1.4em}
+.dh-c{background:#fff;border:.13em solid var(--ln);border-radius:.9em;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.dh-s{display:flex;gap:.45em;align-items:center;padding:.7em .5em .7em .7em;background:#eef5fb;border-bottom:.1em solid var(--ln);flex:1}
+.dh-t{padding:.5em .8em .75em}
+.dh-n{font-weight:700;font-size:1.25em;white-space:nowrap}.dh-n i{font-style:normal;color:var(--blue);font-size:.8em;margin-right:.4em}
+.dh-t p{margin:.05em 0 0;font-size:.9em;line-height:1.5;word-break:auto-phrase}
+.dh-foot{text-align:center;color:var(--sub);padding:0 1em 1.3em;font-size:.95em}
+/* 話す順番(①→②→③)。押すとその場面になる */
+.dh-l{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:.85em}
+.dh-l li{position:relative;margin:0;padding:.3em .5em .35em;border-radius:.5em;border:.12em solid transparent;cursor:pointer;font-size:.92em;line-height:1.4;word-break:auto-phrase;transition:background .2s,border-color .2s}
+.dh-l li b{display:block;font-size:.85em;color:var(--sub);line-height:1.35}
+.dh-l li+li::before{content:"";position:absolute;left:1em;top:-.72em;border:.34em solid transparent;border-top:.42em solid var(--skyl);border-bottom:0}
+.dh-l li.on{background:#fff;border-color:var(--blue)}.dh-l li.on b{color:var(--blue)}
+.dh-l li:focus-visible{outline:.15em solid var(--blue);outline-offset:.1em}
+/* スマホの画面(絵+短い字) */
+.dh-ph{position:relative;flex:0 0 8.2em;width:8.2em;height:13em;border:.24em solid var(--ink);border-radius:1em;background:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none}
+.dh-in{position:absolute;inset:0;border-radius:.75em;overflow:hidden;background:var(--blue)}
+.dh-v{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden;z-index:0}
+.dh-v.was{visibility:visible;z-index:1}.dh-v.on{visibility:visible;z-index:2}
+.dh-v img{display:block;width:100%;height:auto;aspect-ratio:1;max-width:none;border:0;border-radius:0}
+.dh-v div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:1.42em;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+.dh-v:nth-child(2) div{background:#6b4636}.dh-v:nth-child(3) div{background:var(--or)}
+.dh-v em{position:absolute;right:.12em;top:3.1em;font-style:normal;font-size:1.7em;line-height:1;filter:drop-shadow(0 0 .08em #fff) drop-shadow(0 0 .08em #fff)}
+.dh-pg{position:absolute;left:.4em;right:.4em;top:.4em;display:flex;gap:.22em;z-index:3}
+.dh-pg i{flex:1;height:.24em;border-radius:1em;background:rgba(74,50,40,.35);overflow:hidden}.dh-pg i::after{content:"";display:block;height:100%;background:#fff;width:0}
+.dh-pg i.done::after,.dh-pg i.on::after{width:100%}
+.dh.play .dh-v.on{animation:dh-up .32s cubic-bezier(.2,.8,.3,1)}
+.dh.play .dh-c[data-fx=side] .dh-v.on{animation-name:dh-side}
+.dh.play .dh-c[data-fx=zoom] .dh-v.on{animation-name:dh-zoom}
+.dh.play .dh-v.on div span{animation:dh-pop .38s .12s cubic-bezier(.2,1.6,.5,1) both}
+.dh.play .dh-pg i.on::after{animation:dh-bar var(--ms) linear}
+@keyframes dh-up{from{transform:translateY(100%)}}
+@keyframes dh-side{from{transform:translateX(100%)}}
+@keyframes dh-zoom{from{transform:scale(1.35);opacity:0}}
+@keyframes dh-pop{from{transform:scale(1.5);opacity:0}}
+@keyframes dh-bar{from{width:0}}
+@container (max-width:640px){
+  .dh-board{font-size:3.4cqw}.dh-grid{grid-template-columns:repeat(2,1fr);gap:.7em;padding:.8em}
+  .dh-head{padding:1em 6.6em .9em 1em}.dh-head b{font-size:.95em}.dh-head strong{font-size:1.75em}.dh-head span{font-size:.9em}.dh-head img{right:.5em;height:88%}
+  .dh-s{flex-direction:column;padding:.7em .5em;gap:.6em}.dh-l{width:100%;flex:1 1 auto;gap:.7em}.dh-l li{padding:.2em .4em .25em;font-size:1.08em}.dh-t{min-height:6.1em}.dh-t p{font-size:1.02em}.dh-l li+li::before{top:-.62em}
+  .dh-ph{flex:0 0 13em}.dh-n{font-size:1.12em}
+}
+</style>
+<p class="sheetbar"><button type="button" class="btn" id="dhPlay" aria-pressed="false">⏸ 動きを止める</button></p>
+<div class="dh" id="dh"><div class="dh-board">
+<div class="dh-head"><b>ショート動画の台本を書くときの見本帳</b><strong>伸びる台本の構成 12選</strong><span>何を話すかの次は、「どの順番で話すか」を選ぶ</span><img src="img/nameless.png" alt="ネームレス"></div>
+<div class="dh-grid">
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="talk" data-t="捨てるのが|先!"><b>結論</b>片づけは、まず捨てる物から</li>
+<li data-p="clip" data-t="置き場所に|迷わない"><b>理由</b>しまう場所に迷わないから</li>
+<li data-p="talk" data-t="だから|捨てる!"><b>結論</b>だから、捨てる物が先なんです</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>01</i>結論サンド</div><p>言いたいことで始めて、同じことで終わる</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="back" data-m="💦" data-t="3日で|挫折"><b>失敗</b>片づけ、3日で挫折しました</li>
+<li data-p="bust" data-m="💡" data-t="一気に|やりすぎ"><b>気づき</b>一気にやろうとしてたんです</li>
+<li data-p="talk" data-t="1日|1か所"><b>やり方</b>今は、1日1か所だけ</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>02</i>失敗スタート</div><p>うまくいかなかった話から始める</p></div></div>
+
+<div class="dh-c" data-fx="side"><div class="dh-s"><ol class="dh-l">
+<li data-p="wave" data-m="💦" data-t="開かない|引き出し"><b>前</b>引き出しが開かない机でした</li>
+<li data-p="full" data-m="✨" data-t="1秒で|ハサミ!"><b>後</b>今は、1秒でハサミが出ます</li>
+<li data-p="clip" data-t="仕切った|だけ"><b>手順</b>変えたのは、仕切りだけ</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>03</i>ビフォーアフター</div><p>変わった姿を先に見せて、やり方はあと</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="high" data-t="3位|空き箱"><b>3位</b>手放してよかった物、3位は空き箱</li>
+<li data-p="look" data-t="2位|着ない服"><b>2位</b>2位は、着ない服</li>
+<li data-p="close" data-m="👑" data-t="1位は|本棚!"><b>1位</b>そして1位は…本棚です!</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>04</i>カウントダウン</div><p>順位は下から。1位は最後の楽しみに</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="low" data-m="❌" data-t="箱を先に|買わないで"><b>NG</b>収納ケース、先に買わないで</li>
+<li data-p="clip" data-t="物が|増えるだけ"><b>理由</b>しまう物が増えるだけです</li>
+<li data-p="talk" data-m="⭕" data-t="まず1袋|捨てる"><b>代わり</b>まず1袋、捨ててみて</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>05</i>それやめて</div><p>止めるだけで終わらず、代わりも教える</p></div></div>
+
+<div class="dh-c" data-fx="zoom"><div class="dh-s"><ol class="dh-l">
+<li data-p="bust" data-m="💭" data-t="続く気|しない"><b>予想</b>1日1個捨てる? 続く気がしない</li>
+<li data-p="feet" data-t="30日|やってみた"><b>検証</b>でも30日、やってみました</li>
+<li data-p="close" data-m="🎉" data-t="床が|見えた!"><b>結果</b>30日目…床が見えた!</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>06</i>やってみた</div><p>予想してから試す。結果は最後まで内緒</p></div></div>
+
+<div class="dh-c" data-ms="1300"><div class="dh-s"><ol class="dh-l">
+<li data-p="look" data-m="❓" data-t="どこから|やる?"><b>質問</b>どこから片づける?</li>
+<li data-p="close" data-m="❗" data-t="玄関!"><b>即答</b>玄関!</li>
+<li data-p="bust" data-m="❓" data-t="何分|やる?"><b>次へ</b>じゃあ、何分やる?</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>07</i>一問一答</div><p>聞かれたら一言で返して、すぐ次の質問へ</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="high" data-m="📖" data-t="つい漫画|読んじゃう"><b>共感</b>片づけ中に、漫画を読んじゃう</li>
+<li data-p="look" data-m="💡" data-t="手に取る|から"><b>原因</b>手に取ると、読みたくなるから</li>
+<li data-p="talk" data-m="⭕" data-t="箱ごと|動かす"><b>解決</b>だから、箱ごと動かせばOK</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>08</i>あるある</div><p>「わかる!」をもらってから、理由を話す</p></div></div>
+
+<div class="dh-c" data-fx="side"><div class="dh-s"><ol class="dh-l">
+<li data-p="bust" data-t="A|毎日5分"><b>A</b>Aは、毎日5分だけ</li>
+<li data-p="clip" data-t="B|週末1時間"><b>B</b>Bは、週末にまとめて1時間</li>
+<li data-p="close" data-m="👑" data-t="続くのは|A!"><b>答え</b>長く続いたのは…Aでした!</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>09</i>くらべる</div><p>2つを並べて、答えは最後まで待たせる</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="talk" data-t="今から|片づけます"><b>宣言</b>今から、この棚を片づけます</li>
+<li data-p="back" data-m="💦" data-t="あと|1段…"><b>途中</b>あと1段…</li>
+<li data-p="full" data-m="✨" data-t="できた!"><b>完成</b>できた! 全部1列に並びました</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>10</i>実況する</div><p>やることを言ったら、すぐ始めて見せる</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="clip" data-t="片づく|コツ3つ"><b>予告</b>片づくコツは、3つあります</li>
+<li data-p="look" data-t="①出す|②分ける"><b>1・2</b>1つ目は出す、2つ目は分ける</li>
+<li data-p="close" data-m="⭐" data-t="③戻す|場所!"><b>本命</b>大事なのは3つ目、戻す場所です</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>11</i>3つある</div><p>数を約束して、いちばん大事なのは3つ目</p></div></div>
+
+<div class="dh-c"><div class="dh-s"><ol class="dh-l">
+<li data-p="wave" data-t="だから|散らかる"><b>冒頭</b>だから、また散らかるんです</li>
+<li data-p="back" data-t="戻す場所が|ない"><b>本編</b>戻す場所が決まっていないと</li>
+<li data-p="feet" data-m="🔁" data-t="つい|床に…"><b>冒頭へ</b>つい、床に置いちゃう</li></ol></div>
+<div class="dh-t"><div class="dh-n"><i>12</i>無限ループ</div><p>終わりの言葉が、始まりの言葉につながる</p></div></div>
+
+</div>
+<div class="dh-foot">セリフは全部「部屋の片づけ」で作った見本です。自分のネタに入れかえて使えます</div>
+</div></div>
+<script>
+(function(){
+var MS=1900;                         // 1つの場面を見せる時間(ミリ秒)。カードごとに変えるときは data-ms
+var HOLD=5000;                       // 自分で押したあと、自動の動きに戻るまでの時間(ミリ秒)
+var root=document.getElementById('dh');
+var playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;   // 「動きを減らす」設定の人には、止めた状態で出す
+var $=function(el,q){return [].slice.call(el.querySelectorAll(q))};
+var cards=$(root,'.dh-c').map(function(c,n){
+  var li=$(c,'.dh-l li'),ph=document.createElement('div'),o={c:c,i:0,next:0,see:false,ms:+c.dataset.ms||MS};
+  ph.className='dh-ph';ph.setAttribute('aria-hidden','true');ph.style.setProperty('--ms',o.ms+'ms');
+  ph.innerHTML='<div class="dh-in">'+li.map(function(x){
+    return '<div class="dh-v"><img src="img/daihon_'+x.dataset.p+'.jpg" alt="">'+(x.dataset.m?'<em>'+x.dataset.m+'</em>':'')+
+      '<div>'+x.dataset.t.split('|').map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'}).join('')+
+    '<div class="dh-pg">'+li.map(function(){return '<i></i>'}).join('')+'</div></div>';
+  c.querySelector('.dh-s').insertBefore(ph,c.querySelector('.dh-l'));
+  var vs=$(ph,'.dh-v'),pg=$(ph,'.dh-pg i');
+  o.show=function(i){
+    var old=o.i;o.i=i;
+    vs.forEach(function(v,k){v.classList.toggle('was',k===old&&k!==i);v.classList.toggle('on',k===i)});
+    li.forEach(function(x,k){x.classList.toggle('on',k===i);x.setAttribute('aria-pressed',String(k===i))});
+    pg.forEach(function(x,k){x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});
+  };
+  function pick(i){o.show(i);o.next=performance.now()+HOLD}
+  li.forEach(function(x,i){x.tabIndex=0;x.setAttribute('role','button');x.onclick=function(){pick(i)};
+    x.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}}});
+  ph.onclick=function(){pick((o.i+1)%li.length)};
+  o.n=li.length;o.first=n%3*450+Math.floor(n/3)*200;       // となりのコマと、切り替わる時をずらす
+  o.show(0);return o;
+});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){cards.forEach(function(o){if(o.c===e.target)o.see=e.isIntersecting})})});cards.forEach(function(o){io.observe(o.c)})}
+else cards.forEach(function(o){o.see=true});
+setInterval(function(){                                     // 画面に見えているコマだけ、順番に進める
+  if(!playing||document.hidden)return;var t=performance.now();
+  cards.forEach(function(o){
+    if(!o.see)return;
+    if(!o.next){o.next=t+o.ms+o.first;return}
+    if(t<o.next)return;
+    o.show((o.i+1)%o.n);o.next=t+o.ms;
+  });
+},50);
+var b=document.getElementById('dhPlay');
+function lab(){b.textContent=playing?'⏸ 動きを止める':'▶ 動かす';b.setAttribute('aria-pressed',String(!playing));root.classList.toggle('play',playing)}
+b.onclick=function(){playing=!playing;if(playing)cards.forEach(function(o){o.next=0});lab()};lab();
+})();
+</script>
+<p class="small">🔗 参考: <a href="https://x.com/keito_fukugyo/status/2136459956660695450" target="_blank" rel="noopener">にゃんぷとさんのX投稿 ↗</a><br>12種類の選び方と3段の流れはこの投稿を参考にし、セリフ・説明文・動く見本は新しく作りました。</p>
+<footer class="foot">
+  <p class="disc">⚠ ご利用にあたって: ファーマビット(このサイト)の情報は参考です。正確さ・最新さは保証できません。ご自身の判断と責任でお使いください。このサイトを使ったことで生じた損害・不利益について、運営者は一切の責任を負いません。</p>
+  <p>個人運営の非公式サイトです。</p>
+</footer>
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

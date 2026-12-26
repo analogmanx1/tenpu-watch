@@ -1,0 +1,218 @@
+<!-- 伸びるカメラの動き12選(動く「1枚の表」)。build_site.py の render_oyaku_sheet が、この中身をそのままページに入れる。
+     大きさは全部 em。もとの文字の大きさは .ug-board の font-size の1か所(PC=1.6cqw / スマホ=3.4cqw。初回=100%)。
+     スマホの画面の中は絵を並べたものではなく、小さな部屋をプログラムで描いて、カメラのほうを動かしている。
+     動きの速さ・近づく距離などの数字は、下の <script> の D(12個の動き)の1か所。
+     ネームレスの部品 ugoki_parts.webp は scripts/make_ugoki_parts.py で作る(場所の数字は P) -->
+<style>
+.ug{max-width:var(--sheet);container-type:inline-size}
+.ug-board{--ink:#4a3228;--sub:#6e584c;--blue:#2a62b8;--sky:#cee6f6;--skyl:#7daad6;--ln:#e2d6c4;--paper:#fff9ee;
+  font-size:1.6cqw;color:var(--ink);background:var(--paper);border:1px solid var(--ln);border-radius:.8em;line-height:1.45;overflow-wrap:normal}
+.ug-head{position:relative;border-radius:.7em .7em 0 0;background:var(--sky);border-bottom:.3em solid var(--skyl);padding:1.5em 14em 1.3em 1.8em}
+.ug-head b{display:block;color:var(--blue);font-size:1.25em}
+.ug-head strong{display:block;font-size:3.3em;line-height:1.25}
+.ug-head span{font-size:1.1em}
+.ug-head img{position:absolute;right:2.2em;bottom:0;height:92%;width:auto}
+.ug-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;padding:1.4em}
+.ug-c{background:#fff;border:.13em solid var(--ln);border-radius:.9em;min-width:0}
+.ug-s{position:relative;height:15em;margin:.5em .5em 0;border-radius:.6em;background:#eef5fb;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ug-s canvas{position:absolute;left:50%;top:.6em;width:9em;height:13.8em;margin-left:-4.5em;box-sizing:border-box;border:.3em solid var(--ink);border-radius:1.2em;background:#dfe9f2}
+.ug-g,.ug-e{position:absolute;font-weight:700;white-space:nowrap;pointer-events:none;line-height:1.3}
+.ug-g{left:.3em;top:1em;padding:.2em .45em;border-radius:2em;background:var(--sky);color:#1f4d92;font-size:.8em}
+.ug-e{right:.2em;top:7em;padding:.25em .35em;border-radius:.5em;background:#ffe9a8;color:#7a4300;font-size:.9em;opacity:0;transform:scale(.4);transition:opacity .15s,transform .25s cubic-bezier(.2,1.7,.5,1)}
+.ug-e.on{opacity:1;transform:none}
+.ug-t{padding:.55em .85em .8em}
+.ug-n{font-weight:700;font-size:1.35em;white-space:nowrap}.ug-n i{font-style:normal;color:var(--blue);font-size:.8em;margin-right:.4em}
+.ug-t p{margin:.1em 0 0;font-size:1em;line-height:1.5}.ug-t p span{display:inline-block}   /* 折り返すときは「、」の所で */
+.ug-foot{text-align:center;color:var(--sub);padding:0 1em 1.3em;font-size:.95em}
+@container (max-width:640px){
+  .ug-board{font-size:3.4cqw}.ug-grid{grid-template-columns:repeat(2,1fr);gap:.7em;padding:.8em}
+  .ug-head{padding:1em 6.6em .9em 1em}.ug-head b{font-size:.9em}.ug-head strong{font-size:1.6em}.ug-head span{font-size:.88em}.ug-head img{right:.5em;height:84%}
+  .ug-s{height:12.6em;margin:.4em .4em 0}.ug-s canvas{top:.5em;width:7.5em;height:11.6em;margin-left:-3.75em;border-width:.26em;border-radius:1em}
+  .ug-g{left:.25em;top:.35em;font-size:.76em;padding:.15em .5em;z-index:1;border:.1em solid #fff}.ug-e{right:.2em;top:auto;bottom:.5em;font-size:.86em;z-index:1}
+  .ug-t{padding:.45em .6em .65em}.ug-n{font-size:1.15em}.ug-t p{font-size:.92em}
+}
+</style>
+<p class="sheetbar"><button type="button" class="btn" id="ugPlay" aria-pressed="false">⏸ 動きを止める</button></p>
+<div class="ug"><div class="ug-board">
+<div class="ug-head"><b>スマホ1台で撮れる、ショート動画の見本帳</b><strong>伸びるカメラの動き 12選</strong><span>撮る前に「カメラをどう動かすか」を1つ決める</span><img src="img/nameless.png" alt="ネームレス"></div>
+<div class="ug-grid" id="ugGrid"></div>
+<div class="ug-foot">見本は、横になぞると自分でカメラを動かせます</div>
+</div></div>
+<script>
+(function(){
+var HOLD=2500;                                    // 自分で動かしたあと、自動に戻るまで(ミリ秒)
+var LENS=1.1;                                     // レンズ(大きいほど望遠)
+// 部品の [左,上,幅,高さ, 立ち位置から見た左, 上](make_ugoki_parts.py が出す数字)。身長944ドット=世界の長さ1
+var P={"fbody":[0,0,365,688,-190,-942],"flegL":[0,692,126,288,-129,-285],"flegR":[130,692,127,288,3,-285],"farmL":[1123,0,140,167,-225,-436],"farmR":[1123,171,142,167,80,-436],"bbody":[369,0,352,689,-175,-943],"blegL":[369,693,120,287,-121,-285],"blegR":[493,693,120,287,1,-285],"barmL":[1123,342,142,167,-223,-436],"barmR":[1123,513,140,167,81,-436],"fslvL":[1123,684,69,81,-141,-467],"fslvR":[1123,769,72,81,66,-467],"side":[725,0,394,943,-232,-941]};
+var U=944, PIV={f:[-112,-410,106,-410],b:[-108,-410,107,-410]};   // ひじの場所
+var PI=Math.PI, TAU=PI*2, sin=Math.sin, cos=Math.cos, abs=Math.abs, min=Math.min, max=Math.max;
+function cl(x){return max(0,min(1,x))}
+function io(x){x=cl(x);return x*x*(3-2*x)}        // ゆっくり始まって、ゆっくり止まる
+function out(x){return 1-Math.pow(1-cl(x),4)}     // 一気に動いて、ピタッと止まる
+function mix(a,b,k){return a+(b-a)*k}
+
+/* ---- 小さな3Dの部屋を描く道具 ---- */
+var g,W,H,cam,cy_,sy_,cp_,sp_;
+function look(x,y,z,yaw,pitch){cam={x:x,y:y,z:z,yaw:yaw||0};cy_=cos(yaw||0);sy_=sin(yaw||0);cp_=cos(pitch||0);sp_=sin(pitch||0)}
+function eye(p){var x=p[0]-cam.x,y=p[1]-cam.y,z=p[2]-cam.z,w=x*sy_-z*cy_;return [x*cy_+z*sy_,y*cp_-w*sp_,w*cp_+y*sp_]}   // カメラから見た [右,上,奥]
+function scr(e){var k=LENS*H/e[2];return [W/2+e[0]*k,H/2-e[1]*k,k]}
+var NEAR=.06;
+function path(ps){                                // カメラの後ろに回った所は切り落とす
+  var a=ps.map(eye),o=[],i,p,q,t;
+  for(i=0;i<a.length;i++){p=a[i];q=a[(i+1)%a.length];if(p[2]>NEAR)o.push(p);if((p[2]>NEAR)!==(q[2]>NEAR)){t=(NEAR-p[2])/(q[2]-p[2]);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,NEAR])}}
+  if(o.length<3)return false;g.beginPath();o.forEach(function(e,k){var s=scr(e);k?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});g.closePath();return true}
+function poly(ps,fill,line,lw){if(!path(ps))return;if(fill){g.fillStyle=fill;g.fill()}if(line){g.strokeStyle=line;g.lineWidth=(lw||1)*H/300;g.lineJoin='round';g.stroke()}}
+var LN='#a98f7d';
+function wall(x0,y0,x1,y1,z,f,l,lw){poly([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],f,l,lw)}      // 正面の壁に貼る四角
+function side(x,z0,y0,z1,y1,f,l,lw){poly([[x,y0,z0],[x,y0,z1],[x,y1,z1],[x,y1,z0]],f,l,lw)}      // 横の壁に貼る四角
+function flat(x0,z0,x1,z1,y,f,l,lw){poly([[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]],f,l,lw)}      // 床・天井
+function disc(x,y,z,r,f,l,lw,rz){var a=[],i;for(i=0;i<28;i++)a.push([x+r*cos(i/28*TAU),y,z+(rz||r)*sin(i/28*TAU)]);poly(a,f,l,lw)}
+function mound(x,y,z,layers,fill){                // 丸い物(皿・コップ)。輪を積んで、先にふち線・あとで色
+  layers.forEach(function(q){disc(x,y+q[0],z,q[1],'#5b3a2e','#5b3a2e',3.2,q[2])});layers.forEach(function(q){disc(x,y+q[0],z,q[1],q[3]||fill,null,0,q[2])})}
+
+/* ---- ネームレスを立たせる。v=f(正面)/b(後ろ)/side(右向き) o={aL,aR=腕の角度 lL,lR=足を上げる高さ y=跳ぶ高さ tilt=傾き sq=横のつぶれ hold=物を持つ} ---- */
+var IMG=new Image();
+function part(n,dx,dy){var p=P[n];g.drawImage(IMG,p[0],p[1],p[2],p[3],p[4]+(dx||0),p[5]+(dy||0),p[2],p[3])}
+function limb(n,px,py,a){g.save();g.translate(px,py);g.rotate(a||0);g.translate(-px,-py);part(n);g.restore()}
+function man(v,x,z,o){
+  o=o||{};var e=eye([x,0,z]);if(e[2]<NEAR)return;var s=scr(e),k=s[2]/U,j=o.y||0;
+  g.save();g.translate(s[0],s[1]);g.scale(k,k);
+  g.fillStyle='rgba(70,60,80,.2)';g.beginPath();g.ellipse(0,-4,150*(1-j),30*(1-j),0,0,TAU);g.fill();
+  if(!IMG.naturalWidth){g.restore();return}
+  g.translate(0,-j*U);g.scale((o.flip?-1:1)*(o.sq||1),1);g.rotate(o.tilt||0);
+  if(v==='side')part('side');
+  else{var q=PIV[v];part(v+'legL',0,-(o.lL||0));part(v+'legR',0,-(o.lR||0));g.translate(0,-(o.bob||0));
+    if(!o.hold){limb(v+'armL',q[0],q[1],o.aL);limb(v+'armR',q[2],q[3],o.aR)}
+    part(v+'body');
+    if(o.hold){bottle(0,-348,1);limb('farmL',q[0],q[1],o.aL);limb('farmR',q[2],q[3],o.aR);part('fslvL');part('fslvR')}}
+  g.restore()}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function ink(f,lw){g.fillStyle=f;g.fill();if(lw){g.strokeStyle='#5b3a2e';g.lineWidth=lw;g.stroke()}}
+function heart(x,y,s,f){g.beginPath();g.moveTo(x,y+s);g.bezierCurveTo(x-s*1.7,y-s*.2,x-s*.9,y-s*1.3,x,y-s*.45);g.bezierCurveTo(x+s*.9,y-s*1.3,x+s*1.7,y-s*.2,x,y+s);ink(f)}
+function bottle(x,y,k){                           // 持っている物(ハートの小びん)。x,y=まん中
+  g.save();g.translate(x,y);g.scale(k,k);g.lineJoin='round';rr(-48,-62,96,140,22);ink('#ffd9a0',7);g.fillStyle='#f6a95b';rr(-41,-8,82,79,16);g.fill();
+  rr(-41,-20,82,62,5);ink('#fffdf8',4);heart(0,10,19,'#e2596a');rr(-34,-98,68,38,8);ink('#6fa3d8',7);g.fillStyle='rgba(255,255,255,.65)';rr(-36,-50,10,22,5);g.fill();g.restore()}
+
+/* ---- 場面 ---- */
+function sky(t,b){var q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,t);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,W,H)}
+function hall(end){                               // ろうか。1.6ごとにドアと窓がくり返す
+  var z0=cam.z+.4,z1=cam.z-9,w=.95,c=1.72,i,z,n=Math.floor(cam.z/1.6);if(end!==undefined)z1=max(z1,end);
+  sky('#fdf7ec','#dbe6ef');
+  flat(-w,z0,w,z1,c,'#fbf5ea');flat(-w,z0,w,z1,0,'#d9e5ee');side(-w,z0,0,z1,c,'#f3e4d2');side(w,z0,0,z1,c,'#efdfcc');
+  for(i=n+1;i>n-7;i--){z=i*1.6;if(z<z1)break;flat(-w,z,w,z,0,null,'#b9cbd9',1);flat(-w,z-.8,w,z-.8,0,null,'#b9cbd9',1);flat(-.3,z-.2,.3,z-.7,c,'#fffdf2','#e8d9bd',1)}
+  [-.32,.32].forEach(function(x){poly([[x,0,z0],[x,0,z1],[x+.004,0,z1]],null,'#b9cbd9',1)});
+  [-1,1].forEach(function(s){var x=w*s;side(x,z0,.36,z1,.44,'#8fb7dc','#6b95bd',1);side(x,z0,0,z1,.09,'#cdb9a5');
+    for(i=n+1;i>n-7;i--){z=i*1.6+(s>0?.8:0);if(z-1.4<z1)continue;side(x,z-.1,0,z-.62,1.12,'#b98d68','#7f5b44',1.4);side(x,z-.2,.62,z-.36,.98,'#d6ecf9','#7f5b44',1);side(x,z-.95,.62,z-1.4,1.2,'#bfe0f5','#fff',2.4)}});
+  if(z1>cam.z-9){wall(-w,0,w,c,z1,'#f7ead9',LN,1);wall(-.45,.55,.45,1.3,z1,'#bfe3f8','#fff',3);wall(-.45,.55,.45,.78,z1,'#b7d9a0');wall(-.01,.55,.01,1.3,z1,'#fff')}
+  else wall(-w,0,w,c,z1,'#fff6de')}
+function plant(x,z,k){var y=.26*k;poly([[x-.1*k,y,z],[x+.1*k,y,z],[x+.075*k,0,z],[x-.075*k,0,z]],'#d98f5c','#7f5b44',1.2);
+  [[-.17,.2],[.17,.22],[-.1,.36],[.11,.38],[0,.46]].forEach(function(l){poly([[x-.03*k,y,z],[x+l[0]*k-.07*k,y+l[1]*k*.6,z],[x+l[0]*k,y+l[1]*k,z],[x+l[0]*k+.05*k,y+l[1]*k*.55,z],[x+.03*k,y,z]],'#8cbf7a','#55804e',1.1)})}
+function shelf(x0,x1,z,y0){                       // 薬の棚
+  var cs=['#f7b7a3','#a8d0ef','#fbe3a0','#c4e0b4','#dcc6ea'],r,x,i=0,h;wall(x0,y0,x1,y0+.96,z,'#e9d3bb','#8a6650',1.6);
+  for(r=0;r<3;r++){var y=y0+.05+r*.31;for(x=x0+.05,i=r*2;x<x1-.12;x+=.115,i++){h=.13+(i*7%4)*.022;wall(x,y,x+.092,y+h,z+.01,cs[i%5],'#8a6650',.9);wall(x+.018,y+.03,x+.074,y+.065,z+.012,'#fff')}wall(x0,y-.045,x1,y,z+.01,'#b98d68','#8a6650',.9)}}
+function room(){                                  // よこ長の部屋。奥の壁は z=-1.1
+  sky('#fdf1e0','#dbe6ef');wall(-6,0,6,2.4,-1.1,'#fbead3');wall(-6,0,6,.42,-1.1,'#cfe3f2');wall(-6,.42,6,.47,-1.1,'#8fb7dc');flat(-6,3,6,-1.1,0,'#dcc9b2');
+  for(var x=-5;x<=5;x+=.5)poly([[x,0,3],[x,0,-1.1],[x+.004,0,-1.1]],null,'#c6b097',1);poly([[-6,0,-1.1],[6,0,-1.1],[6,.002,-1.1]],null,LN,1.4);
+  wall(-1.05,.72,-.3,1.4,-1.09,'#bfe3f8','#fff',4);wall(-1.05,.72,-.3,.94,-1.08,'#b7d9a0');wall(-.685,.72,-.665,1.4,-1.07,'#fff');
+  shelf(.38,1.2,-1.08,.52);shelf(-2.5,-1.4,-1.08,.52);wall(1.5,.72,2.2,1.4,-1.09,'#bfe3f8','#fff',4);wall(1.5,.72,2.2,.94,-1.08,'#b7d9a0');plant(-.95,-.85,1.1);plant(1.62,-.85,1.1)}
+function ring(){                                  // まるい広場(まわりを回る用)。壁は16枚
+  sky('#cfe8f8','#eef6e4');var i,a,b,R=3.4,h;for(i=0;i<16;i++){a=i/16*TAU;b=(i+1)/16*TAU;var q=[[R*sin(a),0,R*cos(a)],[R*sin(b),0,R*cos(b)]];
+    function up(y0,y1,u,v,f,l){var m=function(t,y){return [mix(q[0][0],q[1][0],t),y,mix(q[0][2],q[1][2],t)]};poly([m(u,y0),m(v,y0),m(v,y1),m(u,y1)],f,l,1.2)}
+    h=[1.5,1.05,1.75,1.25][i%4];up(0,h,.0,1,['#f6cfa8','#bcd9f0','#f3b9a4','#fbe6b4'][i%4],'#a98f7d');
+    for(var y=.35;y<h-.3;y+=.42){up(y,y+.24,.16,.42,'#fffdf4','#a98f7d');up(y,y+.24,.58,.84,'#fffdf4','#a98f7d')}}
+  disc(0,0,0,R,'#e4d6bd');disc(0,0,0,2.2,'#efe4cf','#cbb898',1.2);disc(0,0,0,1,'#f7efdf','#cbb898',1.2);
+  for(i=0;i<8;i++){a=i/8*TAU+.2;poly([[sin(a),0,cos(a)],[2.2*sin(a),0,2.2*cos(a)],[2.2*sin(a)+.004,0,2.2*cos(a)]],null,'#cbb898',1.1)}
+  var t=[];for(i=0;i<8;i++){a=i/8*TAU;t.push([2.75*sin(a),2.75*cos(a)])}return t}
+function quad(){                                  // 四角い部屋のまん中から見回す(振る用)。0度・180度=昼の部屋 / 90度・270度=夕方の薬の棚
+  var R=2.3,c=2.2;sky('#fdf1e0','#dcc9b2');flat(-R,R,R,-R,0,'#dcc9b2');
+  [0,1,2,3].forEach(function(n){var a=n*PI/2,s=sin(a),k=cos(a),night=n%2;function w(x0,y0,x1,y1,d,f,l,lw){function m(x,y){return [x*k+(R-d)*s,y,x*s-(R-d)*k]}poly([m(x0,y0),m(x1,y0),m(x1,y1),m(x0,y1)],f,l,lw)}
+    w(-R,0,R,c,0,night?'#f7b98a':'#e6f1f8');w(-R,0,R,.4,.005,night?'#d98f66':'#b9d6ea');
+    if(night){var cs=['#fff1d0','#a8d0ef','#fbe3a0','#c4e0b4'],r,x,i;[-1.75,.45].forEach(function(o){w(o,.4,o+1.3,1.62,.01,'#b97a55','#7f5b44',1.6);for(r=0;r<3;r++)for(x=.08,i=r;x<1.15;x+=.17,i++)w(o+x,.5+r*.38,o+x+.13,.5+r*.38+.17+(i*5%3)*.03,.02,cs[i%4],'#7f5b44',.9)})}
+    else{[-1.5,.55].forEach(function(o){w(o,.66,o+.95,1.5,.01,'#a9d9f7','#fff',4);w(o,.66,o+.95,.92,.02,'#a9d08f');w(o+.465,.66,o+.485,1.5,.03,'#fff')})}});
+}
+function table(){                                 // 食卓
+  sky('#f3e4d2','#dcc9b2');flat(-4,3,4,-3,-.75,'#e8d8c2');for(var x=-4;x<=4;x+=.4)poly([[x,-.75,3],[x,-.75,-3],[x+.004,-.75,-3]],null,'#d3bfa4',1);
+  poly([[-.62,-.05,.46],[.62,-.05,.46],[.62,0,.46],[-.62,0,.46]],'#9c6f50','#5b3a2e',1.6);flat(-.62,.46,.62,-.46,0,'#c99a72','#5b3a2e',1.6);flat(-.36,.36,.36,-.36,.002,'#8fb7dc','#5f8dba',1.2);
+  for(x=-.3;x<.33;x+=.12)flat(x,.36,x+.04,-.36,.003,'#b9d6ee');
+  function lay(n,h,r0,r1){var a=[],k;for(k=0;k<=n;k++)a.push([h*k/n,mix(r0,r1,k/n)]);return a}
+  mound(0,.005,0,lay(6,.026,.165,.215),'#fffdf8');disc(0,.033,0,.16,'#f1ece2');
+  mound(0,.034,0,[[0,.13,.082],[.006,.132,.084],[.012,.132,.084],[.018,.13,.082],[.024,.126,.079],[.03,.12,.074],[.036,.111,.067],[.042,.099,.058],[.047,.084,.047],[.051,.065,.034]],'#ffd35c');
+  var h=[],i,a;for(i=0;i<26;i++){a=i/26*TAU;h.push([.0036*16*Math.pow(sin(a),3)*.8,.09,-.0036*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))*.8])}poly(h,'#d8453f');
+  mound(.17,.005,-.32,lay(14,.085,.045,.058),'#fff');disc(.17,.091,-.32,.047,'#b9743f');
+  poly([[.245,.012,.04],[.257,.012,.04],[.257,.012,.25],[.245,.012,.25]],'#e3e8ee','#5b3a2e',1);disc(.251,.013,0,.024,'#e3e8ee','#5b3a2e',1,.038)}
+
+/* ---- 12個の動き。len=1周の秒数 still=止めておくときの秒 se=効果音の札を出す [始め,終わり]
+   p(t)=カメラの進みぐあい(0〜1。なぞると、この数字を自分で動かす) draw(p,t)=描く blur=すばやい所のぶれ [始め,終わり] ---- */
+var D=[
+ {g:'強調',n:'一気に寄る',s:'グッ',m:'顔のアップまで、ひと息で寄る',len:3,still:2,se:[.9,2.8],blur:[.88,1.2],
+  p:function(t){return out((t-.9)/.4)},draw:function(p){look(0,mix(.56,.7,p),mix(2.15,.7,p));hall(-4.5);man('f',0,0)}},
+ {g:'種明かし',n:'引いて見せる',s:'スーッ',m:'アップから下がり、周りを映す',len:4.6,still:3.6,se:[.9,4.2],
+  p:function(t){return io((t-.8)/1.7)},draw:function(p,t){look(0,mix(.68,.6,p),mix(.6,2.2,p));hall(-4.5);var w=.25*sin(t*9);man('f',-.52,-.3,{aL:1.6+w});man('f',.52,-.3,{aR:-1.6+w});man('f',0,0)}},
+ {g:'雰囲気',n:'横に流す',s:'スッ',m:'向きは変えず、横へすべらせる',len:4.8,still:2,se:[.4,4.6],
+  p:function(t){return io((t-.4)/1.8)*(1-io((t-2.7)/1.8))},draw:function(p){look(mix(-.3,.3,p),.58,1.8);room();man('f',0,0,{});var x=.055,z=.85;side(-x,z,-.5,z-.12,3,'#a97a58');side(x,z,-.5,z-.12,3,'#a97a58');wall(-x,-.5,x,3,z,'#c4936c','#5b3a2e',2)}},
+ {g:'全身',n:'下から上へ',s:'グイーン',m:'足もとから顔まで、上げていく',len:3.8,still:1.35,se:[.5,3.6],
+  p:function(t){return io((t-.5)/1.6)},draw:function(p){look(0,mix(.13,.73,p),mix(.48,.68,p));room();man('f',0,0)}},
+ {g:'主役',n:'周りを回る',s:'グルッ',m:'主役をまん中に、1周歩く',len:5.2,still:.65,se:[0,5.2],
+  p:function(t){return t/5.2},draw:function(p){var a=p*TAU,R=1.9;look(-R*sin(a),.58,R*cos(a),a);var tr=ring(),n=Math.round(a/(PI/2)),q=cos(a-n*PI/2);n%=4;
+    var far=[],near=[];tr.forEach(function(k){var e=eye([k[0],0,k[1]]);if(e[2]>1.9)far.push([e[2],k])});far.sort(function(x,y){return y[0]-x[0]}).forEach(function(k){tree(k[1][0],k[1][1])});
+    man(n===0?'f':n===2?'b':'side',0,0,{sq:q,flip:n===3})}},
+ {g:'密着',n:'後ろから追う',s:'スタスタ',m:'歩く人のうしろを、ついて行く',len:4,still:.6,se:[0,4],
+  p:function(t){return t/4},draw:function(p){var z=-p*3.2,s=sin(p*4*TAU),c=abs(cos(p*4*TAU));look(.012*s,.62+.008*c,z+1.62);hall();man('b',0,z,{lL:max(0,s)*46,lR:max(0,-s)*46,bob:c*12,tilt:s*.012,aL:s*.22,aR:s*.22})}},
+ {g:'料理',n:'真上から',s:'ピタッ',m:'お皿の真上まで、持ち上げる',len:4,still:2.4,se:[1.5,3.8],
+  p:function(t){return io((t-.6)/1.1)},draw:function(p){var a=mix(.3,PI/2-.001,p),R=mix(1.05,.98,p);look(0,.03+R*sin(a),R*cos(a),0,-a);table()}},
+ {g:'商品',n:'手元に寄る',s:'ズイッ',m:'手の中の物へ、ぐっと近づく',len:3.6,still:2.2,se:[.9,3.4],blur:[.9,1.3],
+  p:function(t){return out((t-.9)/.75)},draw:function(p){look(0,mix(.56,.35,p),mix(1.95,.42,p));room();man('f',0,0,HOLDING)}},
+ {g:'登場',n:'陰から出る',s:'チラッ',m:'物かげから、横へずれて見せる',len:4.2,still:2.4,se:[1.1,4],
+  p:function(t){return io((t-.7)/1.1)},draw:function(p,t){look(mix(0,.55,p),.58,1.85);room();man('f',.55,0,{aR:-1.6+.3*sin(t*9)});var x=.24,z=1.32;side(x,z,-.5,z-.2,3,'#8fb0cc','#5b3a2e',1.6);wall(-x-.4,-.5,x,3,z,'#b5d2e8','#5b3a2e',2);wall(-x-.4,.5,x-.05,.53,z+.001,'#8fb0cc')}},
+ {g:'切り替え',n:'素早く振る',s:'ブンッ',m:'横へサッと振り、場面を変える',len:4.4,still:.6,se:[1.1,2.1],se2:[3.3,4.3],blur:[1.1,1.42],blur2:[3.3,3.62],
+  p:function(t){return (io((t-1.1)/.32)+io((t-3.3)/.32))/2},draw:function(p,t){var a=p*PI;look(0,.6,0,a);quad();[0,1,2].forEach(function(n){var b=n*PI/2;if(abs(a-b)>1.2)return;man('f',1.75*sin(b),-1.75*cos(b),n%2?HOLDING:{aR:-1.6+.3*sin(t*9)})})}},
+ {g:'体験',n:'目線で歩く',s:'トコトコ',m:'目の高さに持って、歩き続ける',len:4,still:.5,se:[0,4],
+  p:function(t){return t/4},draw:function(p){var s=sin(p*4*TAU),c=abs(cos(p*4*TAU));look(.03*s,.86+.022*c,-p*3.2,.012*s,-.1);hall();
+    var k=H/300;g.save();g.translate(W*.63+s*3*k,H*.76+c*4*k);g.rotate(-.06+.02*s);g.scale(.62*k,.62*k);bottle(0,0,1.05);
+    if(IMG.naturalWidth){var q=P.farmL;g.translate(168,240);g.rotate(1.9);g.scale(1.5,1.5);g.drawImage(IMG,q[0],q[1],q[2],q[3],q[4]+112,q[5]+410,q[2],q[3])}g.restore()}},
+ {g:'ダンス',n:'固定する',s:'ピョン',m:'スマホは置いて、人だけが動く',len:3.2,still:.2,se:[0,3.2],
+  p:function(t){return t/3.2},draw:function(p){look(0,.58,1.95);room();var b=p*8,s=sin(b*PI/2),h=abs(sin(b*PI)),u=Math.floor(b)%4;man('f',.17*sin(b*PI/4*1),0,{y:.1*h,tilt:.07*s,aL:u<2?1.55+.35*s:.4*s,aR:u>1?-1.55+.35*s:.4*s,lL:u%2?h*30:0,lR:u%2?0:h*30})}}
+];
+var HOLDING={hold:true,aL:-1.2,aR:1.2};
+function tree(x,z){var e=eye([x,0,z]);if(e[2]<NEAR)return;var s=scr(e),k=s[2];g.save();g.translate(s[0],s[1]);g.scale(k,k);g.lineWidth=.012;g.strokeStyle='#5b7f50';g.fillStyle='#a87a58';g.fillRect(-.03,-.4,.06,.4);g.fillStyle='#93c47d';g.beginPath();g.arc(-.12,-.52,.17,0,TAU);g.arc(.13,-.5,.16,0,TAU);g.fill();g.beginPath();g.arc(0,-.68,.21,0,TAU);g.fill();g.restore()}
+
+/* ---- 表を作って動かす ---- */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, playing=!reduce;   // 「動きを減らす」設定の人には、止めた状態で出す
+var grid=document.getElementById('ugGrid');
+grid.innerHTML=D.map(function(d,i){return '<div class="ug-c"><div class="ug-s" role="img" aria-label="'+d.n+'の見本"><canvas></canvas><span class="ug-g">'+d.g+'</span><span class="ug-e">'+d.s+'</span></div><div class="ug-t"><div class="ug-n"><i>'+(i<9?'0':'')+(i+1)+'</i>'+d.n+'</div><p><span>「'+d.m.replace('、','、</span><span>')+'」</span></p></div></div>'}).join('');
+var cells=[].map.call(grid.querySelectorAll('.ug-s'),function(s,i){
+  var o={s:s,d:D[i],c:s.querySelector('canvas'),e:s.querySelector('.ug-e'),t:D[i].still,see:false,hold:0,my:null,drag:false,on:null};o.g=o.c.getContext('2d');
+  function to(e){var r=o.c.getBoundingClientRect();o.my=cl((e.clientX-r.left)/r.width);o.hold=performance.now()+HOLD;draw(o)}
+  s.addEventListener('pointerdown',function(e){o.drag=true;s.setPointerCapture(e.pointerId);to(e)});
+  s.addEventListener('pointermove',function(e){if(o.drag)to(e)});
+  function up(){o.drag=false}s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
+  return o});
+var tmp=document.createElement('canvas'),tg=tmp.getContext('2d');
+function within(r,t){return r&&t>=r[0]&&t<r[1]}
+function draw(o){
+  var d=o.d,t=o.t%d.len,n=1,i,auto=o.my===null;W=o.c.width;H=o.c.height;if(!W)return;
+  if(auto&&(within(d.blur,t)||within(d.blur2,t)))n=12;                // すばやい所は、少し前までの12枚を重ねてぶれを作る
+  if(n===1){g=o.g;d.draw(auto?d.p(t):o.my,t)}
+  else{if(tmp.width!==W||tmp.height!==H){tmp.width=W;tmp.height=H}
+    for(i=0;i<n;i++){g=tg;var q=max(0,t-i*.005);d.draw(d.p(q),q);o.g.globalAlpha=1/(i+1);o.g.drawImage(tmp,0,0)}o.g.globalAlpha=1;g=o.g}
+  var k=H/300,m=16*k,l=15*k;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.4*k;g.lineCap='round';g.lineJoin='miter';      // 撮影中のわくと、上の黒い穴
+  [[0,0],[1,0],[1,1],[0,1]].forEach(function(c){var x=c[0]?W-m:m,y=c[1]?H-m:m,a=c[0]?-1:1,b=c[1]?-1:1;g.beginPath();g.moveTo(x+l*a,y);g.lineTo(x,y);g.lineTo(x,y+l*b);g.stroke()});
+  g.fillStyle='#4a3228';rr(W/2-24*k,6*k,48*k,11*k,5.5*k);g.fill();
+  var on=!auto||within(d.se,t)||within(d.se2,t);if(on!==o.on){o.on=on;o.e.classList.toggle('on',on)}
+}
+function fit(){var r=min(3,window.devicePixelRatio||1);cells.forEach(function(o){var w=Math.round(o.c.clientWidth*r),h=Math.round(o.c.clientHeight*r);if(w&&(w!==o.c.width||h!==o.c.height)){o.c.width=w;o.c.height=h;draw(o)}})}
+IMG.onload=function(){cells.forEach(draw)};IMG.src='img/ugoki_parts.webp';
+fit();if('ResizeObserver' in window)new ResizeObserver(fit).observe(grid);else addEventListener('resize',fit);
+if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){cells.forEach(function(o){if(o.s===e.target)o.see=e.isIntersecting})})});cells.forEach(function(o){ob.observe(o.s)})}
+else cells.forEach(function(o){o.see=true});
+var last=performance.now();
+(function loop(now){                                                  // 画面に見えているコマだけ動かす
+  requestAnimationFrame(loop);var dt=min(.1,max(0,(now-last)/1000));last=now;
+  cells.forEach(function(o){if(!o.see||o.drag||now<o.hold)return;var back=o.my!==null;o.my=null;if(playing)o.t+=dt;else if(!back)return;draw(o)});
+})(last);
+var b=document.getElementById('ugPlay');
+function lab(){b.textContent=playing?'⏸ 動きを止める':'▶ 動かす';b.setAttribute('aria-pressed',String(!playing))}
+b.onclick=function(){playing=!playing;lab()};lab();
+window.ugCells=cells;window.ugDraw=draw;                              // 自動検査用
+})();
+</script>

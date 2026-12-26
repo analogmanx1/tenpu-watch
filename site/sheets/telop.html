@@ -1,0 +1,138 @@
+<!-- 伸びるテロップの動き12選(動く「1枚の表」)。build_site.py の render_oyaku_sheet が、この中身をそのままページに入れる。
+     大きさは全部 em。もとの文字の大きさは .tl-board の font-size の1か所(PC=1.6cqw / スマホ=3.4cqw。初回=100%)。
+     名前・使いどき・音・頼み方の文・動きは <script> の D の1か所。1周の秒数は len、ゆっくりの速さは SLOW -->
+<style>
+.tl{max-width:var(--sheet);container-type:inline-size}
+.tl-board{--ink:#4a3228;--sub:#6e584c;--blue:#2a62b8;--sky:#cee6f6;--skyl:#7daad6;--ln:#e2d6c4;--paper:#fff9ee;--or:#c8501e;
+  font-size:1.6cqw;color:var(--ink);background:var(--paper);border:1px solid var(--ln);border-radius:.8em;line-height:1.45;overflow-wrap:normal}
+.tl-head{position:relative;border-radius:.7em .7em 0 0;background:var(--sky);border-bottom:.3em solid var(--skyl);padding:1.5em 14em 1.3em 1.8em}
+.tl-head b{display:block;color:var(--blue);font-size:1.25em}
+.tl-head strong{display:block;font-size:3.1em;line-height:1.25}
+.tl-head span{font-size:1.1em}
+.tl-head img{position:absolute;right:2.2em;bottom:0;height:92%;width:auto}
+.tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;padding:1.4em}
+.tl-c{background:#fff;border:.13em solid var(--ln);border-radius:.9em;min-width:0}
+.tl-t{padding:.55em .85em .8em}
+.tl-n{font-weight:700;font-size:1.3em;white-space:nowrap}.tl-n i{font-style:normal;color:var(--blue);font-size:.8em;margin-right:.35em}
+.tl-n small{font-weight:400;font-size:.68em;color:var(--sub);margin-left:.6em}
+.tl-q{display:block;width:100%;margin:.2em 0 0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;line-height:1.5;word-break:auto-phrase;cursor:pointer}
+.tl-q b{color:var(--blue);white-space:nowrap}.tl-q.ok{color:var(--blue);font-weight:700}
+.tl-foot{text-align:center;color:var(--sub);padding:0 1em 1.3em;font-size:.95em}
+/* ---- 見本。左=使いどき・まん中=スマホ・右=音 ---- */
+.tl-s{display:grid;grid-template-columns:1fr 7.4em 1fr;align-items:center;margin:.5em .5em 0;padding:.7em 0;border-radius:.6em;background:#eef5fb}
+.tl-u{text-align:center;min-width:0}.tl-u small{display:block;font-size:.78em;color:var(--sub);white-space:nowrap}
+.tl-u b{display:inline-block;margin-top:.15em;padding:.18em .4em;border-radius:2em;background:#fbdcc4;color:#8a3a10;white-space:nowrap}
+.tl-u.r b{background:#fdeaa8;color:#6b4a00}
+.tl-ph{position:relative;display:block;width:7.4em;height:12.6em;margin:0;padding:0;border:.22em solid #4a3228;border-radius:1em;overflow:hidden;font:inherit;line-height:1.2;color:#fff;cursor:pointer;background:linear-gradient(#f9e3d2,#fdf4e6 60%);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tl-c:nth-child(3n+2) .tl-ph{background:linear-gradient(#bfdcf2,#eaf5fc 60%)}.tl-c:nth-child(3n) .tl-ph{background:linear-gradient(#cfe8cf,#f0f9ec 60%)}
+.tl-ph span{display:block}
+.tl-ph .rd{position:absolute;inset:0;background:#e2603a;opacity:0}
+.tl-ph img{position:absolute;left:.75em;bottom:-.75em;width:4.9em;height:auto;max-width:none}
+.tl-ph .rice{position:absolute;right:.15em;bottom:.3em;font-size:1.75em;line-height:1}
+.tl-ph .br{position:absolute;left:0;bottom:0;height:.28em;width:100%;background:#e0392b;transform-origin:0 0}
+.tl-x{position:absolute;left:0;right:0;top:.7em;height:5.6em;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.1em;z-index:2}
+.tl-x span{position:relative;font-weight:900;white-space:nowrap;-webkit-text-stroke:.24em #4a3228;paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.02em}
+.tl-x .y{color:#ffe04a}.tl-x .f1{font-size:1.15em}.tl-x .f2{font-size:1.65em}.tl-x .f5{font-size:1.5em}.tl-x .f3{font-size:1.8em}.tl-x .f4{font-size:2.7em}
+.tl-x i{font-style:normal;display:inline-block;position:relative}
+.tl-x i.cr::after{content:"";position:absolute;right:-.14em;top:.12em;bottom:.12em;width:.1em;background:#4a3228}
+.tl-x .mk{color:#4a3228;-webkit-text-stroke:.08em #fff;isolation:isolate}.tl-x .mk u{position:absolute;z-index:-1;left:-.2em;right:-.2em;bottom:.02em;height:.72em;border-radius:.12em;background:#ffc91f;transform-origin:0 0;text-decoration:none}
+.tl-x .st{display:grid;justify-items:center;align-items:center}.tl-x .st>span{grid-area:1/1}
+.tl-x .ln{position:absolute;left:-8%;right:-8%;top:44%;height:.2em;border-radius:1em;background:#e0392b;transform-origin:0 50%}
+.tl-x .cd{position:absolute;inset:.08em -.45em -.12em;border-radius:.15em;background:#2a62b8;display:grid;place-items:center;transform-origin:100% 50%;-webkit-text-stroke:0}
+.tl-x .wn{height:1.3em;overflow:hidden;padding:0 .3em}.tl-x .wn span{height:1.3em;line-height:1.3em}
+.tl-x .sw{position:absolute!important;inset:0;-webkit-text-stroke:0;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 42%,#fff 46%,#fff 54%,transparent 58%);background-size:300% 100%;background-repeat:no-repeat}
+.tl-x svg{position:absolute;overflow:visible;pointer-events:none}
+.tl-x .ray{left:calc(50% - 3.5em);top:calc(44% - 3.5em);width:7em;height:7em}.tl-x .sp{width:1em;height:1em;fill:#ffe04a;stroke:#4a3228;stroke-width:.6}
+@container (max-width:640px){
+  .tl-board{font-size:3.4cqw}.tl-grid{grid-template-columns:repeat(2,1fr);gap:.7em;padding:.8em}
+  .tl-head{padding:1em 6.6em .9em 1em}.tl-head b{font-size:.9em}.tl-head strong{font-size:1.55em}.tl-head span{font-size:.88em}.tl-head img{right:.5em;height:84%}
+  .tl-s{grid-template-columns:1fr 5.9em 1fr;margin:.15em .15em 0;padding:.5em 0}.tl-ph{font-size:.797em}
+  .tl-u b{font-size:.76em;padding:.2em .22em;border-radius:.5em}.tl-u small{font-size:.8em;letter-spacing:-.03em}
+  .tl-t{padding:.45em .6em .7em}.tl-n{font-size:1.12em}.tl-n small{display:block;margin:0;line-height:1.3;font-size:.8em}.tl-q{font-size:.95em}
+}
+</style>
+<p class="sheetbar"><button type="button" class="btn" id="tlPlay" aria-pressed="false">⏸ 動きを止める</button> <button type="button" class="btn" id="tlSlow" aria-pressed="false">🐢 ゆっくり見る</button></p>
+<div class="tl"><div class="tl-board">
+<div class="tl-head"><b>ショート動画づくりの見本帳</b><strong>伸びるテロップの動き 12選</strong><span>動きの名前を入れて頼むと、AIに伝わりやすい</span><img src="img/nameless.png" alt="ネームレス"></div>
+<div class="tl-grid" id="tlGrid"></div>
+<div class="tl-foot">スマホの絵を押すと、最初から動きます。「 」の文を押すと、コピーできます</div>
+</div></div>
+<script>
+(function(){
+var SLOW=.3;                                                          // 「ゆっくり見る」の速さ(ふつう=1)
+var sin=Math.sin,PI=Math.PI;
+function cl(p){return Math.max(0,Math.min(1,p))}
+function seg(t,a,b){return cl((t-a)/(b-a))}                           // a秒→b秒 を 0→1 に
+function out(p){return 1-Math.pow(1-p,3)}                             // 速く始まって、ゆっくり止まる
+function back(p){return 1+2.7*Math.pow(p-1,3)+1.7*Math.pow(p-1,2)}    // 少し行きすぎて戻る
+function drop(p){var n=7.5625,d=2.75;return p<1/d?n*p*p:p<2/d?n*(p-=1.5/d)*p+.75:p<2.5/d?n*(p-=2.25/d)*p+.9375:n*(p-=2.625/d)*p+.984375}   // 落ちて弾む
+function hit(p,c){return Math.exp(-Math.pow((p-c)/.035,2))}           // 床に当たった瞬間だけ 1
+function tf(e,s){e.style.transform=s}
+function op(e,v){e.style.opacity=v}
+function ch(s){return s.split('').map(function(c){return '<i>'+c+'</i>'}).join('')}
+var RAY='<svg class="ray" viewBox="-50 -50 100 100">'+[0,1,2,3,4,5,6,7,8,9].map(function(i){var a=i*PI/5+.3,c=Math.cos(a),s=sin(a);return '<path d="M'+(c*30).toFixed(1)+' '+(s*30).toFixed(1)+'L'+(c*44).toFixed(1)+' '+(s*44).toFixed(1)+'" stroke="#e2703a" stroke-width="4" stroke-linecap="round"/>'}).join('')+'</svg>';
+function star(x,y,k){return '<svg class="sp" style="left:'+(x/k).toFixed(2)+'em;top:'+(y/k).toFixed(2)+'em;font-size:'+k+'em" viewBox="0 0 16 16"><path d="M8 0Q8.800 7.200 16 8Q8.800 8.800 8 16Q7.200 8.800 0 8Q7.200 7.200 8 0z"/></svg>'}
+// n=名前 e=英語の呼び名 u=使いどき s=音 p=頼み方 len=1周の秒数 h=テロップ f=t秒のときの見た目(q=部品をさがす)
+var D=[
+ {n:'弾む',e:'bounce',u:'強調',s:'ポンッ',p:'いちばん大事な言葉は、上から落として<b>弾ませて</b>',len:2.8,h:'<span class="y f3">うまい!</span>',
+  f:function(t,q){var p=seg(t,.2,1.3),k=.4*hit(p,.364)+.2*hit(p,.727)+.1*hit(p,.909),e=q('span')[0];e.style.transformOrigin='50% 100%';tf(e,'translateY('+((drop(p)-1)*3).toFixed(3)+'em) scale('+(1+k*.5).toFixed(3)+','+(1-k).toFixed(3)+')')}},
+ {n:'1文字ずつ',e:'typewriter',u:'じらす',s:'カタカタ',p:'キーボードで打つみたいに、<b>1文字ずつ</b>出して',len:3.2,h:'<span class="f2">'+ch('秘密は')+'</span><span class="y f3">'+ch('塩水!')+'</span>',
+  f:function(t,q){var k=Math.floor((t-.25)/.22);q('i').forEach(function(e,i){op(e,i<=k?1:0);tf(e,'scale('+(1+.7*(1-seg(t,.25+i*.22,.37+i*.22))).toFixed(2)+')');e.className=i===Math.min(k,5)&&t<2.4?'cr':''})}},
+ {n:'数字が増える',e:'count up',u:'実績',s:'グングン',p:'数字は0から始めて、一気に<b>増やして</b>見せて',len:3,h:RAY+'<span class="y f4">0</span><span class="f1">個 にぎった</span>',
+  f:function(t,q){var p=out(seg(t,.2,1.5)),e=q('span')[0],pop=t>1.5?.28*(1-seg(t,1.5,1.8)):0;e.textContent=Math.round(300*p);tf(e,'scale('+(.65+.35*p+pop).toFixed(3)+')');var r=q('svg')[0],a=seg(t,1.5,1.95);op(r,t>1.5?1-a:0);tf(r,'scale('+(.8+.5*a)+')')}},
+ {n:'マーカー',e:'highlight',u:'要点',s:'シュッ',p:'覚えてほしい行に、左から<b>マーカー</b>を引いて',len:3,h:'<span class="mk f2"><u></u>コツは</span><span class="mk f2"><u></u>水と塩</span>',
+  f:function(t,q){q('u').forEach(function(e,i){tf(e,'scaleX('+out(seg(t,.4+i*.5,.8+i*.5)).toFixed(3)+')')})}},
+ {n:'揺れる',e:'shake',u:'否定',s:'ブルブル',p:'ダメな例の文字は、左右に小きざみに<b>揺らして</b>',len:2.8,h:'<span class="f4" style="font-size:2.35em">ダメ!</span>',
+  f:function(t,q,o){var on=t>.35&&t<1.4,a=on?1-seg(t,1.05,1.4):0;tf(q('span')[0],'translateX('+(sin(t*48)*.13*a).toFixed(3)+'em) rotate('+(sin(t*37)*7*a).toFixed(2)+'deg)');op(o.rd,a*.85)}},
+ {n:'ドンと縮む',e:'scale down',u:'答え',s:'ドンッ',p:'答えの文字は、大きく出してから<b>ドンと縮めて</b>',len:2.8,h:RAY+'<span class="y f4" style="font-size:2.35em">正解!</span>',
+  f:function(t,q){var p=seg(t,.35,.55),a=seg(t,.55,1);op(q('span')[0],t>.35?1:0);tf(q('span')[0],'scale('+(1+3.6*(1-p)-.12*sin(a*PI)).toFixed(3)+') rotate('+(-14*(1-p)).toFixed(1)+'deg)');op(q('svg')[0],t>.55?1-a:0);tf(q('svg')[0],'scale('+(.8+.6*a)+')')}},
+ {n:'下から出る',e:'slide up',u:'手順',s:'ヒュッ',p:'手順の文字は、1行ずつ<b>下から出して</b>',len:3.4,h:'<span class="f5">1 ぬらす</span><span class="f5">2 にぎる</span><span class="y f5">3 のり!</span>',
+  f:function(t,q){q('span').forEach(function(e,i){var p=seg(t,.2+i*.55,.6+i*.55);op(e,p>0?1:0);tf(e,'translateY('+(6*(1-back(p))).toFixed(3)+'em)')})}},
+ {n:'色で追う',e:'karaoke captions',u:'字幕',s:'声に合う',p:'字幕は、いま話している所を<b>色で追って</b>',len:3.2,h:'<span class="f5">'+ch('ふんわり')+'</span><span class="f5">'+ch('にぎって')+'</span>',
+  f:function(t,q){var k=Math.floor((t-.3)/.22);q('i').forEach(function(e,i){e.style.color=i<=k?'#ffe04a':'';tf(e,i===k?'scale(1.28) translateY(-.06em)':'none');e.style.zIndex=i===k?1:0})}},
+ {n:'線で消す',e:'strikethrough',u:'新旧',s:'シャッ',p:'古いほうを<b>線で消して</b>から、新しいほうを出して',len:3.2,h:'<span class="f1">にぎるのは</span><span class="st f4"><span>9回<b class="ln"></b></span><span class="y">3回</span></span>',
+  f:function(t,q){var s=q('.st>span'),p=seg(t,1.25,1.45);op(s[0],t<1.25?1:0);tf(q('.ln')[0],'rotate(-8deg) scaleX('+out(seg(t,.55,.85)).toFixed(3)+')');op(s[1],t<1.25?0:1);tf(s[1],'scale('+(1+2.4*(1-p)).toFixed(3)+')')}},
+ {n:'めくる',e:'flip reveal',u:'クイズ',s:'ペラッ',p:'答えは札で隠しておいて、あとから<b>めくって</b>',len:3.4,h:'<span class="f1">人気の具は</span><span class="y f3">さけ!<b class="cd">?</b></span>',
+  f:function(t,q){var c=q('.cd')[0],a=PI*Math.pow(seg(t,1.3,1.85),1.4),w=sin(seg(t,.85,1.15)*PI*4)*2.5;tf(c,'rotate('+w.toFixed(2)+'deg) skewY('+(-16*sin(a)).toFixed(1)+'deg) scaleX('+Math.cos(a).toFixed(3)+')');c.style.background=a>PI/2?'#1c4482':'';c.style.color=a>PI/2?'transparent':'#fff';op(c,1-seg(t,1.8,1.95))}},
+ {n:'入れ替え',e:'word swap',u:'比べる',s:'クルッ',p:'文の1か所だけ、言葉を次々<b>入れ替えて</b>',len:3,h:'<span class="wn y f4"><span>朝</span><span>昼</span><span>夜</span><span>朝</span></span><span class="f1">ごはんに!</span>',
+  f:function(t,q){var i=Math.floor(t),p=back(seg(t-i,.7,1));q('.wn>span').forEach(function(e){tf(e,'translateY('+(-1.3*Math.min(3,i+p)).toFixed(3)+'em)')})}},
+ {n:'光が走る',e:'shine sweep',u:'特別感',s:'キラッ',p:'題名の文字に、左から右へ<b>光を走らせて</b>',len:2.8,h:'<span class="f4" style="color:#ffb52e">特製<b class="sw">特製</b></span>'+star(.5,.2,1.3)+star(5.300,.5,1)+star(4.900,4.200,1.4)+star(.9,4.300,.9),
+  f:function(t,q){q('.sw')[0].style.backgroundPosition=(100-100*seg(t,.4,1.15)).toFixed(1)+'% 0';q('svg').forEach(function(e,i){var a=sin(seg(t,.5+i*.2,1.2+i*.2)*PI);op(e,a);tf(e,'scale('+a.toFixed(2)+') rotate('+(a*45).toFixed(0)+'deg)')})}}
+];
+var playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, speed=1;   // 「動きを減らす」設定の人には、止めた状態で出す
+var grid=document.getElementById('tlGrid');
+grid.innerHTML=D.map(function(d,i){return '<div class="tl-c"><div class="tl-s"><div class="tl-u"><small>使いどき</small><b>'+d.u+'</b></div>'
+  +'<button type="button" class="tl-ph" aria-label="'+d.n+'の見本を最初から動かす"><span class="rd"></span><img src="img/nameless.png" alt="" draggable="false"><span class="rice">🍙</span><span class="tl-x" aria-hidden="true">'+d.h+'</span><span class="br"></span></button>'
+  +'<div class="tl-u r"><small>🔊 音</small><b>'+d.s+'</b></div></div>'
+  +'<div class="tl-t"><div class="tl-n"><i>'+(i<9?'0':'')+(i+1)+'</i>'+d.n+'<small>'+d.e+'</small></div><button type="button" class="tl-q" title="押すとコピー">「'+d.p+'」</button></div></div>'}).join('');
+var cells=[].map.call(grid.querySelectorAll('.tl-c'),function(c,i){
+  var ph=c.querySelector('.tl-ph'),x=c.querySelector('.tl-x'),memo={};
+  var o={d:D[i],ph:ph,t:0,see:false,once:false,rd:c.querySelector('.rd'),im:c.querySelector('img'),br:c.querySelector('.br'),
+    q:function(s){return memo[s]||(memo[s]=[].slice.call(x.querySelectorAll(s)))}};
+  ph.onclick=function(){o.t=0;o.once=!playing;wake()};
+  var b=c.querySelector('.tl-q'),org=b.innerHTML,tm;
+  b.onclick=function(){copy(org.replace(/<[^>]+>/g,'').slice(1,-1),function(ok){clearTimeout(tm);b.style.minHeight=b.offsetHeight+'px';b.classList.toggle('ok',ok);b.textContent=ok?'✓ コピーしました':'コピーできませんでした';tm=setTimeout(function(){b.classList.remove('ok');b.innerHTML=org;b.style.minHeight=''},1300)})};
+  return o});
+function copy(s,done){
+  function old(){var a=document.createElement('textarea'),ok=false;a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(function(){done(true)},old);else old();
+}
+function draw(o){o.d.f(o.t,o.q,o);tf(o.br,'scaleX('+(o.t/o.d.len).toFixed(3)+')');tf(o.im,'translateY('+(.08*sin(o.t/o.d.len*PI*6)).toFixed(3)+'em)')}
+function rest(o){o.t=o.d.len-.12;o.once=false;draw(o)}                // 止めたときの見た目(テロップが出そろった所)
+var last=0,raf=0;
+function tick(now){
+  raf=0;var dt=Math.min(.1,(now-last)/1000)*speed,busy=false;last=now;
+  cells.forEach(function(o){if(!o.see||!(playing||o.once))return;o.t+=dt;if(o.t>=o.d.len){if(o.once){rest(o);return}o.t%=o.d.len}draw(o);busy=true});
+  if(busy)raf=requestAnimationFrame(tick);
+}
+function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){cells.forEach(function(o){if(o.ph===e.target)o.see=e.isIntersecting})});wake()});cells.forEach(function(o){io.observe(o.ph)})}
+else cells.forEach(function(o){o.see=true});
+var b=document.getElementById('tlPlay'),sl=document.getElementById('tlSlow');
+function lab(){b.textContent=playing?'⏸ 動きを止める':'▶ 動かす';b.setAttribute('aria-pressed',String(!playing))}
+b.onclick=function(){playing=!playing;lab();if(playing){cells.forEach(function(o){o.t=0});wake()}else cells.forEach(rest)};
+sl.onclick=function(){speed=speed===1?SLOW:1;sl.textContent=speed===1?'🐢 ゆっくり見る':'🐇 ふつうの速さ';sl.setAttribute('aria-pressed',String(speed!==1))};
+lab();cells.forEach(playing?draw:rest);wake();
+window.tlSheet={cells:cells,draw:draw};                               // 自動検査・コマ送りの確認用
+})();
+</script>

@@ -33,6 +33,7 @@ PALETTE = {
     "g": (110, 196, 110),   # 緑
     "v": (180, 140, 224),   # 紫
     "n": (168, 116, 79),    # 茶
+    "f": (255, 224, 192),   # 肌の色
     "R": (176, 48, 52),     # 濃い赤(本の背・しずくの影)
     "u": (80, 130, 215),    # 青(IFの本の表紙)
     "B": (45, 85, 165),     # 濃い青(本の背)
@@ -114,6 +115,82 @@ ICONS: dict[str, list[str]] = {
         ".........kk.....",
         "..........kk....",
         "................",
+    ],
+    # 絵に奥行きを付ける言葉9選: ずらして重ねた3枚の板(奥=青・まん中=水色・手前=白に顔)。docs/oyakudachi/okuyuki.html
+    "oyaku_okuyuki": [
+        "................",
+        "......kkkkkkkkk.",
+        "......kbbbbbbbk.",
+        "......kbbbbbbbk.",
+        "...kkkkkkkkkbbk.",
+        "...kccccccckbbk.",
+        "...kccccccckbbk.",
+        ".kkkkkkkkkckbbk.",
+        ".kwwwwwwwkckbbk.",
+        ".kwkwwwkwkckbbk.",
+        ".kwkwwwkwkckkkk.",
+        ".kwwwwwwwkck....",
+        ".kwwrrrwwkck....",
+        ".kwwwwwwwkkk....",
+        ".kkkkkkkkk......",
+        "................",
+    ],
+    # 伸びるカメラの動き12選: スマホの画面にネームレス+左右のオレンジの矢印。docs/oyakudachi/ugoki.html
+    "oyaku_ugoki": [
+        "................",
+        "....kkkkkkkk....",
+        "....kcckkcck....",
+        "....kcwwwwck....",
+        "....kcwuuwck....",
+        "....knnnnnnk....",
+        "..o.knffffnk.o..",
+        ".oo.knkffknk.oo.",
+        "ooo.knffffnk.ooo",
+        ".oo.kcffffck.oo.",
+        "..o.kcwwwwck.o..",
+        "....kwwwwwwk....",
+        "....kwwwwwwk....",
+        "....kkkkkkkk....",
+        "................",
+        "................",
+    ],
+    # 伸びるテロップの動き12選: スマホ+黄色いテロップの帯(はみ出して目立つ)+赤い再生バー。docs/oyakudachi/telop.html
+    "oyaku_telop": [
+        "...kkkkkkkkkk...",
+        "...kccckkccck...",
+        "...kcccccccck...",
+        "...kcccccccck...",
+        ".kkkkkkkkkkkkkk.",
+        ".kyyyyyyyyyyyyk.",
+        ".kykkykykykkkyk.",
+        ".kyyyyyyyyyyyyk.",
+        ".kkkkkkkkkkkkkk.",
+        "...kcccccccck...",
+        "...kccnnnncck...",
+        "...kccnwwnnck...",
+        "...kccwwwwcck...",
+        "...krrrrrwwwk...",
+        "...kkkkkkkkkk...",
+        "................",
+    ],
+    # 伸びる台本の構成12選: 再生マークの画面+オレンジの字幕が付いたスマホ。docs/oyakudachi/daihon.html
+    "oyaku_daihon": [
+        "...kkkkkkkkkk...",
+        "..kkkkkkkkkkkk..",
+        "..kbbbbbbbbbbk..",
+        "..kbbbwbbbbbbk..",
+        "..kbbbwwbbbbbk..",
+        "..kbbbwwwbbbbk..",
+        "..kbbbwwwwbbbk..",
+        "..kbbbwwwbbbbk..",
+        "..kbbbwwbbbbbk..",
+        "..kbbbwbbbbbbk..",
+        "..kooooooooook..",
+        "..kowwwwwwwook..",
+        "..kooooooooook..",
+        "..kowwwwwooook..",
+        "..kkkkkkkkkkkk..",
+        "...kkkkkkkkkk...",
     ],
     # くるくるドット絵メーカー: 水色と青の箱(立体)+下をぐるっと回るオレンジの矢印。docs/tools/kurukuru.html
     "kurukuru": [
