@@ -69,16 +69,23 @@ test('保存: 背景つきは全部うまった正方形・透明はGIFで半透
     const C = 1 << min, o = []; let s = min + 1, dic, prev, acc = 0, nb = 0, q = 0; for (;;) { while (nb < s) { acc |= D[q++] << nb; nb += 8; } const c = acc & (1 << s) - 1; acc >>>= s; nb -= s; if (c === C) { dic = Array.from({ length: C + 2 }, (_, i) => [i]); s = min + 1; prev = null; continue; } if (c === C + 1) return o; const e = c < dic.length ? dic[c] : [...prev, prev[0]]; for (const v of e) o.push(v); if (prev && dic.length < 4096) dic.push([...prev, e[0]]); prev = e; if (dic.length === 1 << s && s < 12) s++; } };
   const A = read(one), B = read(big), W = a.w; assert.equal(B.length, A.length * 25); for (let i = 0; i < B.length; i++) { const x = i % (W * 5), y = (i - x) / (W * 5); if (B[i] !== A[Math.floor(y / 5) * W + Math.floor(x / 5)]) assert.fail('広げた絵がちがう ' + x + ',' + y); }
 });
+test('ゲームづくり用: 輪切りは下の段から順で、並べた1枚から元の立体に戻せる・16方向は手前が画面の右へ回っていく', () => {
+  const V = solid(LIST), S = KK.slices(V), T = KK.tile(S); assert.equal(S.length, 12); assert.deepEqual([T.w, T.h], [T.cols * 10, T.rows * 20]); assert.ok(T.cols * T.rows >= 12 && Math.max(T.w, T.h) <= 60, T.w + 'x' + T.h);
+  for (let z = 0; z < V.H; z++) for (let y = 0; y < V.L; y++) for (let x = 0; x < V.W; x++) { const a = ((Math.floor(z / T.cols) * V.L + y) * T.w + z % T.cols * V.W + x) * 4, b = ((z * V.L + y) * V.W + x) * 4; for (let k = 0; k < 4; k++) assert.equal(T.d[a + k], V.c[b + k], [x, y, z].join()); }
+  const F = Array.from({ length: 16 }, (_, i) => KK.render(V, -i * 22.5, { pitch: 40, outline: false, shadow: false })), G = KK.tile(F, 4); assert.ok(F.every(f => f.w === F[0].w && f.h === F[0].h)); assert.deepEqual([G.w, G.h, G.rows], [F[0].w * 4, F[0].h * 4, 4]);
+  const nose = f => { let s = 0, n = 0; for (let i = 0; i < f.d.length; i += 4) if (f.d[i + 3] && f.d[i] > 150 && f.d[i + 1] > 120 && f.d[i + 2] < 90) { s += i / 4 % f.w; n++; } return n ? s / n - (f.w - 1) / 2 : 0; };   // 前にある黄色い目印の、左右の位置
+  assert.ok(Math.abs(nose(F[0])) < 1.5, '正面 ' + nose(F[0])); assert.ok(nose(F[4]) > 3, '右 ' + nose(F[4])); assert.ok(nose(F[12]) < -3, '左 ' + nose(F[12]));
+});
 test('1周の長さ: どの秒数でも、GIFも動画も1周ちょうどで終わる(つなぎ目で飛ばない)', () => {
   for (const s of [2, 3, 4, 6, 8]) {
     const g = KK.gifPlan(s), sum = LB.delays(g.n, g.fps).reduce((a, b) => a + b, 0); assert.equal(72 % g.n, 0); assert.equal(sum, s * 100, s + '秒のGIF');
     const v = LB.videoPlan(72, 72 / s, 8); assert.ok(Number.isInteger(v.fps) && v.fps >= 24, 'fps ' + v.fps); assert.equal(v.frames % (72 * v.rep), 0); assert.equal(v.frames / v.fps % s, 0);
   }
 });
-test('置き場所・約束: お役立ちツールボックスに出る・薬のほうに混ざらない・絵を外へ送らない・もとの作者名とライセンス文がある', () => {
+test('置き場所・約束: お役立ちツールボックスに出る・薬のほうに混ざらない・絵を外へ送らない・キーを聞かない・もとの作者名とライセンス文がある', () => {
   const read = f => readFileSync(path.join(docs, f), 'utf8'), tile = h => [...h.matchAll(/<a class="tile"[^>]* href="([^"]+)"/g)].map(m => m[1]), me = '../tools/kurukuru.html';
   assert.ok(tile(read('oyakudachi/index.html')).includes(me)); for (const f of ['toolbox/index.html', 'sonota/index.html']) assert.ok(!tile(read(f)).includes(me), f); assert.ok(read('assets/nav.js').includes('tools/kurukuru.html'));
-  const html = read('tools/kurukuru.html'), src = html + read('tools/kurukuru.js'); assert.ok(!/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(src));
+  const html = read('tools/kurukuru.html'), src = html + read('tools/kurukuru.js'); assert.ok(!/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(src)); assert.ok(!/falKey|fal\.run|Authorization/.test(src), 'AIのキーを入れる所を、だれでも見られるページに置かない');
   for (const f of [...html.matchAll(/(?:src="|src: '|href=")([\w.]+\.(?:js|png|txt))/g)].map(m => m[1])) assert.ok(readFileSync(path.join(docs, 'tools', f)).length, f);
   assert.match(html, /Daniel White/); const lic = read('tools/kurukuru_LICENSE_ply2d.txt'); assert.match(lic, /MIT License/); assert.match(lic, /Copyright \(c\) 2026 Daniel White/); assert.match(lic, /WITHOUT WARRANTY OF ANY KIND/);
 });

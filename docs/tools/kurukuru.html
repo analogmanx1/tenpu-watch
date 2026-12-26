@@ -59,6 +59,8 @@
 .kk #done{margin-top:12px;border:2px solid var(--acc);border-radius:12px;padding:12px;background:var(--bg);text-align:center}
 .kk #done img,.kk #done video{display:block;max-width:100%;max-height:320px;margin:8px auto;background:repeating-conic-gradient(#e9e9ec 0 25%,#fff 0 50%) 0 0/20px 20px}
 .kk #done .row{justify-content:center}
+.kk #done img.dots{image-rendering:pixelated;width:100%;max-height:420px;object-fit:contain}
+.kk #done p{font-size:14px;text-align:left}
 .kk .dl{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
 .kk #saveMsg{margin-top:10px;font-size:15px}.kk #saveMsg.bad{color:#d9534f;font-weight:700}
 .kk details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}.kk summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.kk summary::before{content:"▸";margin-right:8px}.kk details[open] summary::before{content:"▾"}
@@ -104,8 +106,10 @@
     </div>
     <p id="msg" role="status" hidden></p>
     <div id="views"></div>
-    <details><summary>絵が無いとき: AIに描いてもらう</summary>
+    <details><summary>🪄 4枚そろっていないとき: AIに描いてもらう</summary>
+      <div class="chips" id="modes" role="group" aria-label="AIへの頼み方" style="margin-top:4px"></div>
       <div class="row"><input type="text" id="what" value="赤い消防車" maxlength="60" aria-label="何を描いてもらう?"><button type="button" id="copy">📋 文をコピー</button></div>
+      <p class="small" id="how" style="margin-top:8px"></p>
       <textarea id="prompt" readonly aria-label="AIに送る文"></textarea>
     </details>
   </section>
@@ -115,6 +119,10 @@
     <div class="lab" id="sizeL">大きさ</div><div class="chips" id="sizes" role="group" aria-labelledby="sizeL"></div>
     <div class="lab" id="bgL">背景</div><div class="chips" id="bgs" role="group" aria-labelledby="bgL"></div>
     <div class="save"><button type="button" data-out="video">🎬 動画<small>X・インスタ</small></button><button type="button" data-out="gif">🎞 GIF<small>ブログ・Discord</small></button></div>
+    <details><summary>🎮 ゲームづくり用の画像</summary>
+      <p class="small">背景は透明・1ドット=1ピクセルのPNG。上の「大きさ」「背景」は使いません。</p>
+      <div class="save"><button type="button" data-out="dirs">🧭 16方向<small>4×4に並べた1枚</small></button><button type="button" data-out="slices">🍰 輪切り<small id="sliceNote"></small></button></div>
+    </details>
     <p id="saveMsg" role="status" hidden></p>
     <div id="done" hidden></div>
   </section>
@@ -128,7 +136,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), KK = window.KuruKuru;
-  const SAMPLES = [{ name: '🚗 車', src: 'kurukuru_car.png', pitch: 40, o: {} }, { name: '🧒 キャラ(おためし)', src: 'kurukuru_kid.png', pitch: 25, o: { round: true } }];
+  const SAMPLES = [{ name: '🚗 車', src: 'kurukuru_car.png', pitch: 40, o: {} }, { name: '🏠 家', src: 'kurukuru_house.png', pitch: 35, o: {} }, { name: '🧒 キャラ(おためし)', src: 'kurukuru_kid.png', pitch: 25, o: { round: true } }];
   const STEP = 3;   // 何度きざみで描くか
   let lap = 4;       // 1周の長さ(秒)。画面も保存も同じ速さ
   let V = null, turn = 30, pitch = 40, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, outline = true, shadow = true, last = '', box = null;
@@ -166,7 +174,8 @@
     size(); showSlots();
   }
   // 動画のときに使わないもの(角度・丸くする・4つの枠)をかくす
-  function modeUi() { ['pitchBox', 'round', 'views'].forEach(i => { $(i).hidden = !!clip; }); $('flip').hidden = !clip; $('whole').hidden = !clip || !clip.loop; if (clip) $('whole').setAttribute('aria-pressed', String(clip.whole)); stage.setAttribute('aria-label', clip ? 'ぐるぐる回せるドット絵。左右のキーで回ります' : 'ぐるぐる回せるドット絵。左右のキーで回り、上下のキーで角度が変わります'); }
+  function modeUi() { ['pitchBox', 'round', 'views'].forEach(i => { $(i).hidden = !!clip; }); $('flip').hidden = !clip; $('whole').hidden = !clip || !clip.loop; if (clip) $('whole').setAttribute('aria-pressed', String(clip.whole)); $('sliceNote').textContent = clip ? '4枚の絵のときだけ' : '下の段から順に1枚へ'; lockSlices(); stage.setAttribute('aria-label', clip ? 'ぐるぐる回せるドット絵。左右のキーで回ります' : 'ぐるぐる回せるドット絵。左右のキーで回り、上下のキーで角度が変わります'); }
+  const lockSlices = () => { document.querySelector('[data-out=slices]').disabled = !!clip; };   // 動画のコマは立体ではないので、輪切りにできない
   function showSlots() {
     $('views').textContent = '';
     ROLES.forEach(([, name, hint], k) => {
@@ -229,12 +238,14 @@
       const vs = await Promise.all(fs.map(async f => single(await fromFile(f)))); if (!live()) return;
       own = false; startOwn(); vs.forEach((v, i) => { slots[named ? at[i] : i] = v; }); const t = straighten(); say(vs.length + '枚を入れました' + t + (named ? '' : '。向きがちがっていたら「入れかえる」で直せます')); return rebuild();
     }
-    const p = await fromFile(files[0]); if (!live()) return;
+    const p = await fromFile(files[0]); if (live()) takeSheet(p);
+  });
+  function takeSheet(p) {   // 4枚が並んだ1枚の絵を、切り分けて4つの枠に入れる
     const v = KK.splitSheet(KK.removeBg(p.d, p.w, p.h), p.w, p.h);
     if (v.length < 3) throw new Error('4枚に分けられませんでした。絵と絵のあいだを空けるか、「1枚ずつ入れる」で入れてください');
     own = false; startOwn(); v.slice(0, 4).forEach((q, i) => { slots[i] = q; }); const t = straighten();
     say((v.length === 4 ? '4枚に分けました' : v.length === 3 ? '3枚見つかりました。後ろの絵は、前の絵をうつしています' : v.length + '個見つかったので、最初の4つを使いました') + t + '。向きがちがっていたら、下のボタンで直せます'); rebuild();
-  });
+  }
   /* ---------- 動画を読みこむ ---------- */
   const TURNS = 72, MAXSEC = 20, WORK = 540, DOTS = 96;   // 1周のコマ数 / 使う長さの上限(秒) / 読むときの大きさ / 初めの高さ(ドット)
   const once = (el, ev, ms, msg) => new Promise((ok, ng) => { const t = setTimeout(() => end(ng, new Error(msg)), ms), good = () => end(ok), bad = () => end(ng, new Error(msg)), end = (f, v) => { clearTimeout(t); el.removeEventListener(ev, good); el.removeEventListener('error', bad); f(v); }; el.addEventListener(ev, good); el.addEventListener('error', bad); });
@@ -309,7 +320,11 @@
   document.addEventListener('dragleave', e => { if (!e.relatedTarget) setOver(null); });
   document.addEventListener('drop', e => { if (!hasFile(e)) return; e.preventDefault(); const el = e.target.closest && e.target.closest('.pic'), f = pics(e.dataTransfer.files), m = movie(e.dataTransfer.files); setOver(null); if (m) return loadMovie(m); if (!f.length) return say('画像か動画のファイルを入れてください', true); el && f.length === 1 ? loadOne(f[0], +el.dataset.slot) : loadMany(f); });
   // AIに描いてもらう文
-  const write = () => { const w = $('what').value.trim() || '赤い消防車'; $('prompt').value = `「${w}」のドット絵を、1枚の横長の画像に4つ描いてください。4つは同じ1つの物を、ちがう向きから見た絵です。
+  let onePic = true;   // true = 手持ちの絵を1枚渡して頼む / false = 言葉だけで頼む
+  const write = () => {
+    const w = $('what').value.trim() || '赤い消防車'; $('what').hidden = onePic;
+    $('how').textContent = onePic ? 'ChatGPTなど絵を描けるAIに、この文と手持ちの絵1枚をいっしょに送る → 返ってきた絵を、上の「4枚が並んだ絵を入れる」へ。車・家・小物に向いています' : 'ChatGPTなど絵を描けるAIに、この文を送る → 返ってきた絵を、上の「4枚が並んだ絵を入れる」へ';
+    $('prompt').value = (onePic ? '添付の絵に描かれた物を、4つのちがう向きから見たドット絵にして、1枚の横長の画像に描いてください。4つは同じ1つの物です。添付の絵の色・形・もようをそのまま使い、見えていない面は自然に想像して描いてください。' : `「${w}」のドット絵を、1枚の横長の画像に4つ描いてください。4つは同じ1つの物を、ちがう向きから見た絵です。`) + `
 左から順に、横1列に並べます。
 1. 真上から見た絵(前が下を向く)
 2. 真横から見た絵(前が左を向く)
@@ -321,14 +336,16 @@
 ・あらいドット絵にする(高さ32ドットくらい)。ぼかしは使わない
 ・絵と絵のあいだを広く空ける
 ・背景は、絵に使っていない1色でぬりつぶす
-・影、文字、枠線、背景の物は描かない`; };
-  $('what').oninput = write; write();
+・影、文字、枠線、背景の物は描かない`;
+  };
+  $('what').oninput = write;
   $('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText($('prompt').value); } catch (_) { $('prompt').select(); ok = document.execCommand('copy'); } $('copy').textContent = ok ? '✅ コピーしました' : '文を長押しでコピーしてね'; setTimeout(() => { $('copy').textContent = '📋 文をコピー'; }, 2000); };
   /* ---------- 保存 ---------- */
   const LB = window.LineBoil, SIZES = [['小', 240, 480], ['中', 480, 720], ['大', 720, 1080]];   // [名前, GIFの1辺の目安, 動画の1辺の目安]
   let sizeNo = 1, back = null, busy = false, resultUrl = '';   // back = 背景の色 '#rrggbb'(null=透明)
   const tell = (t, bad) => { $('saveMsg').textContent = t; $('saveMsg').hidden = !t; $('saveMsg').classList.toggle('bad', !!bad); };
   const chips = (box, list, now, pickIt) => { $(box).textContent = ''; list.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(v === now())); b.onclick = () => { pickIt(v); [...$(box).querySelectorAll('button')].forEach((q, i) => q.setAttribute('aria-pressed', String(list[i][1] === now()))); }; $(box).append(b); }); };
+  chips('modes', [['🖼 手持ちの絵1枚から', true], ['✏️ 言葉だけで', false]], () => onePic, v => { onePic = v; write(); }); write();
   const setBack = v => { back = v; stage.style.background = v || ''; };
   chips('secs', [2, 3, 4, 6, 8].map(s => [s + '秒', s]), () => lap, v => { lap = v; });
   chips('sizes', SIZES.map((s, i) => [s[0], i]), () => sizeNo, v => { sizeNo = v; });
@@ -386,20 +403,32 @@
       const b = await encodeMp4(show, plan, w, h) || await recordVideo(show, plan); if (!b) throw new Error('このブラウザでは動画を作れませんでした。GIFなら作れます');
       return [b, b.type === 'video/mp4' ? 'mp4' : 'webm', w + '×' + h + '・' + Math.round(plan.frames / plan.fps) + '秒' + (back ? '' : '・動画は透明にできないので背景は白')];
     },
+    // 正面(動画なら、はじめの向き)から、手前が画面の右へ回っていく順に16枚。画面の角度・ふち線・影はそのまま使う
+    async dirs() {
+      const o = { pitch, outline, shadow }, fr = Array.from({ length: 16 }, (_, i) => { if (!clip) return KK.render(V, -i * 22.5, o); const n = clip.frames.length; return KK.dress(clip.frames[(n - Math.round(i * n / 16)) % n], o); });
+      return sheetPng(fr, 4, '16dir', '左上が' + (clip ? '動画のはじめの向き' : '正面') + '。右へ、下の段へと進むほど、手前が画面の右へ回っていきます(1コマ=22.5度)。');
+    },
+    async slices() { return sheetPng(KK.slices(V), 0, 'slices', '左上がいちばん下の段。右へ、下の段へと進むほど、上の段になります。前は、どれも下向きです。'); },
   };
+  async function sheetPng(list, cols, name, text) {
+    const s = KK.tile(list, cols), c = document.createElement('canvas'), { w, h } = list[0]; paint(c, s);
+    const b = await new Promise(r => c.toBlob(r, 'image/png')); if (!b) throw new Error('画像を作れませんでした');
+    return [b, 'png', '1コマ ' + w + '×' + h + '・横' + s.cols + '×たて' + s.rows + '・全部で' + list.length + 'コマ', '_' + name + '_' + w + 'x' + h, text];
+  }
   async function save(kind) {
     if (busy) return; if (!V && !clip) return tell('先に絵か動画を入れてください', true);
     busy = true; const bs = [...document.querySelectorAll('[data-out]')]; bs.forEach(b => { b.disabled = true; }); $('done').hidden = true; tell('作っています…'); await breathe();
-    try { const [blob, ext, note] = await MAKE[kind](); result(blob, 'kurukuru.' + ext, kind, note); tell(''); }
-    catch (e) { console.error(e); tell((e && e.message || '作れませんでした') + '。「大きさ」を小さくすると作れることがあります', true); }
-    finally { busy = false; bs.forEach(b => { b.disabled = false; }); }
+    try { const [blob, ext, note, tail = '', text = ''] = await MAKE[kind](); result(blob, 'kurukuru' + tail + '.' + ext, kind, note, text); tell(''); }
+    catch (e) { console.error(e); tell((e && e.message || '作れませんでした') + (kind === 'gif' || kind === 'video' ? '。「大きさ」を小さくすると作れることがあります' : ''), true); }
+    finally { busy = false; bs.forEach(b => { b.disabled = false; }); lockSlices(); }
   }
-  function result(blob, fname, kind, note) {
+  function result(blob, fname, kind, note, text) {
     if (resultUrl) URL.revokeObjectURL(resultUrl); resultUrl = URL.createObjectURL(blob);
     const d = $('done'), t = document.createElement('b'), r = document.createElement('div'); d.textContent = ''; r.className = 'row';
     t.textContent = '✅ できました(' + (blob.size >= 1048576 ? (blob.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(blob.size / 1024)) + 'KB') + '・' + note + ')'; d.append(t);
     if (kind === 'video') { const v = document.createElement('video'); Object.assign(v, { src: resultUrl, loop: true, muted: true, autoplay: true, playsInline: true, controls: true }); d.append(v); }
-    else { const i = document.createElement('img'); i.src = resultUrl; i.alt = 'できあがったGIF'; d.append(i); }
+    else { const i = document.createElement('img'); i.src = resultUrl; i.alt = kind === 'gif' ? 'できあがったGIF' : 'できあがった画像'; if (kind !== 'gif') i.className = 'dots'; d.append(i); }
+    if (text) { const p = document.createElement('p'); p.textContent = text; d.append(p); }
     const a = document.createElement('a'); a.className = 'dl'; a.href = resultUrl; a.download = fname; a.textContent = '⬇ 保存する'; r.append(a);
     const f = new File([blob], fname, { type: blob.type });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📤 写真に保存・共有'; b.onclick = () => navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') tell('共有できませんでした。「保存する」を使ってください', true); }); r.append(b); }

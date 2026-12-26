@@ -296,6 +296,17 @@
     return { w, h, d };
   }
 
-  const KK = { gifPlan, compose, findLoop, spinDir, cutFrame, palette, pixelate, dress, PAD, removeBg, findViews, splitSheet, dotSize, trim, fit, flipX, turn90, fixTop, build, volume, camera, render, PITCH0, crop };
+  // 立体を1段ずつの絵に分ける。下の段から順番・どれも同じ大きさ・上から見た向き(前が下)
+  const slices = V => Array.from({ length: V.H }, (_, z) => ({ w: V.W, h: V.L, d: V.c.slice(z * V.W * V.L * 4, (z + 1) * V.W * V.L * 4) }));
+  // 同じ大きさのコマを、左上から右へ、すき間なしで1枚に並べる。cols を書かなければ、いちばん正方形に近くなる列の数にする
+  function tile(list, cols) {
+    const { w, h } = list[0], n = list.length, side = c => Math.max(c * w, Math.ceil(n / c) * h);
+    if (!cols) { cols = 1; for (let c = 2; c <= n; c++) if (side(c) < side(cols)) cols = c; }
+    const rows = Math.ceil(n / cols), W = cols * w, d = new Uint8ClampedArray(W * rows * h * 4);
+    list.forEach((f, i) => { const x = i % cols * w, y = Math.floor(i / cols) * h; for (let r = 0; r < h; r++) d.set(f.d.subarray(r * w * 4, (r + 1) * w * 4), ((y + r) * W + x) * 4); });
+    return { w: W, h: rows * h, d, cols, rows };
+  }
+
+  const KK = { slices, tile, gifPlan, compose, findLoop, spinDir, cutFrame, palette, pixelate, dress, PAD, removeBg, findViews, splitSheet, dotSize, trim, fit, flipX, turn90, fixTop, build, volume, camera, render, PITCH0, crop };
   if (typeof module !== 'undefined' && module.exports) module.exports = KK; else root.KuruKuru = KK;
 })(this);
